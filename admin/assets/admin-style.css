@@ -1,0 +1,51 @@
+/**
+ * TB Security Admin Styles
+ *
+ * @package TB_Security
+ * @since 1.0.0
+ */
+
+/* カードの横幅制限を解除 */
+.trustbrain-ip-access-control-page .card {
+	max-width: 100%;
+	margin-bottom: 20px;
+}
+
+/* テーブルのレイアウト改善 */
+.trustbrain-ip-access-control-page .widefat {
+	width: 100%;
+}
+
+/* フォームテーブルの幅を広げる */
+.trustbrain-ip-access-control-page .form-table {
+	max-width: 100%;
+}
+
+.trustbrain-ip-access-control-page .form-table th {
+	width: 200px;
+}
+
+/* カード内のテーブルのマージン調整 */
+.trustbrain-ip-access-control-page .card table {
+	margin-top: 10px;
+}
+
+/* サマリーカードのレイアウト */
+.trustbrain-ip-access-control-summary-cards {
+	display: flex;
+	gap: 20px;
+	margin: 20px 0;
+	flex-wrap: wrap;
+}
+
+.trustbrain-ip-access-control-summary-cards .card {
+	flex: 1;
+	min-width: 250px;
+}
+
+/* プレースホルダーのスタイル */
+.trustbrain-ip-access-control-page textarea::placeholder,
+.trustbrain-ip-access-control-page input::placeholder {
+	color: #a0a5aa;
+	opacity: 1;
+}

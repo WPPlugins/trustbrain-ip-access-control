@@ -1,0 +1,28 @@
+{
+    "name": "trustbrain/trustbrain-ip-access-control",
+    "description": "GeoIPベースのアクセス制御プラグイン",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "TrustBrain",
+            "email": "info@trustbrain.co.jp"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "geoip2/geoip2": "^2.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "TBIPAccessControl\\": "includes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "platform": {
+            "php": "7.4"
+        }
+    }
+}

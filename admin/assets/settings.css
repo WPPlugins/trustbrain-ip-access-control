@@ -1,0 +1,51 @@
+/* 固定ナビゲーション分のスクロールマージン（top: 32px + ナビ高さ約50px + 余白20px） */
+[id^="section-"], #emergency-url-section {
+	scroll-margin-top: 110px;
+}
+
+.trustbrain-ip-access-control-error-field {
+	border-color: #d63638 !important;
+	box-shadow: 0 0 0 1px #d63638 !important;
+}
+/* インラインメッセージ（WPの自動移動を回避） */
+.trustbrain-ip-access-control-inline-notice {
+	margin: 0 0 15px 0;
+	padding: 8px 12px;
+	border-left: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+.trustbrain-ip-access-control-inline-notice p {
+	margin: 0;
+}
+.trustbrain-ip-access-control-inline-notice-success {
+	border-left-color: #00a32a;
+	background: #edfaef;
+}
+.trustbrain-ip-access-control-inline-notice-error {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+}
+.trustbrain-ip-access-control-inline-notice-warning {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+}
+
+/* インポート/エクスポート時のローディングオーバーレイ */
+.tb-ipac-loading-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.7);
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.tb-ipac-loading-overlay .spinner {
+	float: none;
+	width: 40px;
+	height: 40px;
+	background-size: 40px 40px;
+}
