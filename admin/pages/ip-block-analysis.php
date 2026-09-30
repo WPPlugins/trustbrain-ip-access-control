@@ -227,9 +227,9 @@ $tbipac_cache_hit_rate = $tbipac_total_block_count > 0 ? ( $tbipac_cache_hit_cou
 
 // 期間に応じたグループ化（DATE_FORMAT書式は静的SQLとして埋め込む。
 // prepare() 内では %% で % をエスケープ）。
-$tbipac_interval_label = __( '日別', 'trustbrain-ip-access-control' );
+$tbipac_interval_label = __( 'Daily', 'trustbrain-ip-access-control' );
 if ( '24hours' === $tbipac_period ) {
-	$tbipac_interval_label = __( '時間別', 'trustbrain-ip-access-control' );
+	$tbipac_interval_label = __( 'Hourly', 'trustbrain-ip-access-control' );
 }
 $tbipac_is_hourly = ( '24hours' === $tbipac_period );
 
@@ -426,18 +426,18 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 	<div id="tb-section-nav" style="background: #fff; border: 1px solid #ccd0d4; border-radius: 4px; padding: 10px 15px; margin: 0 0 15px 0; position: sticky; top: 32px; z-index: 100;">
 		<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
 			<div style="display: flex; flex-wrap: wrap; gap: 5px;">
-				<a href="#section-summary" class="button button-small"><?php esc_html_e( 'サマリー', 'trustbrain-ip-access-control' ); ?></a>
-				<a href="#section-trend" class="button button-small"><?php esc_html_e( 'ブロック推移', 'trustbrain-ip-access-control' ); ?></a>
-				<a href="#section-distribution" class="button button-small"><?php esc_html_e( 'アクセス分布', 'trustbrain-ip-access-control' ); ?></a>
-				<a href="#section-hourly-weekday" class="button button-small"><?php esc_html_e( '時間帯・曜日別', 'trustbrain-ip-access-control' ); ?></a>
-				<a href="#section-ip-ranking" class="button button-small"><?php esc_html_e( 'IPランキング', 'trustbrain-ip-access-control' ); ?></a>
-				<a href="#section-access-detail" class="button button-small"><?php esc_html_e( 'アクセス詳細', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-summary" class="button button-small"><?php esc_html_e( 'Summary', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-trend" class="button button-small"><?php esc_html_e( 'Block trend', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-distribution" class="button button-small"><?php esc_html_e( 'Access distribution', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-hourly-weekday" class="button button-small"><?php esc_html_e( 'By hour / weekday', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-ip-ranking" class="button button-small"><?php esc_html_e( 'IP ranking', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-access-detail" class="button button-small"><?php esc_html_e( 'Access details', 'trustbrain-ip-access-control' ); ?></a>
 			</div>
 			<form method="get" action="" style="margin: 0; display: flex; gap: 10px; align-items: center;">
 				<input type="hidden" name="page" value="trustbrain-ip-access-control-analysis">
 				<?php if ( $tbipac_is_network_admin ) : ?>
 				<select name="blog_id" onchange="this.form.submit()">
-					<option value="0" <?php selected( $tbipac_blog_id_filter, 0 ); ?>><?php esc_html_e( 'すべてのサイト', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="0" <?php selected( $tbipac_blog_id_filter, 0 ); ?>><?php esc_html_e( 'All sites', 'trustbrain-ip-access-control' ); ?></option>
 					<?php foreach ( $tbipac_sites_list as $tbipac_site_id => $tbipac_site_name ) : ?>
 						<option value="<?php echo esc_attr( $tbipac_site_id ); ?>" <?php selected( $tbipac_blog_id_filter, $tbipac_site_id ); ?>>
 							<?php echo esc_html( $tbipac_site_name ); ?>
@@ -446,11 +446,11 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 				</select>
 				<?php endif; ?>
 				<select name="period" onchange="this.form.submit()">
-					<option value="24hours" <?php selected( $tbipac_period, '24hours' ); ?>><?php esc_html_e( '過去24時間', 'trustbrain-ip-access-control' ); ?></option>
-					<option value="7days" <?php selected( $tbipac_period, '7days' ); ?>><?php esc_html_e( '過去7日間', 'trustbrain-ip-access-control' ); ?></option>
-					<option value="30days" <?php selected( $tbipac_period, '30days' ); ?>><?php esc_html_e( '過去30日間', 'trustbrain-ip-access-control' ); ?></option>
-					<option value="90days" <?php selected( $tbipac_period, '90days' ); ?>><?php esc_html_e( '過去90日間', 'trustbrain-ip-access-control' ); ?></option>
-					<option value="all" <?php selected( $tbipac_period, 'all' ); ?>><?php esc_html_e( 'すべて', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="24hours" <?php selected( $tbipac_period, '24hours' ); ?>><?php esc_html_e( 'Last 24 hours', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="7days" <?php selected( $tbipac_period, '7days' ); ?>><?php esc_html_e( 'Last 7 days', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="30days" <?php selected( $tbipac_period, '30days' ); ?>><?php esc_html_e( 'Last 30 days', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="90days" <?php selected( $tbipac_period, '90days' ); ?>><?php esc_html_e( 'Last 90 days', 'trustbrain-ip-access-control' ); ?></option>
+					<option value="all" <?php selected( $tbipac_period, 'all' ); ?>><?php esc_html_e( 'All', 'trustbrain-ip-access-control' ); ?></option>
 				</select>
 			</form>
 		</div>
@@ -460,15 +460,15 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 	<div id="section-summary">
 	<div class="trustbrain-ip-access-control-summary-cards" style="display: flex; gap: 15px; flex-wrap: wrap;">
 		<div class="card" style="flex: 1; min-width: 150px; margin: 0; text-align: center;">
-			<h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;"><?php esc_html_e( 'ブロック数', 'trustbrain-ip-access-control' ); ?></h3>
+			<h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;"><?php esc_html_e( 'Block count', 'trustbrain-ip-access-control' ); ?></h3>
 			<p style="font-size: 48px; font-weight: bold; margin: 0; color: #dc3232;">
 				<?php echo number_format( $tbipac_blocked_count ); ?>
 			</p>
 		</div>
 		<div class="card" style="flex: 1; min-width: 150px; margin: 0; text-align: center;">
 			<h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;">
-				<?php esc_html_e( '未キャッシュ判定時', 'trustbrain-ip-access-control' ); ?>
-				<span style="display: block; font-size: 11px; font-weight: normal;"><?php esc_html_e( '平均処理時間', 'trustbrain-ip-access-control' ); ?></span>
+				<?php esc_html_e( 'Without cache', 'trustbrain-ip-access-control' ); ?>
+				<span style="display: block; font-size: 11px; font-weight: normal;"><?php esc_html_e( 'Average processing time', 'trustbrain-ip-access-control' ); ?></span>
 			</h3>
 			<p style="font-size: 32px; font-weight: bold; margin: 0; color: #23282d;">
 				<?php echo $tbipac_cache_miss_avg_time !== null ? esc_html( number_format( $tbipac_cache_miss_avg_time * 1000, 1 ) ) : '-'; ?>
@@ -477,8 +477,8 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 		</div>
 		<div class="card" style="flex: 1; min-width: 150px; margin: 0; text-align: center;">
 			<h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;">
-				<?php esc_html_e( 'キャッシュヒット', 'trustbrain-ip-access-control' ); ?>
-				<span style="display: block; font-size: 11px; font-weight: normal;"><?php esc_html_e( '平均処理時間', 'trustbrain-ip-access-control' ); ?></span>
+				<?php esc_html_e( 'Cache hit', 'trustbrain-ip-access-control' ); ?>
+				<span style="display: block; font-size: 11px; font-weight: normal;"><?php esc_html_e( 'Average processing time', 'trustbrain-ip-access-control' ); ?></span>
 			</h3>
 			<p style="font-size: 32px; font-weight: bold; margin: 0; color: #23282d;">
 				<?php echo $tbipac_cache_hit_avg_time !== null ? esc_html( number_format( $tbipac_cache_hit_avg_time * 1000, 1 ) ) : '-'; ?>
@@ -487,7 +487,7 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 		</div>
 		<div class="card" style="flex: 1; min-width: 150px; margin: 0; text-align: center;">
 			<h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;">
-				<?php esc_html_e( 'キャッシュヒット率', 'trustbrain-ip-access-control' ); ?>
+				<?php esc_html_e( 'Cache hit rate', 'trustbrain-ip-access-control' ); ?>
 				<span style="display: block; font-size: 11px; font-weight: normal;">
 					(<?php echo number_format( $tbipac_cache_hit_count ); ?> / <?php echo number_format( $tbipac_total_block_count ); ?>)
 				</span>
@@ -503,19 +503,19 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 	<!-- ブロック推移グラフ -->
 	<div id="section-trend" class="card">
 		<?php /* translators: %s: interval label (e.g. daily, weekly) */ ?>
-	<h2><?php printf( esc_html__( 'ブロック推移 (%s)', 'trustbrain-ip-access-control' ), esc_html( $tbipac_interval_label ) ); ?></h2>
+	<h2><?php printf( esc_html__( 'Block trend (%s)', 'trustbrain-ip-access-control' ), esc_html( $tbipac_interval_label ) ); ?></h2>
 		<?php if ( ! empty( $tbipac_access_trend ) ) : ?>
 			<div style="position: relative; width: 100%; height: 350px;"><canvas id="block-trend-chart"></canvas></div>
 
 			<!-- 詳細データテーブル -->
 			<details style="margin-top: 20px;">
-				<summary style="cursor: pointer; padding: 10px; background: #f0f0f1; border-radius: 3px;"><?php esc_html_e( '詳細データを表示', 'trustbrain-ip-access-control' ); ?></summary>
+				<summary style="cursor: pointer; padding: 10px; background: #f0f0f1; border-radius: 3px;"><?php esc_html_e( 'Show detailed data', 'trustbrain-ip-access-control' ); ?></summary>
 				<div style="margin-top: 10px; overflow-x: auto;">
 					<table class="wp-list-table widefat fixed striped">
 						<thead>
 							<tr>
-								<th style="width: 200px;"><?php esc_html_e( '日時', 'trustbrain-ip-access-control' ); ?></th>
-								<th style="width: 120px;"><?php esc_html_e( 'ブロック数', 'trustbrain-ip-access-control' ); ?></th>
+								<th style="width: 200px;"><?php esc_html_e( 'Date/time', 'trustbrain-ip-access-control' ); ?></th>
+								<th style="width: 120px;"><?php esc_html_e( 'Block count', 'trustbrain-ip-access-control' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -530,31 +530,31 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 				</div>
 			</details>
 		<?php else : ?>
-			<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+			<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 		<?php endif; ?>
 	</div>
 
 	<!-- アクセス分布 -->
 	<div id="section-distribution" class="card" style="margin-top: 20px;">
-		<h2><?php esc_html_e( 'アクセス分布', 'trustbrain-ip-access-control' ); ?></h2>
+		<h2><?php esc_html_e( 'Access distribution', 'trustbrain-ip-access-control' ); ?></h2>
 		<div style="display: flex; gap: 20px; flex-wrap: wrap;">
 			<!-- 国別円グラフ -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( '国別', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'By country', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_country_stats ) ) : ?>
 					<div style="position: relative; width: 100%; height: 400px;"><canvas id="country-pie-chart"></canvas></div>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<!-- アクセス対象別円グラフ -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( 'アクセス対象別', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'By access target', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_access_target_stats ) ) : ?>
 					<div style="position: relative; width: 100%; height: 400px;"><canvas id="access-target-pie-chart"></canvas></div>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -562,25 +562,25 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 
 	<!-- 時間帯別・曜日別アクセス分布 -->
 	<div id="section-hourly-weekday" class="card" style="margin-top: 20px;">
-		<h2><?php esc_html_e( '時間帯・曜日別分布', 'trustbrain-ip-access-control' ); ?></h2>
+		<h2><?php esc_html_e( 'Distribution by hour and weekday', 'trustbrain-ip-access-control' ); ?></h2>
 		<div style="display: flex; gap: 20px; flex-wrap: wrap;">
 			<!-- 時間帯別円グラフ -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( '時間帯別', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'By hour', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_hourly_stats ) ) : ?>
 					<div style="position: relative; width: 100%; height: 400px;"><canvas id="hourly-pie-chart"></canvas></div>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<!-- 曜日別円グラフ -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( '曜日別', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'By weekday', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_weekday_stats ) ) : ?>
 					<div style="position: relative; width: 100%; height: 400px;"><canvas id="weekday-pie-chart"></canvas></div>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -588,19 +588,19 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 
 	<!-- IPアドレス別ランキング -->
 	<div id="section-ip-ranking" class="card" style="margin-top: 20px;">
-		<h2><?php esc_html_e( 'IPアドレス別アクセスランキング (TOP20)', 'trustbrain-ip-access-control' ); ?></h2>
+		<h2><?php esc_html_e( 'Access ranking by IP address (TOP 20)', 'trustbrain-ip-access-control' ); ?></h2>
 		<?php if ( ! empty( $tbipac_ip_ranking ) ) : ?>
 			<table class="wp-list-table widefat fixed striped">
 				<thead>
 					<tr>
 						<th style="width: 40px;"><?php esc_html_e( '#', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 120px;"><?php esc_html_e( 'IPアドレス', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 50px;"><?php esc_html_e( '国', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 80px;"><?php esc_html_e( 'AS番号', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 100px;"><?php esc_html_e( '国名', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 100px;"><?php esc_html_e( '地域', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 100px;"><?php esc_html_e( '市', 'trustbrain-ip-access-control' ); ?></th>
-						<th style="width: 80px;"><?php esc_html_e( 'ブロック数', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 120px;"><?php esc_html_e( 'IP address', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 50px;"><?php esc_html_e( 'Country', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 80px;"><?php esc_html_e( 'AS number', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 100px;"><?php esc_html_e( 'Country name', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 100px;"><?php esc_html_e( 'Region', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 100px;"><?php esc_html_e( 'City', 'trustbrain-ip-access-control' ); ?></th>
+						<th style="width: 80px;"><?php esc_html_e( 'Block count', 'trustbrain-ip-access-control' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -645,24 +645,24 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 				</tbody>
 			</table>
 		<?php else : ?>
-			<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+			<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 		<?php endif; ?>
 	</div>
 
 	<!-- バックエンドPHPとフロントURI -->
 	<div id="section-access-detail" class="card" style="margin-top: 20px;">
-		<h2><?php esc_html_e( 'アクセス詳細統計 (TOP30)', 'trustbrain-ip-access-control' ); ?></h2>
+		<h2><?php esc_html_e( 'Access detail statistics (TOP 30)', 'trustbrain-ip-access-control' ); ?></h2>
 
 		<div style="display: flex; gap: 20px; flex-wrap: wrap;">
 			<!-- バックエンドPHP -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( 'バックエンドPHP', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'Backend PHP', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_backend_php_files ) ) : ?>
 					<table class="wp-list-table widefat fixed striped">
 						<thead>
 							<tr>
-								<th><?php esc_html_e( 'PHPファイル', 'trustbrain-ip-access-control' ); ?></th>
-								<th style="width: 100px;"><?php esc_html_e( 'ブロック数', 'trustbrain-ip-access-control' ); ?></th>
+								<th><?php esc_html_e( 'PHP file', 'trustbrain-ip-access-control' ); ?></th>
+								<th style="width: 100px;"><?php esc_html_e( 'Block count', 'trustbrain-ip-access-control' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -675,19 +675,19 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 						</tbody>
 					</table>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<!-- フロントURI -->
 			<div style="flex: 1; min-width: 300px;">
-				<h3><?php esc_html_e( 'フロントURI', 'trustbrain-ip-access-control' ); ?></h3>
+				<h3><?php esc_html_e( 'Frontend URI', 'trustbrain-ip-access-control' ); ?></h3>
 				<?php if ( ! empty( $tbipac_frontend_uris ) ) : ?>
 					<table class="wp-list-table widefat fixed striped">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'URI', 'trustbrain-ip-access-control' ); ?></th>
-								<th style="width: 100px;"><?php esc_html_e( 'ブロック数', 'trustbrain-ip-access-control' ); ?></th>
+								<th style="width: 100px;"><?php esc_html_e( 'Block count', 'trustbrain-ip-access-control' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -700,7 +700,7 @@ $tbipac_weekday_stats = tbipac_access_logger_get_weekday_stats( $tbipac_date_arg
 						</tbody>
 					</table>
 				<?php else : ?>
-					<p><?php esc_html_e( 'データがありません。', 'trustbrain-ip-access-control' ); ?></p>
+					<p><?php esc_html_e( 'No data available.', 'trustbrain-ip-access-control' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>

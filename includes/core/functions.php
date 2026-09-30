@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function tbipac_permission_denied() {
-	wp_die( esc_html__( 'このページにアクセスする権限がありません。', 'trustbrain-ip-access-control' ) );
+	wp_die( esc_html__( 'You do not have permission to access this page.', 'trustbrain-ip-access-control' ) );
 }
 
 /**

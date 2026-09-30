@@ -65,7 +65,7 @@ function tbipac_enqueue_admin_styles( $hook ) {
 				'hourlyStats'        => array(),
 				'weekdayStats'       => array(),
 				'i18n'               => array(
-					'blockCount' => __( 'ブロック数', 'trustbrain-ip-access-control' ),
+					'blockCount' => __( 'Block count', 'trustbrain-ip-access-control' ),
 				),
 			)
 		);
@@ -100,39 +100,39 @@ function tbipac_enqueue_admin_styles( $hook ) {
 				'currentIp' => tbipac_ip_block_get_client_ip(),
 				'adminEmail' => get_option( 'admin_email' ),
 				'i18n' => array(
-					'communicationError'    => __( '通信エラーが発生しました。', 'trustbrain-ip-access-control' ),
-					'generalError'          => __( 'エラーが発生しました。', 'trustbrain-ip-access-control' ),
-					'emailSent'             => __( 'メールを送信しました。', 'trustbrain-ip-access-control' ),
-					'selectFile'            => __( 'ファイルを選択してください。', 'trustbrain-ip-access-control' ),
-					'importing'             => __( 'インポート中...', 'trustbrain-ip-access-control' ),
-					'alreadyRegistered'     => __( 'このIPアドレスは既に登録されています。', 'trustbrain-ip-access-control' ),
-					'added'                 => __( '追加しました', 'trustbrain-ip-access-control' ),
-					'copied'                => __( 'コピーしました', 'trustbrain-ip-access-control' ),
-					'unsavedChanges'        => __( '未保存の変更があります。先に設定を保存してください。', 'trustbrain-ip-access-control' ),
-					'confirmRegenerate'     => __( '現在のURLを無効化して新しいURLを発行します。続行しますか？', 'trustbrain-ip-access-control' ),
-					'confirmRevoke'         => __( '緊急アクセスURLを無効化します。続行しますか？', 'trustbrain-ip-access-control' ),
-					'enterEmail'            => __( 'メールアドレスを入力してください。', 'trustbrain-ip-access-control' ),
-					'emailSendFailed'       => __( 'メール送信に失敗しました。', 'trustbrain-ip-access-control' ),
-					'confirmReset'          => __( 'すべての設定に初期設定を適用します。この操作は取り消せません。続行しますか？', 'trustbrain-ip-access-control' ),
-					'applying'              => __( '適用中...', 'trustbrain-ip-access-control' ),
-					'resetFailed'           => __( '初期設定の適用に失敗しました。', 'trustbrain-ip-access-control' ),
-					'warning'               => __( '注意:', 'trustbrain-ip-access-control' ),
-					'duplicateIps'          => __( '次のIPが許可リストと拒否リストの両方に含まれています（許可リストが優先されます）:', 'trustbrain-ip-access-control' ),
-					'invalidInputs'         => __( '無効な入力値:', 'trustbrain-ip-access-control' ),
-					'errInvalidIp'          => __( '無効なIPアドレスです', 'trustbrain-ip-access-control' ),
-					'errInvalidIpOrAsn'     => __( '無効なIPアドレスまたはASNです', 'trustbrain-ip-access-control' ),
-					'errInvalidCountryCode' => __( '国コードは2文字の英字で入力してください', 'trustbrain-ip-access-control' ),
-					'errInvalidInput'       => __( '入力値が無効です', 'trustbrain-ip-access-control' ),
-					'saving'                => __( '保存中...', 'trustbrain-ip-access-control' ),
-					'saveFailed'            => __( '保存に失敗しました。', 'trustbrain-ip-access-control' ),
-					'saveChanges'           => __( '変更を保存', 'trustbrain-ip-access-control' ),
-					'confirmExport'         => __( '未保存の変更があります。エクスポートは保存済みの設定が対象です。続行しますか？', 'trustbrain-ip-access-control' ),
-					'unsavedLeaving'        => __( '未保存の変更があります。ページを離れますか？', 'trustbrain-ip-access-control' ),
-					'error'                 => __( 'エラー', 'trustbrain-ip-access-control' ),
-					'confirmClearBypass'    => __( '緊急バイパスを解除しますか？解除後、IP制限が適用されます。', 'trustbrain-ip-access-control' ),
-					'clearing'              => __( '解除中...', 'trustbrain-ip-access-control' ),
-					'clear'                 => __( '解除', 'trustbrain-ip-access-control' ),
-					'bypassClearedBlocked'  => __( 'バイパスを解除しました。IP制限が適用されたためアクセスがブロックされます。', 'trustbrain-ip-access-control' ),
+					'communicationError'    => __( 'A communication error occurred.', 'trustbrain-ip-access-control' ),
+					'generalError'          => __( 'An error occurred.', 'trustbrain-ip-access-control' ),
+					'emailSent'             => __( 'Email sent.', 'trustbrain-ip-access-control' ),
+					'selectFile'            => __( 'Please select a file.', 'trustbrain-ip-access-control' ),
+					'importing'             => __( 'Importing...', 'trustbrain-ip-access-control' ),
+					'alreadyRegistered'     => __( 'This IP address is already registered.', 'trustbrain-ip-access-control' ),
+					'added'                 => __( 'Added', 'trustbrain-ip-access-control' ),
+					'copied'                => __( 'Copied', 'trustbrain-ip-access-control' ),
+					'unsavedChanges'        => __( 'There are unsaved changes. Please save the settings first.', 'trustbrain-ip-access-control' ),
+					'confirmRegenerate'     => __( 'Disable the current URL and issue a new one. Continue?', 'trustbrain-ip-access-control' ),
+					'confirmRevoke'         => __( 'This will disable the emergency access URL. Continue?', 'trustbrain-ip-access-control' ),
+					'enterEmail'            => __( 'Please enter an email address.', 'trustbrain-ip-access-control' ),
+					'emailSendFailed'       => __( 'Failed to send email.', 'trustbrain-ip-access-control' ),
+					'confirmReset'          => __( 'Initial settings will be applied to all settings. This operation cannot be undone. Continue?', 'trustbrain-ip-access-control' ),
+					'applying'              => __( 'Applying...', 'trustbrain-ip-access-control' ),
+					'resetFailed'           => __( 'Failed to apply initial settings.', 'trustbrain-ip-access-control' ),
+					'warning'               => __( 'Note:', 'trustbrain-ip-access-control' ),
+					'duplicateIps'          => __( 'The following IPs are in both the allow and deny lists (the allow list takes precedence):', 'trustbrain-ip-access-control' ),
+					'invalidInputs'         => __( 'Invalid input value:', 'trustbrain-ip-access-control' ),
+					'errInvalidIp'          => __( 'Invalid IP address', 'trustbrain-ip-access-control' ),
+					'errInvalidIpOrAsn'     => __( 'Invalid IP address or ASN', 'trustbrain-ip-access-control' ),
+					'errInvalidCountryCode' => __( 'Please enter a 2-letter country code', 'trustbrain-ip-access-control' ),
+					'errInvalidInput'       => __( 'Invalid input value', 'trustbrain-ip-access-control' ),
+					'saving'                => __( 'Saving...', 'trustbrain-ip-access-control' ),
+					'saveFailed'            => __( 'Failed to save.', 'trustbrain-ip-access-control' ),
+					'saveChanges'           => __( 'Save changes', 'trustbrain-ip-access-control' ),
+					'confirmExport'         => __( 'There are unsaved changes. Export targets saved settings only. Continue?', 'trustbrain-ip-access-control' ),
+					'unsavedLeaving'        => __( 'There are unsaved changes. Leave this page?', 'trustbrain-ip-access-control' ),
+					'error'                 => __( 'Error', 'trustbrain-ip-access-control' ),
+					'confirmClearBypass'    => __( 'Cancel the emergency bypass? After cancellation, IP restrictions will be applied.', 'trustbrain-ip-access-control' ),
+					'clearing'              => __( 'Disabling...', 'trustbrain-ip-access-control' ),
+					'clear'                 => __( 'Disable', 'trustbrain-ip-access-control' ),
+					'bypassClearedBlocked'  => __( 'Bypass cancelled. Access will be blocked as IP restrictions are now applied.', 'trustbrain-ip-access-control' ),
 				),
 			)
 		);
@@ -160,14 +160,14 @@ function tbipac_enqueue_admin_styles( $hook ) {
 			array(
 				'unregisteredSchedules' => array(),
 				'i18n' => array(
-					'unregisteredSchedules' => __( '未登録のスケジュールがあります', 'trustbrain-ip-access-control' ),
-					'confirmNavigate'       => __( 'このまま移動しますか？', 'trustbrain-ip-access-control' ),
-					'lastUpdated'           => __( '最終更新:', 'trustbrain-ip-access-control' ),
-					'geolite2Auto'          => __( 'GeoLite2自動更新', 'trustbrain-ip-access-control' ),
-					'logCleanup'            => __( 'ログクリーンアップ', 'trustbrain-ip-access-control' ),
-					'cacheCleanup'          => __( 'キャッシュクリーンアップ', 'trustbrain-ip-access-control' ),
-					'communicationError'   => __( '通信エラーが発生しました。', 'trustbrain-ip-access-control' ),
-					'noJudgmentCache'       => __( '判定結果キャッシュはありません。', 'trustbrain-ip-access-control' ),
+					'unregisteredSchedules' => __( 'There are unregistered schedules', 'trustbrain-ip-access-control' ),
+					'confirmNavigate'       => __( 'Continue to navigate?', 'trustbrain-ip-access-control' ),
+					'lastUpdated'           => __( 'Last updated:', 'trustbrain-ip-access-control' ),
+					'geolite2Auto'          => __( 'GeoLite2 auto-update', 'trustbrain-ip-access-control' ),
+					'logCleanup'            => __( 'Log cleanup', 'trustbrain-ip-access-control' ),
+					'cacheCleanup'          => __( 'Cache cleanup', 'trustbrain-ip-access-control' ),
+					'communicationError'   => __( 'A communication error occurred.', 'trustbrain-ip-access-control' ),
+					'noJudgmentCache'       => __( 'No judgment cache.', 'trustbrain-ip-access-control' ),
 				),
 			)
 		);
@@ -370,17 +370,17 @@ function tbipac_ip_block_do_reset() {
  */
 function tbipac_ip_block_settings_reset_ajax() {
 	if ( ! check_ajax_referer( 'tbipac_ip_block_reset', 'tbipac_ip_block_reset_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$defaults = tbipac_ip_block_do_reset();
 
 	wp_send_json_success( array(
-		'message'  => __( '初期設定を適用しました。', 'trustbrain-ip-access-control' ),
+		'message'  => __( 'Initial settings applied.', 'trustbrain-ip-access-control' ),
 		'defaults' => array(
 			'ip_whitelist'                         => implode( "\n", $defaults['ip_whitelist'] ),
 			'ip_blacklist'                         => implode( "\n", $defaults['ip_blacklist'] ),
@@ -491,12 +491,12 @@ function tbipac_validate_ip_list( $input ) {
 function tbipac_ip_block_settings_save_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_ip_block_settings', 'tbipac_ip_block_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// バリデーションエラーを収集
@@ -672,7 +672,7 @@ function tbipac_ip_block_settings_save_ajax() {
 	// バリデーションエラーがあれば保存せずにエラーを返す
 	if ( ! empty( $validation_errors ) ) {
 		wp_send_json_error( array(
-			'message'           => __( '入力内容に問題があります。修正してください。', 'trustbrain-ip-access-control' ),
+			'message'           => __( 'There is a problem with your input. Please correct it.', 'trustbrain-ip-access-control' ),
 			'validation_errors' => $validation_errors,
 		) );
 	}
@@ -725,7 +725,7 @@ function tbipac_ip_block_settings_save_ajax() {
 	tbipac_ip_block_clear_all_cache();
 
 	wp_send_json_success( array(
-		'message'              => __( '設定を保存しました。', 'trustbrain-ip-access-control' ),
+		'message'              => __( 'Settings saved.', 'trustbrain-ip-access-control' ),
 		'ip_whitelist'         => implode( "\n", $ip_whitelist ),
 		'ip_blacklist'         => implode( "\n", $ip_blacklist ),
 		'frontend_ip_blacklist' => implode( "\n", $frontend_ip_blacklist ),
@@ -743,12 +743,12 @@ add_action( 'wp_ajax_tbipac_ip_block_save', 'tbipac_ip_block_settings_save_ajax'
 function tbipac_generate_emergency_url_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_emergency_url', 'tbipac_emergency_url_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// トークン生成（64文字のランダム文字列）
@@ -762,7 +762,7 @@ function tbipac_generate_emergency_url_ajax() {
 	update_option( 'tbipac_emergency_token', $token_data );
 
 	wp_send_json_success( array(
-		'message' => __( '緊急アクセスURLを発行しました。', 'trustbrain-ip-access-control' ),
+		'message' => __( 'Emergency access URL has been issued.', 'trustbrain-ip-access-control' ),
 		'url'     => admin_url( 'admin.php?page=trustbrain-ip-access-control&emergency_token=' . $token ),
 	) );
 }
@@ -777,12 +777,12 @@ add_action( 'wp_ajax_tbipac_generate_emergency_url', 'tbipac_generate_emergency_
 function tbipac_revoke_emergency_url_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_emergency_url', 'tbipac_emergency_url_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	delete_option( 'tbipac_emergency_token' );
@@ -792,7 +792,7 @@ function tbipac_revoke_emergency_url_ajax() {
 	tbipac_ip_block_clear_bypass_cookie();
 
 	wp_send_json_success( array(
-		'message' => __( '緊急アクセスURLを無効化しました。', 'trustbrain-ip-access-control' ),
+		'message' => __( 'Emergency access URL has been disabled.', 'trustbrain-ip-access-control' ),
 	) );
 }
 add_action( 'wp_ajax_tbipac_revoke_emergency_url', 'tbipac_revoke_emergency_url_ajax' );
@@ -806,19 +806,19 @@ add_action( 'wp_ajax_tbipac_revoke_emergency_url', 'tbipac_revoke_emergency_url_
 function tbipac_clear_emergency_bypass_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_emergency_url', 'tbipac_emergency_url_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// バイパスCookieを削除
 	tbipac_ip_block_clear_bypass_cookie();
 
 	wp_send_json_success( array(
-		'message' => __( '緊急バイパスを解除しました。', 'trustbrain-ip-access-control' ),
+		'message' => __( 'Emergency bypass has been cancelled.', 'trustbrain-ip-access-control' ),
 	) );
 }
 add_action( 'wp_ajax_tbipac_clear_emergency_bypass', 'tbipac_clear_emergency_bypass_ajax' );
@@ -834,12 +834,12 @@ add_action( 'wp_ajax_tbipac_clear_emergency_bypass', 'tbipac_clear_emergency_byp
 function tbipac_preview_detected_ip_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_ip_block_settings', 'nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$method = isset( $_POST['method'] ) ? sanitize_text_field( wp_unslash( $_POST['method'] ) ) : 'remote_addr';
@@ -870,23 +870,23 @@ add_action( 'wp_ajax_tbipac_preview_detected_ip', 'tbipac_preview_detected_ip_aj
 function tbipac_send_emergency_url_email_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_emergency_url', 'tbipac_emergency_url_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	$email = str_replace( array( "\r", "\n" ), '', $email ); // ヘッダーインジェクション対策（改行除去）
 	if ( ! is_email( $email ) ) {
-		wp_send_json_error( array( 'message' => __( '有効なメールアドレスを入力してください。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Please enter a valid email address.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$token_data = get_option( 'tbipac_emergency_token', array() );
 	if ( empty( $token_data['token'] ) ) {
-		wp_send_json_error( array( 'message' => __( '緊急アクセスURLが発行されていません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'No emergency access URL has been issued.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$emergency_url = admin_url( 'admin.php?page=trustbrain-ip-access-control&emergency_token=' . $token_data['token'] );
@@ -894,26 +894,26 @@ function tbipac_send_emergency_url_email_ajax() {
 
 	$subject = sprintf(
 		/* translators: %s: site name */
-		__( '[%s] 緊急アクセスURL', 'trustbrain-ip-access-control' ),
+		__( '[%s] Emergency access URL', 'trustbrain-ip-access-control' ),
 		$site_name
 	);
 
 	$message = sprintf(
 		/* translators: 1: site name, 2: emergency URL */
 		__(
-			'%1$s の緊急アクセスURLです。
+			'Emergency access URL for %1$s.
 
-以下のURLを使用すると、IP制限・国コード制限を回避してログイン画面にアクセスできます。
+Using the URL below, you can access the login screen while bypassing IP and country code restrictions.
 
-緊急アクセスURL:
+Emergency access URL:
 %2$s
 
-【注意事項】
-・このURLを知っている人は誰でもログイン画面にアクセスできます
-・URLの漏洩にご注意ください
-・ログイン自体は通常通りID/パスワードが必要です
+[Important notes]
+- Anyone who knows this URL can access the login screen.
+- Please be careful not to leak the URL.
+- Login itself still requires the usual ID and password.
 
-このメールは IP Access Control プラグインから送信されました。',
+This email was sent by the IP Access Control plugin.',
 			'trustbrain-ip-access-control'
 		),
 		$site_name,
@@ -924,10 +924,10 @@ function tbipac_send_emergency_url_email_ajax() {
 
 	if ( $sent ) {
 		wp_send_json_success( array(
-			'message' => __( 'メールを送信しました。', 'trustbrain-ip-access-control' ),
+			'message' => __( 'Email sent.', 'trustbrain-ip-access-control' ),
 		) );
 	} else {
-		wp_send_json_error( array( 'message' => __( 'メール送信に失敗しました。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Failed to send email.', 'trustbrain-ip-access-control' ) ) );
 	}
 }
 add_action( 'wp_ajax_tbipac_send_emergency_url_email', 'tbipac_send_emergency_url_email_ajax' );
@@ -941,33 +941,33 @@ add_action( 'wp_ajax_tbipac_send_emergency_url_email', 'tbipac_send_emergency_ur
 function tbipac_ip_block_settings_import_ajax() {
 	// nonceチェック
 	if ( ! check_ajax_referer( 'tbipac_ip_block_import', 'tbipac_ip_block_import_nonce', false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// 権限チェック
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	if ( empty( $_FILES['import_file']['tmp_name'] ) ) {
-		wp_send_json_error( array( 'message' => __( 'ファイルを選択してください。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Please select a file.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// ファイルサイズ上限チェック（1MB）
 	if ( isset( $_FILES['import_file']['size'] ) && $_FILES['import_file']['size'] > 1 * 1024 * 1024 ) {
-		wp_send_json_error( array( 'message' => __( 'ファイルサイズが大きすぎます（上限: 1MB）。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'File size is too large (limit: 1MB).', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$file_content = file_get_contents( sanitize_text_field( $_FILES['import_file']['tmp_name'] ) );
 	$import_data = json_decode( $file_content, true );
 
 	if ( ! is_array( $import_data ) ) {
-		wp_send_json_error( array( 'message' => __( '無効なファイル形式です。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid file format.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// エクスポートタイプのチェック
 	if ( ! isset( $import_data['export_type'] ) || $import_data['export_type'] !== 'tbipac_ip_block' ) {
-		wp_send_json_error( array( 'message' => __( 'このプラグインのエクスポートファイルではありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'This is not an export file for this plugin.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	// IPリストのインポート（コメント対応）
@@ -1190,13 +1190,13 @@ function tbipac_ip_block_settings_import_ajax() {
 
 	// 成功レスポンス
 	$response = array(
-		'message' => __( '設定をインポートしました。', 'trustbrain-ip-access-control' ),
+		'message' => __( 'Settings imported.', 'trustbrain-ip-access-control' ),
 	);
 	if ( ! empty( $skipped_targets ) ) {
 		$response['skipped'] = $skipped_targets;
 		$response['message'] .= ' ' . sprintf(
 			/* translators: %s: list of skipped items */
-			__( '以下の保護対象は存在しないためスキップされました: %s', 'trustbrain-ip-access-control' ),
+			__( 'The following protection targets do not exist and were skipped: %s', 'trustbrain-ip-access-control' ),
 			implode( ', ', $skipped_targets )
 		);
 		$response['type'] = 'warning';
@@ -1217,13 +1217,13 @@ add_action( 'wp_ajax_tbipac_ip_block_import', 'tbipac_ip_block_settings_import_a
  */
 function tbipac_maintenance_save_ajax() {
 	if ( ! check_ajax_referer( 'tbipac_maintenance', false, false ) ) {
-		wp_send_json_error( array( 'message' => __( '不正なリクエストです。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Invalid request.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$is_multisite = is_multisite();
 	$required_capability = $is_multisite ? 'manage_network_options' : 'manage_options';
 	if ( ! current_user_can( $required_capability ) ) {
-		wp_send_json_error( array( 'message' => __( '権限がありません。', 'trustbrain-ip-access-control' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'trustbrain-ip-access-control' ) ) );
 	}
 
 	$action_type = isset( $_POST['action_type'] ) ? sanitize_text_field( wp_unslash( $_POST['action_type'] ) ) : '';
@@ -1234,10 +1234,10 @@ function tbipac_maintenance_save_ajax() {
 
 			// バリデーション
 			if ( empty( $license_key ) ) {
-				wp_send_json_error( array( 'message' => __( 'ライセンスキーを入力してください。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Please enter a license key.', 'trustbrain-ip-access-control' ) ) );
 			}
 			if ( strlen( $license_key ) > 100 || ! preg_match( '/^[A-Za-z0-9_-]+$/', $license_key ) ) {
-				wp_send_json_error( array( 'message' => __( '設定値が不正です。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid setting value.', 'trustbrain-ip-access-control' ) ) );
 			}
 
 			$messages = array();
@@ -1247,7 +1247,7 @@ function tbipac_maintenance_save_ajax() {
 			} else {
 				update_option( 'tbipac_maxmind_license_key', $license_key );
 			}
-			$messages[] = __( 'ライセンスキーを保存しました。', 'trustbrain-ip-access-control' );
+			$messages[] = __( 'License key saved.', 'trustbrain-ip-access-control' );
 
 			$db_update_success = false;
 			if ( ! empty( $license_key ) ) {
@@ -1275,8 +1275,8 @@ function tbipac_maintenance_save_ajax() {
 					$next_events = array_filter( array( $next_event1, $next_event2 ) );
 					$messages[] = sprintf(
 						/* translators: %s: next scheduled date */
-						__( 'GeoLite2自動更新スケジュールを登録しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-						! empty( $next_events ) ? tbipac_format_datetime( min( $next_events ) ) : __( '未設定', 'trustbrain-ip-access-control' )
+						__( 'GeoLite2 auto-update schedule registered. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+						! empty( $next_events ) ? tbipac_format_datetime( min( $next_events ) ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 					);
 				}
 				if ( isset( $_POST['enable_ip_log_cleanup_schedule'] ) ) {
@@ -1285,8 +1285,8 @@ function tbipac_maintenance_save_ajax() {
 					$next_event = wp_next_scheduled( 'tbipac_ip_log_cleanup' );
 					$messages[] = sprintf(
 						/* translators: %s: next scheduled date */
-						__( 'ログクリーンアップスケジュールを登録しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-						$next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' )
+						__( 'Log cleanup schedule registered. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+						$next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 					);
 				}
 				if ( isset( $_POST['enable_cache_cleanup_schedule'] ) ) {
@@ -1295,8 +1295,8 @@ function tbipac_maintenance_save_ajax() {
 					$next_event = wp_next_scheduled( 'tbipac_cache_cleanup' );
 					$messages[] = sprintf(
 						/* translators: %s: next scheduled date */
-						__( 'キャッシュクリーンアップスケジュールを登録しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-						$next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' )
+						__( 'Cache cleanup schedule registered. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+						$next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 					);
 				}
 			}
@@ -1331,22 +1331,22 @@ function tbipac_maintenance_save_ajax() {
 				wp_send_json_success( array(
 					'message' => sprintf(
 						/* translators: %s: next scheduled date */
-						__( 'GeoLite2自動更新のスケジュール設定を保存しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-						$next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' )
+						__( 'GeoLite2 auto-update schedule settings saved. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+						$next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 					),
 					'schedule1' => sprintf( '%s %s', $weekday_labels[ $opt['weekday1'] ] ?? '', tbipac_format_time_setting( $opt['hour1'], $opt['minute1'] ) ),
 					'schedule2' => sprintf( '%s %s', $weekday_labels[ $opt['weekday2'] ] ?? '', tbipac_format_time_setting( $opt['hour2'], $opt['minute2'] ) ),
-					'next'      => $next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' ),
+					'next'      => $next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' ),
 				) );
 			} else {
-				wp_send_json_error( array( 'message' => __( '設定値が不正です。曜日が重複していないか、各値が許可範囲内か確認してください。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid setting value. Please check that days of week are not duplicated and each value is within the allowed range.', 'trustbrain-ip-access-control' ) ) );
 			}
 			break;
 
 		case 'update_databases':
 			$license_key = $is_multisite ? get_site_option( 'tbipac_maxmind_license_key', '' ) : get_option( 'tbipac_maxmind_license_key', '' );
 			if ( empty( $license_key ) ) {
-				wp_send_json_error( array( 'message' => __( 'ライセンスキーを設定してください。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Please set a license key.', 'trustbrain-ip-access-control' ) ) );
 			}
 			$update_results = tbipac_update_geolite2_databases( $license_key );
 			if ( $update_results['success'] ) {
@@ -1399,7 +1399,7 @@ function tbipac_maintenance_save_ajax() {
 				 ! in_array( $minute, $valid_minutes, true ) ||
 				 ! in_array( $day, $valid_days, true ) ||
 				 ! in_array( $weekday, $valid_weekdays, true ) ) {
-				wp_send_json_error( array( 'message' => __( '設定値が不正です。各値が許可範囲内か確認してください。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid setting value. Please verify each value is within the allowed range.', 'trustbrain-ip-access-control' ) ) );
 			}
 
 			tbipac_update_schedule_options( 'ip_log_cleanup_', $schedule, $hour, $minute, $day, $weekday );
@@ -1417,15 +1417,15 @@ function tbipac_maintenance_save_ajax() {
 			wp_send_json_success( array(
 				'message'   => sprintf(
 					/* translators: %s: next scheduled date */
-					__( 'ログクリーンアップ設定を保存しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-					$next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' )
+					__( 'Log cleanup settings saved. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+					$next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 				),
 				'retention' => $retention_days,
 				'schedule'  => $schedule_labels[ $schedule ] ?? $schedule,
 				'weekday'   => $weekday_labels[ $weekday ] ?? '',
 				'day'       => $day,
 				'time'      => sprintf( '%s (%s)', tbipac_format_time_setting( $hour, $minute ), wp_timezone_string() ),
-				'next'      => $next_event ? tbipac_format_datetime( $next_event ) : __( '未設定', 'trustbrain-ip-access-control' ),
+				'next'      => $next_event ? tbipac_format_datetime( $next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' ),
 				'schedule_type' => $schedule,
 			) );
 			break;
@@ -1438,11 +1438,11 @@ function tbipac_maintenance_save_ajax() {
 			if ( $deleted_count !== false ) {
 				wp_send_json_success( array(
 					/* translators: %d: number of deleted log entries */
-					'message' => sprintf( __( '%d件のIPブロックログを削除しました。', 'trustbrain-ip-access-control' ), $deleted_count ),
+					'message' => sprintf( __( 'Deleted %d IP block log entries.', 'trustbrain-ip-access-control' ), $deleted_count ),
 					'lastrun' => tbipac_format_datetime( time(), true ),
 				) );
 			} else {
-				wp_send_json_error( array( 'message' => __( 'ログクリーンアップに失敗しました。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Log cleanup failed.', 'trustbrain-ip-access-control' ) ) );
 			}
 			break;
 
@@ -1457,15 +1457,15 @@ function tbipac_maintenance_save_ajax() {
 				wp_send_json_success( array(
 					'message'    => sprintf(
 						/* translators: %s: next scheduled date */
-						__( 'キャッシュクリーンアップ設定を保存しました。次回実行予定: %s', 'trustbrain-ip-access-control' ),
-						$cache_next_event ? tbipac_format_datetime( $cache_next_event ) : __( '未設定', 'trustbrain-ip-access-control' )
+						__( 'Cache cleanup settings saved. Next scheduled run: %s', 'trustbrain-ip-access-control' ),
+						$cache_next_event ? tbipac_format_datetime( $cache_next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' )
 					),
 					'expiration' => $exp_options[ $saved_exp ] ?? $saved_exp . '秒',
 					'interval'   => $int_options[ $saved_int ] ?? $saved_int,
-					'next'       => $cache_next_event ? tbipac_format_datetime( $cache_next_event ) : __( '未設定', 'trustbrain-ip-access-control' ),
+					'next'       => $cache_next_event ? tbipac_format_datetime( $cache_next_event ) : __( 'Not configured', 'trustbrain-ip-access-control' ),
 				) );
 			} else {
-				wp_send_json_error( array( 'message' => __( '設定値が不正です。各値が許可範囲内か確認してください。', 'trustbrain-ip-access-control' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid setting value. Please verify each value is within the allowed range.', 'trustbrain-ip-access-control' ) ) );
 			}
 			break;
 
@@ -1479,7 +1479,7 @@ function tbipac_maintenance_save_ajax() {
 			wp_send_json_success( array(
 				'message' => sprintf(
 					/* translators: 1: GeoIP cache count, 2: judgment cache count, 3: protection cache count */
-					__( '期限切れキャッシュを削除しました。（GeoIP: %1$d件、判定: %2$d件、保護対象: %3$d件）', 'trustbrain-ip-access-control' ),
+					__( 'Expired caches deleted. (GeoIP: %1$d, judgment: %2$d, protection target: %3$d)', 'trustbrain-ip-access-control' ),
 					$deleted_counts['geoip'],
 					$deleted_counts['judgment'],
 					$deleted_counts['protection']
@@ -1503,11 +1503,11 @@ function tbipac_maintenance_save_ajax() {
 				update_option( 'tbipac_delete_tables_on_uninstall', $delete_tables );
 			}
 
-			wp_send_json_success( array( 'message' => __( 'アンインストール設定を保存しました。', 'trustbrain-ip-access-control' ) ) );
+			wp_send_json_success( array( 'message' => __( 'Uninstall settings saved.', 'trustbrain-ip-access-control' ) ) );
 			break;
 
 		default:
-			wp_send_json_error( array( 'message' => __( '不明な操作です。', 'trustbrain-ip-access-control' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unknown operation.', 'trustbrain-ip-access-control' ) ) );
 			break;
 	}
 }
@@ -1639,8 +1639,8 @@ function tbipac_add_admin_menu() {
 	// アクセス制御設定
 	add_submenu_page(
 		'trustbrain-ip-access-control',
-		__( 'アクセス制御設定', 'trustbrain-ip-access-control' ),
-		__( 'アクセス制御設定', 'trustbrain-ip-access-control' ),
+		__( 'Access Control Settings', 'trustbrain-ip-access-control' ),
+		__( 'Access Control Settings', 'trustbrain-ip-access-control' ),
 		'manage_options',
 		'trustbrain-ip-access-control',
 		'tbipac_ip_block_settings_page'
@@ -1649,8 +1649,8 @@ function tbipac_add_admin_menu() {
 	// ブロックログ
 	add_submenu_page(
 		'trustbrain-ip-access-control',
-		__( 'ブロックログ', 'trustbrain-ip-access-control' ),
-		__( 'ブロックログ', 'trustbrain-ip-access-control' ),
+		__( 'Block log', 'trustbrain-ip-access-control' ),
+		__( 'Block log', 'trustbrain-ip-access-control' ),
 		'manage_options',
 		'trustbrain-ip-access-control-logs',
 		'tbipac_ip_block_logs_page'
@@ -1659,8 +1659,8 @@ function tbipac_add_admin_menu() {
 	// ブロック統計
 	add_submenu_page(
 		'trustbrain-ip-access-control',
-		__( 'ブロック統計', 'trustbrain-ip-access-control' ),
-		__( 'ブロック統計', 'trustbrain-ip-access-control' ),
+		__( 'Block statistics', 'trustbrain-ip-access-control' ),
+		__( 'Block statistics', 'trustbrain-ip-access-control' ),
 		'manage_options',
 		'trustbrain-ip-access-control-analysis',
 		'tbipac_ip_block_analysis_page'
@@ -1670,8 +1670,8 @@ function tbipac_add_admin_menu() {
 	if ( ! is_multisite() ) {
 		add_submenu_page(
 			'trustbrain-ip-access-control',
-			__( 'メンテナンス', 'trustbrain-ip-access-control' ),
-			__( 'メンテナンス', 'trustbrain-ip-access-control' ),
+			__( 'Maintenance', 'trustbrain-ip-access-control' ),
+			__( 'Maintenance', 'trustbrain-ip-access-control' ),
 			'manage_options',
 			'trustbrain-ip-access-control-maintenance',
 			'tbipac_maintenance_page'
@@ -1710,8 +1710,8 @@ function tbipac_add_network_admin_menu() {
 	// ブロックログ
 	add_submenu_page(
 		'trustbrain-ip-access-control-logs',
-		__( 'ブロックログ', 'trustbrain-ip-access-control' ),
-		__( 'ブロックログ', 'trustbrain-ip-access-control' ),
+		__( 'Block log', 'trustbrain-ip-access-control' ),
+		__( 'Block log', 'trustbrain-ip-access-control' ),
 		'manage_network_options',
 		'trustbrain-ip-access-control-logs',
 		'tbipac_ip_block_logs_page'
@@ -1720,8 +1720,8 @@ function tbipac_add_network_admin_menu() {
 	// ブロック統計
 	add_submenu_page(
 		'trustbrain-ip-access-control-logs',
-		__( 'ブロック統計', 'trustbrain-ip-access-control' ),
-		__( 'ブロック統計', 'trustbrain-ip-access-control' ),
+		__( 'Block statistics', 'trustbrain-ip-access-control' ),
+		__( 'Block statistics', 'trustbrain-ip-access-control' ),
 		'manage_network_options',
 		'trustbrain-ip-access-control-analysis',
 		'tbipac_ip_block_analysis_page'
@@ -1730,8 +1730,8 @@ function tbipac_add_network_admin_menu() {
 	// メンテナンス
 	add_submenu_page(
 		'trustbrain-ip-access-control-logs',
-		__( 'メンテナンス', 'trustbrain-ip-access-control' ),
-		__( 'メンテナンス', 'trustbrain-ip-access-control' ),
+		__( 'Maintenance', 'trustbrain-ip-access-control' ),
+		__( 'Maintenance', 'trustbrain-ip-access-control' ),
 		'manage_network_options',
 		'trustbrain-ip-access-control-maintenance',
 		'tbipac_maintenance_page'
@@ -1758,14 +1758,14 @@ if ( is_multisite() ) {
  */
 function tbipac_plugin_action_links( $links ) {
 	$url = admin_url( 'admin.php?page=trustbrain-ip-access-control' );
-	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( '設定', 'trustbrain-ip-access-control' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'trustbrain-ip-access-control' ) . '</a>' );
 	return $links;
 }
 add_filter( 'plugin_action_links_' . TBIPAC_PLUGIN_BASENAME, 'tbipac_plugin_action_links' );
 
 function tbipac_network_plugin_action_links( $links ) {
 	$url = network_admin_url( 'admin.php?page=trustbrain-ip-access-control-maintenance' );
-	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( '設定', 'trustbrain-ip-access-control' ) . '</a>' );
+	array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'trustbrain-ip-access-control' ) . '</a>' );
 	return $links;
 }
 if ( is_multisite() ) {

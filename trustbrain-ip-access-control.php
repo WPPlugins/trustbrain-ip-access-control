@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TrustBrain IP Access Control
- * Description: GeoIPベースのアクセス制御プラグイン - 国別制限、IP許可/拒否リスト、アクセスログ機能
- * Version: 1.0.0
+ * Description: GeoIP-based access control plugin - country restrictions, IP allow/deny lists, and access logging.
+ * Version: 1.0.1
  * Author: TrustBrain
  * Author URI: https://trustbrain.jp/
  * Text Domain: trustbrain-ip-access-control

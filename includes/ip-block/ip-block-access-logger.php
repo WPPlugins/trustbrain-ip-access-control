@@ -416,13 +416,13 @@ function tbipac_access_logger_get_access_target_stats( $args = array() ) {
 
 	// ラベルマッピング
 	$labels = array(
-		'admin'      => __( '管理画面', 'trustbrain-ip-access-control' ),
+		'admin'      => __( 'Backend', 'trustbrain-ip-access-control' ),
 		'rest_api'   => 'REST API',
 		'oembed'     => 'oEmbed',
-		'comment'    => __( 'コメント', 'trustbrain-ip-access-control' ),
-		'trackback'  => __( 'トラックバック', 'trustbrain-ip-access-control' ),
-		'restricted' => __( '制限対象', 'trustbrain-ip-access-control' ),
-		'frontend'   => __( 'フロント', 'trustbrain-ip-access-control' ),
+		'comment'    => __( 'Comment', 'trustbrain-ip-access-control' ),
+		'trackback'  => __( 'Trackback', 'trustbrain-ip-access-control' ),
+		'restricted' => __( 'Restriction target', 'trustbrain-ip-access-control' ),
+		'frontend'   => __( 'Frontend', 'trustbrain-ip-access-control' ),
 	);
 
 	$stats = array();

@@ -517,7 +517,7 @@ function tbipac_update_geolite2_databases( $license_key ) {
 	if ( ! tbipac_create_geoip_directory() ) {
 		return array(
 			'success' => false,
-			'message' => __( 'GeoIPデータベースディレクトリの作成に失敗しました。', 'trustbrain-ip-access-control' ),
+			'message' => __( 'Failed to create the GeoIP database directory.', 'trustbrain-ip-access-control' ),
 		);
 	}
 
@@ -552,7 +552,7 @@ function tbipac_update_geolite2_databases( $license_key ) {
 		if ( is_wp_error( $response ) ) {
 			$error_messages[] = sprintf(
 				/* translators: 1: database name, 2: error message */
-				__( '%1$s のダウンロードに失敗しました: %2$s', 'trustbrain-ip-access-control' ),
+				__( 'Failed to download %1$s: %2$s', 'trustbrain-ip-access-control' ),
 				$db_name,
 				$response->get_error_message()
 			);
@@ -563,7 +563,7 @@ function tbipac_update_geolite2_databases( $license_key ) {
 		if ( 200 !== $response_code ) {
 			$error_messages[] = sprintf(
 				/* translators: 1: database name, 2: response code */
-				__( '%1$s のダウンロードに失敗しました (HTTP %2$d)', 'trustbrain-ip-access-control' ),
+				__( 'Failed to download %1$s (HTTP %2$d)', 'trustbrain-ip-access-control' ),
 				$db_name,
 				$response_code
 			);
@@ -615,14 +615,14 @@ function tbipac_update_geolite2_databases( $license_key ) {
 				} else {
 					$error_messages[] = sprintf(
 						/* translators: %s: database name */
-						__( '%s のファイルコピーに失敗しました。', 'trustbrain-ip-access-control' ),
+						__( 'Failed to copy file for %s.', 'trustbrain-ip-access-control' ),
 						$db_name
 					);
 				}
 			} else {
 				$error_messages[] = sprintf(
 					/* translators: %s: database name */
-					__( '%s のファイルが見つかりませんでした。', 'trustbrain-ip-access-control' ),
+					__( 'File for %s not found.', 'trustbrain-ip-access-control' ),
 					$db_name
 				);
 			}
@@ -633,7 +633,7 @@ function tbipac_update_geolite2_databases( $license_key ) {
 		} catch ( Exception $e ) {
 			$error_messages[] = sprintf(
 				/* translators: 1: database name, 2: error message */
-				__( '%1$s の展開に失敗しました: %2$s', 'trustbrain-ip-access-control' ),
+				__( 'Failed to extract %1$s: %2$s', 'trustbrain-ip-access-control' ),
 				$db_name,
 				$e->getMessage()
 			);
@@ -668,14 +668,14 @@ function tbipac_update_geolite2_databases( $license_key ) {
 	if ( $success_count === count( $databases ) ) {
 		return array(
 			'success' => true,
-			'message' => __( 'すべてのデータベースを正常に更新しました。', 'trustbrain-ip-access-control' ),
+			'message' => __( 'All databases have been successfully updated.', 'trustbrain-ip-access-control' ),
 		);
 	} elseif ( $success_count > 0 ) {
 		return array(
 			'success' => false,
 			'message' => sprintf(
 				/* translators: 1: success count, 2: total count, 3: error messages */
-				__( '%1$d/%2$d のデータベースを更新しました。エラー: %3$s', 'trustbrain-ip-access-control' ),
+				__( 'Updated %1$d/%2$d databases. Errors: %3$s', 'trustbrain-ip-access-control' ),
 				$success_count,
 				count( $databases ),
 				implode( ', ', $error_messages )
@@ -686,7 +686,7 @@ function tbipac_update_geolite2_databases( $license_key ) {
 			'success' => false,
 			'message' => sprintf(
 				/* translators: %s: error messages */
-				__( 'データベースの更新に失敗しました: %s', 'trustbrain-ip-access-control' ),
+				__( 'Failed to update the database: %s', 'trustbrain-ip-access-control' ),
 				implode( ', ', $error_messages )
 			),
 		);

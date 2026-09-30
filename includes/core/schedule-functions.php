@@ -23,23 +23,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 function tbipac_add_custom_schedules( $schedules ) {
 	$schedules['biweekly'] = array(
 		'interval' => 14 * DAY_IN_SECONDS,
-		'display'  => __( '2週間ごと', 'trustbrain-ip-access-control' ),
+		'display'  => __( 'Every 2 weeks', 'trustbrain-ip-access-control' ),
 	);
 	$schedules['monthly'] = array(
 		'interval' => 30 * DAY_IN_SECONDS,
-		'display'  => __( '毎月', 'trustbrain-ip-access-control' ),
+		'display'  => __( 'Monthly', 'trustbrain-ip-access-control' ),
 	);
 	$schedules['tbipac_15min'] = array(
 		'interval' => 15 * MINUTE_IN_SECONDS,
-		'display'  => __( '15分ごと', 'trustbrain-ip-access-control' ),
+		'display'  => __( 'Every 15 minutes', 'trustbrain-ip-access-control' ),
 	);
 	$schedules['tbipac_30min'] = array(
 		'interval' => 30 * MINUTE_IN_SECONDS,
-		'display'  => __( '30分ごと', 'trustbrain-ip-access-control' ),
+		'display'  => __( 'Every 30 minutes', 'trustbrain-ip-access-control' ),
 	);
 	$schedules['tbipac_6hours'] = array(
 		'interval' => 6 * HOUR_IN_SECONDS,
-		'display'  => __( '6時間ごと', 'trustbrain-ip-access-control' ),
+		'display'  => __( 'Every 6 hours', 'trustbrain-ip-access-control' ),
 	);
 	return $schedules;
 }
@@ -73,10 +73,10 @@ function tbipac_get_schedule_opt( $prefix ) {
  */
 function tbipac_schedule_options() {
 	return array(
-		'daily'    => __( '毎日', 'trustbrain-ip-access-control' ),
-		'weekly'   => __( '毎週', 'trustbrain-ip-access-control' ),
-		'biweekly' => __( '隔週', 'trustbrain-ip-access-control' ),
-		'monthly'  => __( '毎月', 'trustbrain-ip-access-control' ),
+		'daily'    => __( 'Daily', 'trustbrain-ip-access-control' ),
+		'weekly'   => __( 'Weekly', 'trustbrain-ip-access-control' ),
+		'biweekly' => __( 'Bi-weekly', 'trustbrain-ip-access-control' ),
+		'monthly'  => __( 'Monthly', 'trustbrain-ip-access-control' ),
 	);
 }
 
@@ -88,13 +88,13 @@ function tbipac_schedule_options() {
  */
 function tbipac_weekday_options() {
 	return array(
-		1 => __( '月曜日', 'trustbrain-ip-access-control' ),
-		2 => __( '火曜日', 'trustbrain-ip-access-control' ),
-		3 => __( '水曜日', 'trustbrain-ip-access-control' ),
-		4 => __( '木曜日', 'trustbrain-ip-access-control' ),
-		5 => __( '金曜日', 'trustbrain-ip-access-control' ),
-		6 => __( '土曜日', 'trustbrain-ip-access-control' ),
-		7 => __( '日曜日', 'trustbrain-ip-access-control' ),
+		1 => __( 'Monday', 'trustbrain-ip-access-control' ),
+		2 => __( 'Tuesday', 'trustbrain-ip-access-control' ),
+		3 => __( 'Wednesday', 'trustbrain-ip-access-control' ),
+		4 => __( 'Thursday', 'trustbrain-ip-access-control' ),
+		5 => __( 'Friday', 'trustbrain-ip-access-control' ),
+		6 => __( 'Saturday', 'trustbrain-ip-access-control' ),
+		7 => __( 'Sunday', 'trustbrain-ip-access-control' ),
 	);
 }
 
@@ -530,10 +530,10 @@ function tbipac_register_geolite2_default_schedule() {
  */
 function tbipac_cache_expiration_options() {
 	return array(
-		1800  => __( '30分', 'trustbrain-ip-access-control' ),
-		3600  => __( '1時間', 'trustbrain-ip-access-control' ),
-		10800 => __( '3時間', 'trustbrain-ip-access-control' ),
-		21600 => __( '6時間', 'trustbrain-ip-access-control' ),
+		1800  => __( '30 minutes', 'trustbrain-ip-access-control' ),
+		3600  => __( '1 hour', 'trustbrain-ip-access-control' ),
+		10800 => __( '3 hours', 'trustbrain-ip-access-control' ),
+		21600 => __( '6 hours', 'trustbrain-ip-access-control' ),
 	);
 }
 
@@ -545,10 +545,10 @@ function tbipac_cache_expiration_options() {
  */
 function tbipac_cache_cleanup_interval_options() {
 	return array(
-		'tbipac_15min'  => __( '15分ごと', 'trustbrain-ip-access-control' ),
-		'tbipac_30min'  => __( '30分ごと', 'trustbrain-ip-access-control' ),
-		'hourly'         => __( '1時間ごと', 'trustbrain-ip-access-control' ),
-		'tbipac_6hours' => __( '6時間ごと', 'trustbrain-ip-access-control' ),
+		'tbipac_15min'  => __( 'Every 15 minutes', 'trustbrain-ip-access-control' ),
+		'tbipac_30min'  => __( 'Every 30 minutes', 'trustbrain-ip-access-control' ),
+		'hourly'         => __( 'Every hour', 'trustbrain-ip-access-control' ),
+		'tbipac_6hours' => __( 'Every 6 hours', 'trustbrain-ip-access-control' ),
 	);
 }
 

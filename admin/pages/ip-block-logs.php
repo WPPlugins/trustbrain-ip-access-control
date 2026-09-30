@@ -97,7 +97,7 @@ if ( $tbipac_is_multisite ) {
 
 			<?php if ( $tbipac_is_network_admin ) : ?>
 			<select name="blog_id">
-				<option value="0" <?php selected( $tbipac_blog_id_filter, 0 ); ?>><?php esc_html_e( 'すべてのサイト', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="0" <?php selected( $tbipac_blog_id_filter, 0 ); ?>><?php esc_html_e( 'All sites', 'trustbrain-ip-access-control' ); ?></option>
 				<?php foreach ( $tbipac_sites_list as $tbipac_site_id => $tbipac_site_name ) : ?>
 					<option value="<?php echo esc_attr( $tbipac_site_id ); ?>" <?php selected( $tbipac_blog_id_filter, $tbipac_site_id ); ?>>
 						<?php echo esc_html( $tbipac_site_name ); ?>
@@ -107,19 +107,19 @@ if ( $tbipac_is_multisite ) {
 			<?php endif; ?>
 
 			<select name="block_reason">
-				<option value=""><?php esc_html_e( 'すべてのブロック理由', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="blocked" <?php selected( $tbipac_block_reason_filter, 'blocked' ); ?>><?php esc_html_e( 'ブロックのみ', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="blacklisted_ip" <?php selected( $tbipac_block_reason_filter, 'blacklisted_ip' ); ?>><?php esc_html_e( '拒否IP', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="ip_not_allowed" <?php selected( $tbipac_block_reason_filter, 'ip_not_allowed' ); ?>><?php esc_html_e( '許可IP以外', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="country_not_allowed" <?php selected( $tbipac_block_reason_filter, 'country_not_allowed' ); ?>><?php esc_html_e( '国別制限', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="is_cached" <?php selected( $tbipac_block_reason_filter, 'is_cached' ); ?>><?php esc_html_e( 'キャッシュヒット', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="post_request" <?php selected( $tbipac_block_reason_filter, 'post_request' ); ?>><?php esc_html_e( 'POSTログ', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="404_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, '404_rate_limit_ban' ); ?>><?php esc_html_e( '404攻撃検知', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="post_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, 'post_rate_limit_ban' ); ?>><?php esc_html_e( 'POST攻撃検知', 'trustbrain-ip-access-control' ); ?></option>
+				<option value=""><?php esc_html_e( 'All block reasons', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="blocked" <?php selected( $tbipac_block_reason_filter, 'blocked' ); ?>><?php esc_html_e( 'Blocks only', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="blacklisted_ip" <?php selected( $tbipac_block_reason_filter, 'blacklisted_ip' ); ?>><?php esc_html_e( 'Denied IP', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="ip_not_allowed" <?php selected( $tbipac_block_reason_filter, 'ip_not_allowed' ); ?>><?php esc_html_e( 'Outside allowed IPs', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="country_not_allowed" <?php selected( $tbipac_block_reason_filter, 'country_not_allowed' ); ?>><?php esc_html_e( 'Country restriction', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="is_cached" <?php selected( $tbipac_block_reason_filter, 'is_cached' ); ?>><?php esc_html_e( 'Cache hit', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="post_request" <?php selected( $tbipac_block_reason_filter, 'post_request' ); ?>><?php esc_html_e( 'POST log', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="404_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, '404_rate_limit_ban' ); ?>><?php esc_html_e( '404 attack detected', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="post_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, 'post_rate_limit_ban' ); ?>><?php esc_html_e( 'POST attack detected', 'trustbrain-ip-access-control' ); ?></option>
 			</select>
 
 			<select name="country_code">
-				<option value=""><?php esc_html_e( 'すべての国', 'trustbrain-ip-access-control' ); ?></option>
+				<option value=""><?php esc_html_e( 'All countries', 'trustbrain-ip-access-control' ); ?></option>
 				<?php foreach ( $tbipac_unique_countries as $tbipac_country ) : ?>
 					<option value="<?php echo esc_attr( $tbipac_country->country_code ); ?>" <?php selected( $tbipac_country_code_filter, $tbipac_country->country_code ); ?>>
 						<?php echo esc_html( $tbipac_country->country_code ); ?> - <?php echo esc_html( $tbipac_country->country_name_ja ?: $tbipac_country->country_name ); ?>
@@ -127,19 +127,19 @@ if ( $tbipac_is_multisite ) {
 				<?php endforeach; ?>
 			</select>
 
-			<input type="text" name="asn" value="<?php echo esc_attr( $tbipac_asn_filter ); ?>" placeholder="<?php esc_attr_e( 'AS番号', 'trustbrain-ip-access-control' ); ?>" style="width: 100px;">
+			<input type="text" name="asn" value="<?php echo esc_attr( $tbipac_asn_filter ); ?>" placeholder="<?php esc_attr_e( 'AS number', 'trustbrain-ip-access-control' ); ?>" style="width: 100px;">
 
 			<select name="access_type">
-				<option value=""><?php esc_html_e( 'すべての対象', 'trustbrain-ip-access-control' ); ?></option>
+				<option value=""><?php esc_html_e( 'All targets', 'trustbrain-ip-access-control' ); ?></option>
 				<?php
 				$tbipac_access_type_labels = array(
-					'admin'      => __( '管理画面', 'trustbrain-ip-access-control' ),
+					'admin'      => __( 'Backend', 'trustbrain-ip-access-control' ),
 					'rest_api'   => 'REST API',
 					'oembed'     => 'oEmbed',
-					'comment'    => __( 'コメント', 'trustbrain-ip-access-control' ),
-					'trackback'  => __( 'トラックバック', 'trustbrain-ip-access-control' ),
-					'restricted' => __( '制限対象', 'trustbrain-ip-access-control' ),
-					'frontend'   => __( 'フロント', 'trustbrain-ip-access-control' ),
+					'comment'    => __( 'Comment', 'trustbrain-ip-access-control' ),
+					'trackback'  => __( 'Trackback', 'trustbrain-ip-access-control' ),
+					'restricted' => __( 'Restriction target', 'trustbrain-ip-access-control' ),
+					'frontend'   => __( 'Frontend', 'trustbrain-ip-access-control' ),
 				);
 				foreach ( $tbipac_unique_access_types as $tbipac_access_type ) :
 					$tbipac_label = $tbipac_access_type_labels[ $tbipac_access_type->access_type ] ?? $tbipac_access_type->access_type;
@@ -150,12 +150,12 @@ if ( $tbipac_is_multisite ) {
 				<?php endforeach; ?>
 			</select>
 
-			<input type="text" name="ip_address" value="<?php echo esc_attr( $tbipac_ip_address_filter ); ?>" placeholder="<?php esc_attr_e( 'IPアドレス', 'trustbrain-ip-access-control' ); ?>" style="width: 120px;">
+			<input type="text" name="ip_address" value="<?php echo esc_attr( $tbipac_ip_address_filter ); ?>" placeholder="<?php esc_attr_e( 'IP address', 'trustbrain-ip-access-control' ); ?>" style="width: 120px;">
 
-			<?php submit_button( __( 'フィルター', 'trustbrain-ip-access-control' ), 'secondary', 'filter', false ); ?>
+			<?php submit_button( __( 'Filter', 'trustbrain-ip-access-control' ), 'secondary', 'filter', false ); ?>
 			<?php if ( $tbipac_block_reason_filter || $tbipac_country_code_filter || $tbipac_ip_address_filter || $tbipac_asn_filter || $tbipac_access_type_filter ) : ?>
 				<a href="<?php echo esc_url( $tbipac_logs_base_url ); ?>" class="button">
-					<?php esc_html_e( 'クリア', 'trustbrain-ip-access-control' ); ?>
+					<?php esc_html_e( 'Clear', 'trustbrain-ip-access-control' ); ?>
 				</a>
 			<?php endif; ?>
 		</form>
@@ -165,18 +165,18 @@ if ( $tbipac_is_multisite ) {
 	<table class="wp-list-table widefat fixed striped">
 		<thead>
 			<tr>
-				<th style="width: 140px;"><?php esc_html_e( '日時', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 140px;"><?php esc_html_e( 'Date/time', 'trustbrain-ip-access-control' ); ?></th>
 				<?php if ( $tbipac_is_network_admin ) : ?>
-					<th style="width: 100px;"><?php esc_html_e( 'サイト', 'trustbrain-ip-access-control' ); ?></th>
+					<th style="width: 100px;"><?php esc_html_e( 'Site', 'trustbrain-ip-access-control' ); ?></th>
 				<?php endif; ?>
-				<th style="width: 120px;"><?php esc_html_e( 'IPアドレス', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 60px;"><?php esc_html_e( '国', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 80px;"><?php esc_html_e( 'AS番号', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 100px;"><?php esc_html_e( '対象', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 140px;"><?php esc_html_e( 'ブロック理由', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 60px;"><?php esc_html_e( 'メソッド', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 120px;"><?php esc_html_e( 'IP address', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 60px;"><?php esc_html_e( 'Country', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 80px;"><?php esc_html_e( 'AS number', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 100px;"><?php esc_html_e( 'Target', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 140px;"><?php esc_html_e( 'Block reason', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 60px;"><?php esc_html_e( 'Method', 'trustbrain-ip-access-control' ); ?></th>
 				<th><?php esc_html_e( 'URI', 'trustbrain-ip-access-control' ); ?></th>
-				<th style="width: 90px;"><?php esc_html_e( '判定処理時間', 'trustbrain-ip-access-control' ); ?></th>
+				<th style="width: 90px;"><?php esc_html_e( 'Processing time', 'trustbrain-ip-access-control' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -187,7 +187,7 @@ if ( $tbipac_is_multisite ) {
 						<?php if ( $tbipac_is_network_admin ) : ?>
 							<td>
 								<?php
-								$tbipac_site_name = $tbipac_sites_list[ $tbipac_log->blog_id ] ?? __( '不明', 'trustbrain-ip-access-control' );
+								$tbipac_site_name = $tbipac_sites_list[ $tbipac_log->blog_id ] ?? __( 'Unknown', 'trustbrain-ip-access-control' );
 								echo esc_html( $tbipac_site_name );
 								?>
 							</td>
@@ -218,13 +218,13 @@ if ( $tbipac_is_multisite ) {
 						<td>
 							<?php
 							$tbipac_access_type_display_labels = array(
-								'admin'      => __( '管理画面', 'trustbrain-ip-access-control' ),
+								'admin'      => __( 'Backend', 'trustbrain-ip-access-control' ),
 								'rest_api'   => 'REST API',
 								'oembed'     => 'oEmbed',
-								'comment'    => __( 'コメント', 'trustbrain-ip-access-control' ),
-								'trackback'  => __( 'トラックバック', 'trustbrain-ip-access-control' ),
-								'restricted' => __( '制限対象', 'trustbrain-ip-access-control' ),
-								'frontend'   => __( 'フロント', 'trustbrain-ip-access-control' ),
+								'comment'    => __( 'Comment', 'trustbrain-ip-access-control' ),
+								'trackback'  => __( 'Trackback', 'trustbrain-ip-access-control' ),
+								'restricted' => __( 'Restriction target', 'trustbrain-ip-access-control' ),
+								'frontend'   => __( 'Frontend', 'trustbrain-ip-access-control' ),
 							);
 							echo esc_html( $tbipac_access_type_display_labels[ $tbipac_log->access_type ] ?? $tbipac_log->access_type );
 							?>
@@ -234,29 +234,29 @@ if ( $tbipac_is_multisite ) {
 								<span style="color: #dc3232;">
 									<?php
 									$tbipac_block_reason_labels = array(
-										'blacklisted_ip'      => __( '拒否IP', 'trustbrain-ip-access-control' ),
-										'ip_not_allowed'      => __( '許可IP外', 'trustbrain-ip-access-control' ),
-										'country_not_allowed' => __( '国別制限', 'trustbrain-ip-access-control' ),
-										'post_request'        => __( 'POSTログ', 'trustbrain-ip-access-control' ),
+										'blacklisted_ip'      => __( 'Denied IP', 'trustbrain-ip-access-control' ),
+										'ip_not_allowed'      => __( 'Outside allowed IPs', 'trustbrain-ip-access-control' ),
+										'country_not_allowed' => __( 'Country restriction', 'trustbrain-ip-access-control' ),
+										'post_request'        => __( 'POST log', 'trustbrain-ip-access-control' ),
 										// Pro版レートリミット
-										'404_rate_limit_ban'  => __( '404攻撃検知', 'trustbrain-ip-access-control' ),
-										'post_rate_limit_ban' => __( 'POST攻撃検知', 'trustbrain-ip-access-control' ),
+										'404_rate_limit_ban'  => __( '404 attack detected', 'trustbrain-ip-access-control' ),
+										'post_rate_limit_ban' => __( 'POST attack detected', 'trustbrain-ip-access-control' ),
 										// 旧形式（データ移行前の後方互換）
-										'cached_block'        => __( 'キャッシュ', 'trustbrain-ip-access-control' ),
-										'ip_blacklisted'      => __( '拒否IP', 'trustbrain-ip-access-control' ),
-										'ip_blocked'          => __( '拒否IP', 'trustbrain-ip-access-control' ),
-										'country_blocked'     => __( '国別制限', 'trustbrain-ip-access-control' ),
+										'cached_block'        => __( 'Cache', 'trustbrain-ip-access-control' ),
+										'ip_blacklisted'      => __( 'Denied IP', 'trustbrain-ip-access-control' ),
+										'ip_blocked'          => __( 'Denied IP', 'trustbrain-ip-access-control' ),
+										'country_blocked'     => __( 'Country restriction', 'trustbrain-ip-access-control' ),
 									);
 									$tbipac_reason_label = $tbipac_block_reason_labels[ $tbipac_log->block_reason ] ?? $tbipac_log->block_reason;
 									if ( ! empty( $tbipac_log->is_cached ) ) {
 										/* translators: %s: block reason label */
-										$tbipac_reason_label = sprintf( __( '%s（キャッシュ）', 'trustbrain-ip-access-control' ), $tbipac_reason_label );
+										$tbipac_reason_label = sprintf( __( '%s (cached)', 'trustbrain-ip-access-control' ), $tbipac_reason_label );
 									}
 									echo esc_html( $tbipac_reason_label );
 									?>
 								</span>
 							<?php else : ?>
-								<span style="color: #46b450;">✓ <?php esc_html_e( '許可', 'trustbrain-ip-access-control' ); ?></span>
+								<span style="color: #46b450;">✓ <?php esc_html_e( 'Allowed', 'trustbrain-ip-access-control' ); ?></span>
 							<?php endif; ?>
 						</td>
 						<td><?php echo esc_html( $tbipac_log->http_method ); ?></td>
@@ -273,7 +273,7 @@ if ( $tbipac_is_multisite ) {
 			<?php else : ?>
 				<tr>
 					<td colspan="<?php echo $tbipac_is_network_admin ? 10 : 9; ?>" style="text-align: center; padding: 20px;">
-						<?php esc_html_e( 'ログがありません。', 'trustbrain-ip-access-control' ); ?>
+						<?php esc_html_e( 'No logs found.', 'trustbrain-ip-access-control' ); ?>
 					</td>
 				</tr>
 			<?php endif; ?>

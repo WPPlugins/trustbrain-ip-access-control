@@ -2,9 +2,9 @@
 Contributors: iwamura
 Tags: security, country-block, geolocation, firewall, access-control
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 
 == Changelog ==
 
+= 1.0.1 =
+* Refactor source strings to English for i18n compliance (Japanese translations available via translate.wordpress.org)
+* Regenerate .pot template
+
 = 1.0.0 =
 * Initial release
 * Country-based IP blocking (whitelist/blacklist)
@@ -70,6 +74,9 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 * Emergency access URL feature
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Source strings refactored to English. Existing Japanese UI is preserved via official Japanese translations.
 
 = 1.0.0 =
 Initial release.
