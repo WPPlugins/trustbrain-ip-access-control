@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TrustBrain IP Access Control
  * Description: GeoIP-based access control plugin - country restrictions, IP allow/deny lists, and access logging.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: TrustBrain
  * Author URI: https://trustbrain.jp/
  * Text Domain: trustbrain-ip-access-control
@@ -362,6 +362,9 @@ function tbipac_delete_site_options( $cron_events ) {
 	delete_option( 'tbipac_backend_protect_xmlrpc' );
 	delete_option( 'tbipac_backend_protect_rest_api' );
 
+	// ユーザー情報の保護
+	delete_option( 'tbipac_hide_user_info' );
+
 	// フロントエンドアクセス制御設定
 	delete_option( 'tbipac_frontend_enabled' );
 	delete_option( 'tbipac_frontend_country_restriction_enabled' );
@@ -515,6 +518,7 @@ require_once TBIPAC_PLUGIN_DIR . 'includes/ip-block/ip-block-context.php';
 require_once TBIPAC_PLUGIN_DIR . 'includes/ip-block/ip-block-geoip.php';
 require_once TBIPAC_PLUGIN_DIR . 'includes/ip-block/ip-block-access-logger.php';
 require_once TBIPAC_PLUGIN_DIR . 'includes/ip-block/ip-block-functions.php';
+require_once TBIPAC_PLUGIN_DIR . 'includes/ip-block/ip-block-user-info.php';
 
 // 管理画面の場合のみメニューを読み込み
 if ( is_admin() ) {
@@ -532,6 +536,8 @@ if ( is_admin() ) {
 function tbipac_init() {
 	// IPブロック制御初期化
 	tbipac_ip_block_init();
+	// ユーザー情報の保護（IP・国による判定とは独立）
+	tbipac_user_info_init();
 }
 add_action( 'plugins_loaded', 'tbipac_init' );
 

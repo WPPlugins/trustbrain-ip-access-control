@@ -4,7 +4,7 @@ Tags: security, country-block, geolocation, firewall, access-control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ TrustBrain IP Access Control is a security plugin for WordPress that provides co
 * ASN (Autonomous System Number) based blocking
 * Separate settings for backend (admin area) and frontend
 * XML-RPC and REST API protection
+* User information protection: hide user names and user IDs from visitors who are not logged in
 * Comment and trackback spam protection
 * Access logging and statistics
 * Emergency access URL for lockout recovery
@@ -60,6 +61,10 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 
 == Changelog ==
 
+= 1.1.0 =
+* Security: Fixed a case where the REST API protection could be bypassed.
+* New: User information protection. Hides user names and user IDs from visitors who are not logged in (REST API user endpoints, ?author= redirects, oEmbed author, users sitemap, comment author class, login error messages).
+
 = 1.0.1 =
 * Refactor source strings to English for i18n compliance (Japanese translations available via translate.wordpress.org)
 * Regenerate .pot template
@@ -74,6 +79,9 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 * Emergency access URL feature
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Security fix for the REST API protection, and a new User information protection option.
 
 = 1.0.1 =
 Source strings refactored to English. Existing Japanese UI is preserved via official Japanese translations.

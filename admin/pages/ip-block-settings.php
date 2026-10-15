@@ -40,6 +40,7 @@ $tbipac_frontend_countries = get_option( 'tbipac_frontend_countries', get_option
 $tbipac_block_response_code = get_option( 'tbipac_block_response_code', '403' );
 $tbipac_block_message = get_option( 'tbipac_block_message', 'Access Denied.' );
 $tbipac_ip_detection_method = get_option( 'tbipac_ip_detection_method', 'remote_addr' );
+$tbipac_hide_user_info = (bool) get_option( 'tbipac_hide_user_info', false );
 // 旧バージョンの 'auto' 設定を 'remote_addr' にマイグレーション
 if ( $tbipac_ip_detection_method === 'auto' ) {
 	$tbipac_ip_detection_method = 'remote_addr';
@@ -132,6 +133,7 @@ $tbipac_bypass_remaining = tbipac_ip_block_get_bypass_remaining_time();
 				<a href="#section-ip-list" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'IP allow/deny list', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-backend" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'Backend Access Control', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-frontend" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'Frontend Access Control', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-user-info" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'User information protection', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-other" class="button button-small"><?php esc_html_e( 'Other settings', 'trustbrain-ip-access-control' ); ?></a>
 			</div>
 			<div>
@@ -313,6 +315,9 @@ $tbipac_bypass_remaining = tbipac_ip_block_get_bypass_remaining_time();
 								<input type="checkbox" name="backend_protect_rest_api" value="1" <?php checked( $tbipac_backend_protect_rest_api, 1 ); ?> id="backend_protect_rest_api">
 								<?php esc_html_e( 'Apply the same access restriction as the backend to the REST API user info and settings endpoints', 'trustbrain-ip-access-control' ); ?>
 							</label>
+							<p class="description" id="backend-rest-api-user-info-note" style="margin-left: 24px; <?php echo $tbipac_hide_user_info ? 'display:none;' : ''; ?>">
+								<?php esc_html_e( 'To cover all access from visitors who are not logged in, enable "User information protection".', 'trustbrain-ip-access-control' ); ?>
+							</p>
 							<?php
 							$tbipac_backend_country_restriction_enabled_for_warning = (bool) get_option( 'tbipac_backend_country_restriction_enabled', true );
 							$tbipac_backend_ip_whitelist_enabled_for_warning        = (bool) get_option( 'tbipac_backend_ip_whitelist_enabled', false );
@@ -620,6 +625,30 @@ $tbipac_bypass_remaining = tbipac_ip_block_get_bypass_remaining_time();
 									<?php esc_html_e( 'Prevents normal administrator operations such as editor auto-save and block editing from being logged.', 'trustbrain-ip-access-control' ); ?>
 								</p>
 							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<!-- ユーザー情報の保護 -->
+		<div id="section-user-info" class="card" style="max-width: 100%; margin-top: 20px; padding: 0;">
+			<h2 style="padding: 15px 20px; margin: 0; border-bottom: 1px solid #ddd; background: #f9f9f9;">
+				<?php esc_html_e( 'User information protection', 'trustbrain-ip-access-control' ); ?>
+			</h2>
+			<div style="padding: 0 20px 20px;">
+				<p class="description">
+					<?php esc_html_e( 'Hide user names and user IDs from visitors who are not logged in.', 'trustbrain-ip-access-control' ); ?>
+					<?php esc_html_e( 'Targets: REST API user info, ?author=, oEmbed, sitemap, comments, login errors', 'trustbrain-ip-access-control' ); ?>
+				</p>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Enable protection', 'trustbrain-ip-access-control' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="hide_user_info" value="1" <?php checked( $tbipac_hide_user_info ); ?> id="hide_user_info">
+								<?php esc_html_e( 'Protect user information', 'trustbrain-ip-access-control' ); ?>
+							</label>
 						</td>
 					</tr>
 				</table>

@@ -211,6 +211,8 @@ function tbipac_ip_block_settings_export() {
 		'backend_ip_whitelist'                 => get_option( 'tbipac_backend_ip_whitelist', array() ),
 		'backend_protect_xmlrpc'               => get_option( 'tbipac_backend_protect_xmlrpc', 0 ),
 		'backend_protect_rest_api'             => get_option( 'tbipac_backend_protect_rest_api', 0 ),
+		// ユーザー情報の保護
+		'hide_user_info'                       => get_option( 'tbipac_hide_user_info', 0 ),
 		// 公開ページアクセス制限
 		'frontend_enabled'                     => get_option( 'tbipac_frontend_enabled', 0 ),
 		'frontend_country_restriction_enabled' => get_option( 'tbipac_frontend_country_restriction_enabled', 1 ),
@@ -318,6 +320,7 @@ function tbipac_ip_block_do_reset() {
 		'backend_ip_whitelist_enabled'          => 0,
 		'backend_ip_whitelist'                  => array(),
 		'backend_protect_rest_api'              => 1,
+		'hide_user_info'                        => 0,
 		'frontend_enabled'                      => 1,
 		'frontend_protect_targets'              => array( 'comment', 'trackback', 'oembed', 'rest_api' ),
 		'frontend_country_restriction_enabled'  => 1,
@@ -341,6 +344,7 @@ function tbipac_ip_block_do_reset() {
 	update_option( 'tbipac_backend_ip_whitelist_enabled', $defaults['backend_ip_whitelist_enabled'] );
 	update_option( 'tbipac_backend_ip_whitelist', $defaults['backend_ip_whitelist'] );
 	update_option( 'tbipac_backend_protect_rest_api', $defaults['backend_protect_rest_api'] );
+	update_option( 'tbipac_hide_user_info', $defaults['hide_user_info'] );
 	update_option( 'tbipac_frontend_enabled', $defaults['frontend_enabled'] );
 	update_option( 'tbipac_frontend_protect_targets', $defaults['frontend_protect_targets'] );
 	update_option( 'tbipac_frontend_country_restriction_enabled', $defaults['frontend_country_restriction_enabled'] );
@@ -387,6 +391,7 @@ function tbipac_ip_block_settings_reset_ajax() {
 			'backend_enabled'                      => $defaults['backend_enabled'],
 			'backend_protect_xmlrpc'               => $defaults['backend_protect_xmlrpc'],
 			'backend_protect_rest_api'             => $defaults['backend_protect_rest_api'],
+			'hide_user_info'                       => $defaults['hide_user_info'],
 			'backend_country_restriction_enabled'  => ! empty( $defaults['backend_countries'] ) ? 1 : 0,
 			'backend_country_mode'                 => $defaults['backend_country_mode'],
 			'backend_countries'                    => implode( ', ', $defaults['backend_countries'] ),
@@ -694,6 +699,9 @@ function tbipac_ip_block_settings_save_ajax() {
 
 	// REST API保護の保存
 	update_option( 'tbipac_backend_protect_rest_api', isset( $_POST['backend_protect_rest_api'] ) ? 1 : 0 );
+
+	// ユーザー情報の保護の保存
+	update_option( 'tbipac_hide_user_info', isset( $_POST['hide_user_info'] ) ? 1 : 0 );
 
 	update_option( 'tbipac_frontend_enabled', isset( $_POST['frontend_enabled'] ) ? 1 : 0 );
 
@@ -1052,6 +1060,11 @@ function tbipac_ip_block_settings_import_ajax() {
 	}
 	if ( isset( $import_data['backend_protect_rest_api'] ) ) {
 		update_option( 'tbipac_backend_protect_rest_api', (int) $import_data['backend_protect_rest_api'] );
+	}
+
+	// ユーザー情報の保護のインポート
+	if ( isset( $import_data['hide_user_info'] ) ) {
+		update_option( 'tbipac_hide_user_info', (int) $import_data['hide_user_info'] ? 1 : 0 );
 	}
 
 	// フロントエンド設定のインポート

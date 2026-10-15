@@ -467,6 +467,9 @@ function tbipac_ip_block_get_settings( $force_reload = false ) {
 		'backend_ip_whitelist'                  => $ensure_array( get_option( 'tbipac_backend_ip_whitelist', array() ) ),
 		'backend_protect_rest_api'              => (bool) get_option( 'tbipac_backend_protect_rest_api', false ),
 
+		// User info protection
+		'hide_user_info'                        => (bool) get_option( 'tbipac_hide_user_info', false ),
+
 		// Frontend protection
 		'frontend_enabled'                      => (bool) get_option( 'tbipac_frontend_enabled', false ),
 		'frontend_protect_targets'              => $ensure_array( get_option( 'tbipac_frontend_protect_targets', array() ) ),
@@ -541,10 +544,10 @@ function tbipac_ip_block_init() {
 		}
 	}
 
-	// REST API保護（rest_api_initフックで判定）
-	// plugins_loaded時点ではREST_REQUESTが未定義のため、rest_api_initで判定
+	// REST API保護（rest_pre_dispatchフィルターで判定）
+	// WordPress が実際に処理する経路で判定する
 	if ( $settings['backend_enabled'] && $settings['backend_protect_rest_api'] ) {
-		add_action( 'rest_api_init', 'tbipac_ip_block_check_rest_api_access', 1 );
+		add_filter( 'rest_pre_dispatch', 'tbipac_ip_block_check_rest_api_access', 5, 3 );
 	}
 
 	// oEmbed保護（rest_api_initフックで判定）
@@ -1078,15 +1081,23 @@ function tbipac_ip_block_check_backend_access( $client_ip ) {
 }
 
 /**
- * REST APIアクセスチェック
+ * REST APIアクセスチェック（ユーザー情報・設定エンドポイント）
  *
- * rest_api_initフックで実行され、バックエンドと同様の制限を適用する
- * plugins_loaded時点ではREST_REQUESTが未定義のため、このフックで判定
+ * rest_pre_dispatch フィルターで実行され、バックエンドと同様の制限を適用する。
+ * URL の文字列ではなく、WordPress が実際に処理する経路で判定する。
  *
  * @since 1.0.0
- * @return void
+ * @since 1.1.0 rest_api_init から rest_pre_dispatch に移動し、経路で判定するよう変更。
+ * @param mixed           $result  他のフィルターによる応答（null なら未処理）
+ * @param WP_REST_Server  $server  REST サーバー
+ * @param WP_REST_Request $request リクエスト
+ * @return mixed
  */
-function tbipac_ip_block_check_rest_api_access() {
+function tbipac_ip_block_check_rest_api_access( $result, $server, $request ) {
+	if ( null !== $result ) {
+		return $result;
+	}
+
 	// 開始時刻記録
 	$GLOBALS['tbipac_current_start'] = microtime( true );
 
@@ -1096,39 +1107,75 @@ function tbipac_ip_block_check_rest_api_access() {
 	if ( ! $settings['backend_enabled'] || ! $settings['backend_protect_rest_api'] ) {
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_disabled'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return $result;
 	}
 
-	// 保護対象エンドポイントのチェック（/wp/v2/users と /wp/v2/settings のみ）
-	$rest_route = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-	if ( ! preg_match( '#/wp/v2/users(/\d+)?(\?|$)#i', $rest_route ) &&
-	     ! preg_match( '#/wp/v2/settings(\?|$)#i', $rest_route ) ) {
+	// 保護対象エンドポイントのチェック（/wp/v2/users 配下と /wp/v2/settings のみ）
+	if ( ! tbipac_is_backend_rest_route( $request->get_route() ) ) {
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_not_target'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return; // 保護対象外のエンドポイントはスキップ
+		return $result; // 保護対象外のエンドポイントはスキップ
 	}
 
+	$client_ip = tbipac_ip_block_get_client_ip();
+	$judgment  = tbipac_ip_block_judge_rest_api_access( $client_ip, $settings );
+	if ( null === $judgment ) {
+		return $result;
+	}
+
+	// 直接のリクエストは従来どおりブロック（ここで終了）
+	if ( tbipac_is_main_rest_request( $request ) ) {
+		tbipac_ip_block_log_access( $client_ip, $judgment['reason'], 'rest_api', $judgment['cached'] );
+		tbipac_ip_block_block_access();
+		return $result;
+	}
+
+	// _embed 等の内部リクエストは、その部分だけをエラーに置き換えて元の応答は返す。
+	// ログは 1 リクエストにつき 1 件だけ記録する
+	static $tbipac_embed_logged = false;
+	if ( ! $tbipac_embed_logged ) {
+		$tbipac_embed_logged = true;
+		tbipac_ip_block_log_access( $client_ip, $judgment['reason'], 'rest_api', $judgment['cached'] );
+	}
+	return new WP_Error(
+		'rest_forbidden',
+		__( 'Sorry, you are not allowed to view user information.', 'trustbrain-ip-access-control' ),
+		array( 'status' => 403 )
+	);
+}
+
+/**
+ * REST APIアクセスの判定（ユーザー情報・設定エンドポイント）
+ *
+ * 管理画面と同様の規則（拒否IP・IP制限・国コード制限）で判定し、判定結果キャッシュを更新する。
+ *
+ * @since 1.1.0
+ * @param string $client_ip クライアントIP
+ * @param array  $settings  アクセス制御設定
+ * @return array|null ブロックする場合 array( 'reason' => ブロック理由, 'cached' => キャッシュ由来か )、許可の場合 null
+ */
+function tbipac_ip_block_judge_rest_api_access( $client_ip, $settings ) {
 	// バイパスCookieが有効な場合はスキップ
 	if ( tbipac_ip_block_check_bypass_cookie() ) {
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_bypass'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
-
-	$client_ip = tbipac_ip_block_get_client_ip();
 
 	// ホワイトリストIPは許可
 	if ( tbipac_ip_block_is_whitelisted_ip( $client_ip ) ) {
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_whitelist'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
 
 	// ブラックリストIPはブロック
 	if ( tbipac_ip_block_is_blacklisted_ip( $client_ip ) ) {
 		$GLOBALS['tbipac_check_times']['rest_api_blacklisted_ip'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		tbipac_ip_block_log_access( $client_ip, 'blacklisted_ip', 'rest_api' );
-		tbipac_ip_block_block_access();
+		return array(
+			'reason' => 'blacklisted_ip',
+			'cached' => false,
+		);
 	}
 
 	// キャッシュをチェック
@@ -1137,12 +1184,14 @@ function tbipac_ip_block_check_rest_api_access() {
 		if ( strpos( $cached, 'block' ) === 0 ) {
 			$cached_reason = strpos( $cached, ':' ) !== false ? substr( $cached, 6 ) : 'cached_block';
 			$GLOBALS['tbipac_check_times']['rest_api_cached_block'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-			tbipac_ip_block_log_access( $client_ip, $cached_reason, 'rest_api', true );
-			tbipac_ip_block_block_access();
+			return array(
+				'reason' => $cached_reason,
+				'cached' => true,
+			);
 		}
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_cache_allow'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return; // 'allow' の場合はそのまま通過
+		return null; // 'allow' の場合はそのまま通過
 	}
 
 	// -------------------------------------------------------------------------
@@ -1153,14 +1202,16 @@ function tbipac_ip_block_check_rest_api_access() {
 		if ( ! tbipac_ip_block_ip_in_list( $client_ip, $settings['backend_ip_whitelist'] ) ) {
 			tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'block:ip_not_allowed' );
 			$GLOBALS['tbipac_check_times']['rest_api_ip_not_allowed'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-			tbipac_ip_block_log_access( $client_ip, 'ip_not_allowed', 'rest_api' );
-			tbipac_ip_block_block_access();
+			return array(
+				'reason' => 'ip_not_allowed',
+				'cached' => false,
+			);
 		}
 		// IP制限を通過した場合、国コード制限はスキップ（IP制限が優先）
 		tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'allow' );
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_ip_whitelist_pass'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
 
 	// -------------------------------------------------------------------------
@@ -1171,7 +1222,7 @@ function tbipac_ip_block_check_rest_api_access() {
 		tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'allow' );
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_country_disabled'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
 
 	$countries = $settings['backend_countries'];
@@ -1181,7 +1232,7 @@ function tbipac_ip_block_check_rest_api_access() {
 		tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'allow' );
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_no_countries'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
 
 	// 国コード取得
@@ -1193,20 +1244,23 @@ function tbipac_ip_block_check_rest_api_access() {
 		tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'allow' );
 		// 終了時処理
 		$GLOBALS['tbipac_check_times']['rest_api_no_country_code'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		return;
+		return null;
 	}
 
 	// ホワイトリスト方式: 指定国以外をブロック
 	if ( ! in_array( $country_code, $countries, true ) ) {
 		tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'block:country_not_allowed' );
 		$GLOBALS['tbipac_check_times']['rest_api_country_not_allowed'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
-		tbipac_ip_block_log_access( $client_ip, 'country_not_allowed', 'rest_api' );
-		tbipac_ip_block_block_access();
+		return array(
+			'reason' => 'country_not_allowed',
+			'cached' => false,
+		);
 	}
 
 	tbipac_ip_block_set_judgment_cache( $client_ip, 'rest_api', 'allow' );
 	// 終了時処理
 	$GLOBALS['tbipac_check_times']['rest_api_allowed'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
+	return null;
 }
 
 /**
@@ -1335,14 +1389,12 @@ function tbipac_ip_block_check_frontend_rest_access() {
 
 	$settings = tbipac_ip_block_get_settings();
 
-	$rest_route = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-	$rest_route_path = strtok( $rest_route, '?' );
+	$rest_route_path = tbipac_get_current_rest_route();
 
-	// /wp/v2/users と /wp/v2/settings は backend_protect_rest_api 設定の専管。一律スキップ。
+	// /wp/v2/users 配下と /wp/v2/settings は backend_protect_rest_api 設定の専管。一律スキップ。
 	// 当該設定 ON 時は既存 tbipac_ip_block_check_rest_api_access が backend 規則で判定。
 	// 当該設定 OFF 時はユーザーが意図的に保護を外しているため、フロント REST 制限も適用しない。
-	if ( preg_match( '#/wp/v2/users(/\d+)?$#i', $rest_route_path )
-		|| preg_match( '#/wp/v2/settings$#i', $rest_route_path ) ) {
+	if ( tbipac_is_backend_rest_route( $rest_route_path ) ) {
 		$GLOBALS['tbipac_check_times']['frontend_rest_skip_backend'] = microtime( true ) - $GLOBALS['tbipac_current_start'];
 		return;
 	}

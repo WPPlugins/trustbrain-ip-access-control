@@ -112,10 +112,12 @@ if ( $tbipac_is_multisite ) {
 				<option value="blacklisted_ip" <?php selected( $tbipac_block_reason_filter, 'blacklisted_ip' ); ?>><?php esc_html_e( 'Denied IP', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="ip_not_allowed" <?php selected( $tbipac_block_reason_filter, 'ip_not_allowed' ); ?>><?php esc_html_e( 'Outside allowed IPs', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="country_not_allowed" <?php selected( $tbipac_block_reason_filter, 'country_not_allowed' ); ?>><?php esc_html_e( 'Country restriction', 'trustbrain-ip-access-control' ); ?></option>
-				<option value="is_cached" <?php selected( $tbipac_block_reason_filter, 'is_cached' ); ?>><?php esc_html_e( 'Cache hit', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="user_info_protected" <?php selected( $tbipac_block_reason_filter, 'user_info_protected' ); ?>><?php esc_html_e( 'User information protection', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="is_cached"<?php selected( $tbipac_block_reason_filter, 'is_cached' ); ?>><?php esc_html_e( 'Cache hit', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="post_request" <?php selected( $tbipac_block_reason_filter, 'post_request' ); ?>><?php esc_html_e( 'POST log', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="404_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, '404_rate_limit_ban' ); ?>><?php esc_html_e( '404 attack detected', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="post_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, 'post_rate_limit_ban' ); ?>><?php esc_html_e( 'POST attack detected', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="waf_detect_ban" <?php selected( $tbipac_block_reason_filter, 'waf_detect_ban' ); ?>><?php esc_html_e( 'WAF attack detected', 'trustbrain-ip-access-control' ); ?></option>
 			</select>
 
 			<select name="country_code">
@@ -238,9 +240,11 @@ if ( $tbipac_is_multisite ) {
 										'ip_not_allowed'      => __( 'Outside allowed IPs', 'trustbrain-ip-access-control' ),
 										'country_not_allowed' => __( 'Country restriction', 'trustbrain-ip-access-control' ),
 										'post_request'        => __( 'POST log', 'trustbrain-ip-access-control' ),
+										'user_info_protected' => __( 'User information protection', 'trustbrain-ip-access-control' ),
 										// Pro版レートリミット
 										'404_rate_limit_ban'  => __( '404 attack detected', 'trustbrain-ip-access-control' ),
 										'post_rate_limit_ban' => __( 'POST attack detected', 'trustbrain-ip-access-control' ),
+										'waf_detect_ban'      => __( 'WAF attack detected', 'trustbrain-ip-access-control' ),
 										// 旧形式（データ移行前の後方互換）
 										'cached_block'        => __( 'Cache', 'trustbrain-ip-access-control' ),
 										'ip_blacklisted'      => __( 'Denied IP', 'trustbrain-ip-access-control' ),

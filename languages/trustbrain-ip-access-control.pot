@@ -1,845 +1,126 @@
 # Copyright (C) 2026 TrustBrain
-# This file is distributed under the GPL v2 or later.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TrustBrain IP Access Control 1.0.1\n"
+"Project-Id-Version: TrustBrain IP Access Control 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trustbrain-ip-access-control\n"
-"POT-Creation-Date: 2026-06-27 02:48+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-09T15:53:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trustbrain-ip-access-control\n"
 
-#: admin/pages/ip-block-analysis.php:596
-msgid "#"
+#. Plugin Name of the plugin
+#: trustbrain-ip-access-control.php
+msgid "TrustBrain IP Access Control"
 msgstr ""
 
-#. translators: %1$d: hours, %2$d: minutes
-#: admin/pages/ip-block-settings.php:159
-msgid "%1$d hours %2$d minutes remaining"
+#. Description of the plugin
+#: trustbrain-ip-access-control.php
+msgid "GeoIP-based access control plugin - country restrictions, IP allow/deny lists, and access logging."
 msgstr ""
 
-#. translators: %s: block reason label
-#: admin/pages/ip-block-logs.php:253
-msgid "%s (cached)"
+#. Author of the plugin
+#: trustbrain-ip-access-control.php
+msgid "TrustBrain"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:292
-msgid "&laquo;"
+#. Author URI of the plugin
+#: trustbrain-ip-access-control.php
+msgid "https://trustbrain.jp/"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:293
-msgid "&raquo;"
+#: admin/menu.php:68
+#: admin/pages/ip-block-analysis.php:463
+#: admin/pages/ip-block-analysis.php:518
+#: admin/pages/ip-block-analysis.php:603
+#: admin/pages/ip-block-analysis.php:665
+#: admin/pages/ip-block-analysis.php:690
+msgid "Block count"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:397
-msgid "* Accessing via the emergency URL bypasses IP restrictions for 6 hours."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:394
-msgid "* Anyone who knows this URL can access the login screen. Login itself still requires the usual ID/password."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:731
-msgid "* Current settings will be overwritten"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:442
-msgid "* If you do not allow the United States (US) and only whitelist search engine IPs, search engines may judge it as cloaking."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:202
-msgid "* Incorrect settings may lock out the administrator. We strongly recommend registering the administrator's IP address."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:748
-msgid "* Initial settings will be applied to all settings"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:384
-msgid "* This URL will be hidden when you leave the page"
-msgstr ""
-
-#: includes/core/schedule-functions.php:534
-msgid "1 hour"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:199
-msgid "1st run"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:247
-msgid "1st run:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:200
-msgid "2nd run"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:251
-msgid "2nd run:"
-msgstr ""
-
-#: includes/core/schedule-functions.php:535
-msgid "3 hours"
-msgstr ""
-
-#: includes/core/schedule-functions.php:533
-msgid "30 minutes"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:117 admin/pages/ip-block-logs.php:242
-msgid "404 attack detected"
-msgstr ""
-
-#: includes/core/schedule-functions.php:536
-msgid "6 hours"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:96
-msgid "A MaxMind license key is required to auto-update the GeoLite2 database."
-msgstr ""
-
-#: admin/menu.php:103 admin/menu.php:169
+#: admin/menu.php:103
+#: admin/menu.php:169
 msgid "A communication error occurred."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:599 admin/pages/ip-block-logs.php:130 admin/pages/ip-block-logs.php:174
-msgid "AS number"
-msgstr ""
-
-#: admin/menu.php:1642 admin/menu.php:1643 admin/pages/ip-block-maintenance.php:667
-msgid "Access Control Settings"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:654
-msgid "Access detail statistics (TOP 30)"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:434
-msgid "Access details"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:431 admin/pages/ip-block-analysis.php:539
-msgid "Access distribution"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:591
-msgid "Access ranking by IP address (TOP 20)"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:588
-msgid "Access type"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:196 admin/pages/ip-block-settings.php:291
-msgid "Add current IP"
-msgstr ""
-
-#: admin/menu.php:109
-msgid "Added"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:302
-msgid "Additional protection"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:453
-msgid "All"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:110
-msgid "All block reasons"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:122
-msgid "All countries"
-msgstr ""
-
-#: includes/ip-block/ip-block-geoip.php:671
-msgid "All databases have been successfully updated."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:440 admin/pages/ip-block-logs.php:100
-msgid "All sites"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:133
-msgid "All targets"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:254 admin/pages/ip-block-settings.php:435
-msgid "Allow access only from the specified country codes"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:286
-msgid "Allow only the specified IP addresses (CIDR ranges) (recommended)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:188
-msgid "Allow/deny by IP address,"
-msgstr ""
-
-#. translators: %s: block reason label
-#: admin/pages/ip-block-logs.php:259 admin/pages/ip-block-maintenance.php:603
-msgid "Allowed"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:192
-msgid "Allowed IPs (whitelist)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:246 admin/pages/ip-block-settings.php:428
-msgid "Allowed country codes"
 msgstr ""
 
 #: admin/menu.php:104
 msgid "An error occurred."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:188
-msgid "Applied with priority over backend and frontend access controls."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:230
-msgid "Apply access restriction to backend requests."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:413
-msgid "Apply access restriction to frontend requests."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:240
-msgid "Apply access restriction to the backend"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:422
-msgid "Apply access restriction to the frontend"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:567
-msgid "Apply access restriction to the selected page targets."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:144 admin/pages/ip-block-settings.php:746
-msgid "Apply initial settings"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:307
-msgid "Apply the same access restriction as the backend to XML-RPC (xmlrpc.php)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:314
-msgid "Apply the same access restriction as the backend to the REST API user info and settings endpoints"
-msgstr ""
-
-#: admin/menu.php:117
-msgid "Applying..."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:699
-msgid "Australia"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:291
-msgid "Automatically delete IP block logs older than the specified number of days."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:471 admin/pages/ip-block-analysis.php:481
-msgid "Average processing time"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:136 admin/pages/ip-block-logs.php:221 admin/pages/ip-block-maintenance.php:568 includes/ip-block/ip-block-access-logger.php:419
-msgid "Backend"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:133 admin/pages/ip-block-settings.php:226
-msgid "Backend Access Control"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:659
-msgid "Backend PHP"
-msgstr ""
-
-#: includes/core/schedule-functions.php:78
-msgid "Bi-weekly"
-msgstr ""
-
-#. translators: %s: block reason label
-#: admin/pages/ip-block-maintenance.php:617
-msgid "Block"
-msgstr ""
-
-#. translators: %s: block reason label
-#: admin/pages/ip-block-maintenance.php:615
-msgid "Block (%s)"
-msgstr ""
-
-#: admin/menu.php:68 admin/pages/ip-block-analysis.php:463 admin/pages/ip-block-analysis.php:518 admin/pages/ip-block-analysis.php:603 admin/pages/ip-block-analysis.php:665 admin/pages/ip-block-analysis.php:690
-msgid "Block count"
-msgstr ""
-
-#: admin/menu.php:1652 admin/menu.php:1653 admin/menu.php:1713 admin/menu.php:1714
-msgid "Block log"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:176
-msgid "Block reason"
-msgstr ""
-
-#: admin/menu.php:1662 admin/menu.php:1663 admin/menu.php:1723 admin/menu.php:1724
-msgid "Block statistics"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:430
-msgid "Block trend"
-msgstr ""
-
-#. translators: %s: interval label (e.g. daily, weekly)
-#: admin/pages/ip-block-analysis.php:506
-msgid "Block trend (%s)"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:111
-msgid "Blocks only"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:705
-msgid "Brazil"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:553
-msgid "By access target"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:543
-msgid "By country"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:569
-msgid "By hour"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:432
-msgid "By hour / weekday"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:579
-msgid "By weekday"
-msgstr ""
-
-#: admin/menu.php:135
-msgid "Bypass cancelled. Access will be blocked as IP restrictions are now applied."
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:245
-msgid "Cache"
-msgstr ""
-
-#: admin/menu.php:168 admin/pages/ip-block-maintenance.php:71 admin/pages/ip-block-maintenance.php:85 admin/pages/ip-block-maintenance.php:407
-msgid "Cache cleanup"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1298
-msgid "Cache cleanup schedule registered. Next scheduled run: %s"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1460
-msgid "Cache cleanup settings saved. Next scheduled run: %s"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:480 admin/pages/ip-block-logs.php:115
-msgid "Cache hit"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:490
-msgid "Cache hit rate"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:421
-msgid "Cache lifetime"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:457
-msgid "Cache lifetime:"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:698
-msgid "Canada"
-msgstr ""
-
-#: admin/menu.php:132
-msgid "Cancel the emergency bypass? After cancellation, IP restrictions will be applied."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:700
-msgid "China"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:602
-msgid "City"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:434
-msgid "Cleanup interval"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:461
-msgid "Cleanup interval:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:415
-msgid "Cleanup settings"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:158
-msgid "Clear"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:637
-msgid "Client IP address detection method"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:139 admin/pages/ip-block-logs.php:224 admin/pages/ip-block-maintenance.php:571 includes/ip-block/ip-block-access-logger.php:422
-msgid "Comment"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:578
-msgid "Comment posting"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:648
-msgid "Configure behavior when uninstalling the plugin."
-msgstr ""
-
-#: admin/menu.php:164
-msgid "Continue to navigate?"
-msgstr ""
-
-#: admin/menu.php:110
-msgid "Copied"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:376
-msgid "Copy"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:598 admin/pages/ip-block-logs.php:173
-msgid "Country"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:690
-msgid "Country code examples"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:609
-msgid "Country code restriction"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:600
-msgid "Country name"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:114 admin/pages/ip-block-logs.php:239 admin/pages/ip-block-logs.php:248
-msgid "Country restriction"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:139
-msgid "Country:"
-msgstr ""
-
-#. translators: 1: opening link tag, 2: closing link tag
-#: admin/pages/ip-block-maintenance.php:116
-msgid "Create an account at %1$sMaxMind official site%2$s and obtain a license key."
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:245 admin/pages/ip-block-maintenance.php:357 admin/pages/ip-block-maintenance.php:455
-msgid "Current settings"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:650
-msgid "Currently detected IP:"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:230 includes/core/schedule-functions.php:76
-msgid "Daily"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:158
-msgid "Database information"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:517 admin/pages/ip-block-logs.php:168
-msgid "Date/time"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:671
-msgid "Delete access control settings on uninstall"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:683
-msgid "Delete log data on uninstall"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:659
-msgid "Delete the GeoLite2 database on uninstall"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:674
-msgid "Delete the IP allow/deny lists, country code restriction settings, schedule settings, etc. Uncheck if you want to retain settings for reinstallation."
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:686
-msgid "Delete the database table for access block logs. Uncheck if you want to retain log data."
-msgstr ""
-
-#. translators: %d: number of deleted log entries
-#: admin/menu.php:1441
-msgid "Deleted %d IP block log entries."
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:112 admin/pages/ip-block-logs.php:237 admin/pages/ip-block-logs.php:246 admin/pages/ip-block-logs.php:247 admin/pages/ip-block-maintenance.php:610
-msgid "Denied IP"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:448
-msgid "Denied IPs"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:207
-msgid "Denied IPs (blacklist)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:457
-msgid "Deny the specified IP addresses (CIDR ranges)"
-msgstr ""
-
-#. translators: %1$d: hours, %2$d: minutes
-#: admin/menu.php:134 admin/pages/ip-block-settings.php:167
-msgid "Disable"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:366
-msgid "Disable URL"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:365
-msgid "Disable URL and reissue"
-msgstr ""
-
-#: admin/menu.php:112
-msgid "Disable the current URL and issue a new one. Continue?"
-msgstr ""
-
-#: admin/menu.php:133
-msgid "Disabling..."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:565
-msgid "Distribution by hour and weekday"
-msgstr ""
-
-#: admin/menu.php:105 admin/menu.php:927
+#: admin/menu.php:105
+#: admin/menu.php:935
 msgid "Email sent."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:336
-msgid "Emergency access URL"
-msgstr ""
-
-#. translators: 1: site name, 2: emergency URL
-#: admin/menu.php:903
-msgid "Emergency access URL for %1$s.\n\nUsing the URL below, you can access the login screen while bypassing IP and country code restrictions.\n\nEmergency access URL:\n%2$s\n\n[Important notes]\n- Anyone who knows this URL can access the login screen.\n- Please be careful not to leak the URL.\n- Login itself still requires the usual ID and password.\n\nThis email was sent by the IP Access Control plugin."
-msgstr ""
-
-#: admin/menu.php:795
-msgid "Emergency access URL has been disabled."
-msgstr ""
-
-#: admin/menu.php:765
-msgid "Emergency access URL has been issued."
-msgstr ""
-
-#: admin/menu.php:821
-msgid "Emergency bypass has been cancelled."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:154
-msgid "Emergency bypass mode active"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:131
-msgid "Enable GeoLite2 auto-update (Wed and Sat at 3:00)"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:143
-msgid "Enable cache cleanup (hourly)"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:137
-msgid "Enable log cleanup (daily at 0:00)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:235 admin/pages/ip-block-settings.php:417
-msgid "Enable protection"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:201
-msgid "Enter one per line. Anything after # is ignored as a comment (e.g., 192.168.1.1 # HQ)."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:212
-msgid "Enter one per line. Anything after # is ignored as a comment (e.g., AS12345 # malicious hosting)."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:296 admin/pages/ip-block-settings.php:463
-msgid "Enter one per line. Anything after # is treated as a comment."
-msgstr ""
-
-#: admin/menu.php:131
-msgid "Error"
-msgstr ""
-
-#: includes/core/schedule-functions.php:34 includes/core/schedule-functions.php:548
-msgid "Every 15 minutes"
-msgstr ""
-
-#: includes/core/schedule-functions.php:26
-msgid "Every 2 weeks"
-msgstr ""
-
-#: includes/core/schedule-functions.php:38 includes/core/schedule-functions.php:549
-msgid "Every 30 minutes"
-msgstr ""
-
-#: includes/core/schedule-functions.php:42 includes/core/schedule-functions.php:551
-msgid "Every 6 hours"
-msgstr ""
-
-#: includes/core/schedule-functions.php:550
-msgid "Every hour"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:440
-msgid "Example: JP, US (allow Japan and US only)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:617
-msgid "Exclude users logged in as administrators from logging"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:309
-msgid "Execution frequency"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:364
-msgid "Execution frequency:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:625
-msgid "Expired"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:443
-msgid "Expired cache deletion interval"
-msgstr ""
-
-#. translators: 1: GeoIP cache count, 2: judgment cache count, 3: protection cache count
-#: admin/menu.php:1482
-msgid "Expired caches deleted. (GeoIP: %1$d, judgment: %2$d, protection target: %3$d)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:716
-msgid "Export / Import"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:722
-msgid "Export settings"
-msgstr ""
-
-#: admin/menu.php:118
-msgid "Failed to apply initial settings."
-msgstr ""
-
-#. translators: %s: database name
-#: includes/ip-block/ip-block-geoip.php:618
-msgid "Failed to copy file for %s."
-msgstr ""
-
-#: includes/ip-block/ip-block-geoip.php:520
-msgid "Failed to create the GeoIP database directory."
-msgstr ""
-
-#. translators: 1: database name, 2: response code
-#: includes/ip-block/ip-block-geoip.php:566
-msgid "Failed to download %1$s (HTTP %2$d)"
-msgstr ""
-
-#. translators: 1: database name, 2: error message
-#: includes/ip-block/ip-block-geoip.php:555
-msgid "Failed to download %1$s: %2$s"
-msgstr ""
-
-#. translators: 1: database name, 2: error message
-#: includes/ip-block/ip-block-geoip.php:636
-msgid "Failed to extract %1$s: %2$s"
-msgstr ""
-
-#: admin/menu.php:127
-msgid "Failed to save."
-msgstr ""
-
-#: admin/menu.php:115 admin/menu.php:930
-msgid "Failed to send email."
-msgstr ""
-
-#. translators: %s: error messages
-#: includes/ip-block/ip-block-geoip.php:689
-msgid "Failed to update the database: %s"
-msgstr ""
-
-#. translators: %s: database name
-#: includes/ip-block/ip-block-geoip.php:625
-msgid "File for %s not found."
-msgstr ""
-
-#: admin/menu.php:958
-msgid "File size is too large (limit: 1MB)."
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:155
-msgid "Filter"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:441
-msgid "For sites targeting Japan, we recommend allowing access from Japan (JP) and the United States (US)."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:702
-msgid "France"
-msgstr ""
-
-#: includes/core/schedule-functions.php:95
-msgid "Friday"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:142 admin/pages/ip-block-logs.php:227 admin/pages/ip-block-maintenance.php:574 includes/ip-block/ip-block-access-logger.php:425
-msgid "Frontend"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:134 admin/pages/ip-block-settings.php:409
-msgid "Frontend Access Control"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:684
-msgid "Frontend URI"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:430
-msgid "GeoIP and judgment cache lifetime"
-msgstr ""
-
-#: admin/menu.php:166 admin/pages/ip-block-maintenance.php:65 admin/pages/ip-block-maintenance.php:83 admin/pages/ip-block-maintenance.php:183
-msgid "GeoLite2 auto-update"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1278
-msgid "GeoLite2 auto-update schedule registered. Next scheduled run: %s"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1334
-msgid "GeoLite2 auto-update schedule settings saved. Next scheduled run: %s"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:655
-msgid "GeoLite2 database"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:82 admin/pages/ip-block-maintenance.php:93
-msgid "GeoLite2 license"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:703
-msgid "Germany"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:658
-msgid "HTTP status code when blocking access"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:662
-msgid "Hide the existence of the target"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:232
-msgid "Hourly"
-msgstr ""
-
-#: admin/menu.php:1630 admin/menu.php:1631 admin/menu.php:1701 admin/menu.php:1702
-msgid "IP Access Control"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:597 admin/pages/ip-block-logs.php:153 admin/pages/ip-block-logs.php:172 admin/pages/ip-block-maintenance.php:587
-msgid "IP address"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:132 admin/pages/ip-block-settings.php:184
-msgid "IP allow/deny list"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:433
-msgid "IP ranking"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:608 admin/pages/ip-block-settings.php:277
-msgid "IP restriction"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:138
-msgid "IP:"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:647
-msgid "If traffic is routed through Cloudflare, a load balancer, or a reverse proxy, change to an option that retrieves the actual client IP."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:729
-msgid "Import settings"
+#: admin/menu.php:106
+#: admin/menu.php:961
+msgid "Please select a file."
 msgstr ""
 
 #: admin/menu.php:107
 msgid "Importing..."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:646
-msgid "In a standard server environment, leaving \"REMOTE_ADDR\" is fine."
+#: admin/menu.php:108
+msgid "This IP address is already registered."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:706
-msgid "India"
+#: admin/menu.php:109
+msgid "Added"
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:126
-msgid "Initial schedule registration"
+#: admin/menu.php:110
+msgid "Copied"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:742
-msgid "Initial settings"
+#: admin/menu.php:111
+msgid "There are unsaved changes. Please save the settings first."
 msgstr ""
 
-#: admin/menu.php:383
-msgid "Initial settings applied."
+#: admin/menu.php:112
+msgid "Disable the current URL and issue a new one. Continue?"
+msgstr ""
+
+#: admin/menu.php:113
+msgid "This will disable the emergency access URL. Continue?"
+msgstr ""
+
+#: admin/menu.php:114
+msgid "Please enter an email address."
+msgstr ""
+
+#: admin/menu.php:115
+#: admin/menu.php:938
+msgid "Failed to send email."
 msgstr ""
 
 #: admin/menu.php:116
 msgid "Initial settings will be applied to all settings. This operation cannot be undone. Continue?"
+msgstr ""
+
+#: admin/menu.php:117
+msgid "Applying..."
+msgstr ""
+
+#: admin/menu.php:118
+msgid "Failed to apply initial settings."
+msgstr ""
+
+#: admin/menu.php:119
+msgid "Note:"
+msgstr ""
+
+#: admin/menu.php:120
+msgid "The following IPs are in both the allow and deny lists (the allow list takes precedence):"
+msgstr ""
+
+#: admin/menu.php:121
+msgid "Invalid input value:"
 msgstr ""
 
 #: admin/menu.php:122
@@ -850,495 +131,26 @@ msgstr ""
 msgid "Invalid IP address or ASN"
 msgstr ""
 
-#: admin/menu.php:965
-msgid "Invalid file format."
+#: admin/menu.php:124
+msgid "Please enter a 2-letter country code"
 msgstr ""
 
 #: admin/menu.php:125
 msgid "Invalid input value"
 msgstr ""
 
-#: admin/menu.php:121
-msgid "Invalid input value:"
-msgstr ""
-
-#: admin/menu.php:373 admin/menu.php:494 admin/menu.php:746 admin/menu.php:780 admin/menu.php:809 admin/menu.php:837 admin/menu.php:873 admin/menu.php:944 admin/menu.php:1220
-msgid "Invalid request."
-msgstr ""
-
-#: admin/menu.php:1240
-msgid "Invalid setting value."
-msgstr ""
-
-#: admin/menu.php:1342
-msgid "Invalid setting value. Please check that days of week are not duplicated and each value is within the allowed range."
-msgstr ""
-
-#: admin/menu.php:1402 admin/menu.php:1468
-msgid "Invalid setting value. Please verify each value is within the allowed range."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:389
-msgid "Issue emergency access URL"
-msgstr ""
-
-#. translators: %s: date
-#: admin/pages/ip-block-settings.php:357
-msgid "Issued at: %s"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:271
-msgid "It is safer to allow access to the backend only from expected countries such as Japan (JP)."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:695
-msgid "Japan"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:578
-msgid "Judgment cache"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:108
-msgid "Key"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:449
-msgid "Last 24 hours"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:451
-msgid "Last 30 days"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:450
-msgid "Last 7 days"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:452
-msgid "Last 90 days"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:270 admin/pages/ip-block-maintenance.php:389 admin/pages/ip-block-maintenance.php:470
-msgid "Last run:"
-msgstr ""
-
-#: admin/menu.php:165 admin/pages/ip-block-maintenance.php:169
-msgid "Last updated:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:101
-msgid "License key"
-msgstr ""
-
-#: admin/menu.php:1250
-msgid "License key saved."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:653
-msgid "Loading..."
-msgstr ""
-
-#: admin/menu.php:167 admin/pages/ip-block-maintenance.php:68 admin/pages/ip-block-maintenance.php:84 admin/pages/ip-block-maintenance.php:288
-msgid "Log cleanup"
-msgstr ""
-
-#. translators: %d: number of deleted log entries
-#: admin/menu.php:1445
-msgid "Log cleanup failed."
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1288
-msgid "Log cleanup schedule registered. Next scheduled run: %s"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1420
-msgid "Log cleanup settings saved. Next scheduled run: %s"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:679
-msgid "Log data"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:302
-msgid "Log retention period"
-msgstr ""
-
-#: admin/menu.php:1673 admin/menu.php:1674 admin/menu.php:1733 admin/menu.php:1734
-msgid "Maintenance"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:186
-msgid "MaxMind updates the database on Tuesdays and Fridays. We recommend auto-fetching on the following Wednesday and Saturday."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:667
-msgid "Message to display when blocking"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:177
-msgid "Method"
-msgstr ""
-
-#: includes/core/schedule-functions.php:91
-msgid "Monday"
-msgstr ""
-
-#: includes/core/schedule-functions.php:30 includes/core/schedule-functions.php:79
-msgid "Monthly"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:258 admin/pages/ip-block-maintenance.php:383 admin/pages/ip-block-maintenance.php:465
-msgid "Next scheduled run:"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:643
-msgid "Nginx, etc."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:533 admin/pages/ip-block-analysis.php:547 admin/pages/ip-block-analysis.php:557 admin/pages/ip-block-analysis.php:573 admin/pages/ip-block-analysis.php:583 admin/pages/ip-block-analysis.php:648 admin/pages/ip-block-analysis.php:678 admin/pages/ip-block-analysis.php:703
-msgid "No data available."
-msgstr ""
-
-#: admin/menu.php:889
-msgid "No emergency access URL has been issued."
-msgstr ""
-
-#: admin/menu.php:170 admin/pages/ip-block-maintenance.php:636
-msgid "No judgment cache."
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:276
-msgid "No logs found."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:535
-msgid "No pages found."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:708
-msgid "North Korea"
-msgstr ""
-
-#. translators: %s: next scheduled date
-#: admin/menu.php:1279 admin/menu.php:1289 admin/menu.php:1299 admin/menu.php:1335 admin/menu.php:1339 admin/menu.php:1421 admin/menu.php:1428 admin/menu.php:1461 admin/menu.php:1465 admin/pages/ip-block-maintenance.php:264 admin/pages/ip-block-maintenance.php:384 admin/pages/ip-block-maintenance.php:466
-msgid "Not configured"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:171
-msgid "Not installed"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:272 admin/pages/ip-block-maintenance.php:391 admin/pages/ip-block-maintenance.php:472
-msgid "Not yet run"
-msgstr ""
-
-#: admin/menu.php:119
-msgid "Note:"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:135 admin/pages/ip-block-settings.php:632
-msgid "Other settings"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:113 admin/pages/ip-block-logs.php:238
-msgid "Outside allowed IPs"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:664
-msgid "PHP file"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:118 admin/pages/ip-block-logs.php:243
-msgid "POST attack detected"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:116 admin/pages/ip-block-logs.php:240
-msgid "POST log"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:526
-msgid "Pages"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:410
-msgid "Periodically delete expired caches to prevent database bloat."
-msgstr ""
-
-#: admin/menu.php:377 admin/menu.php:499 admin/menu.php:751 admin/menu.php:785 admin/menu.php:814 admin/menu.php:842 admin/menu.php:878 admin/menu.php:949 admin/menu.php:1226
-msgid "Permission denied."
-msgstr ""
-
-#: admin/menu.php:124
-msgid "Please enter a 2-letter country code"
-msgstr ""
-
-#: admin/menu.php:1237
-msgid "Please enter a license key."
-msgstr ""
-
-#: admin/menu.php:884
-msgid "Please enter a valid email address."
-msgstr ""
-
-#: admin/menu.php:114
-msgid "Please enter an email address."
-msgstr ""
-
-#: admin/menu.php:106 admin/menu.php:953
-msgid "Please select a file."
-msgstr ""
-
-#: admin/menu.php:1349
-msgid "Please set a license key."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:602
-msgid "Post operation logging"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:541
-msgid "Post types"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:620
-msgid "Prevents normal administrator operations such as editor auto-save and block editing from being logged."
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:179
-msgid "Processing time"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:569
-msgid "REST API"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:590
-msgid "REST API (plugin form submission, AJAX processing, etc.)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:661
-msgid "Recommended: explicitly indicate access denial"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:607
-msgid "Record post operation logs"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:610
-msgid "Record request information (date/time, IP, target URL) for form submissions, comment posts, trackbacks, etc."
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:601
-msgid "Region"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:239
-msgid "Register schedule"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:590
-msgid "Remaining time"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:364
-msgid "Resend by email"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:141 admin/pages/ip-block-logs.php:226 admin/pages/ip-block-maintenance.php:573 admin/pages/ip-block-settings.php:469 includes/ip-block/ip-block-access-logger.php:424
-msgid "Restriction target"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:589
-msgid "Result"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:360
-msgid "Retention period:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:397 admin/pages/ip-block-maintenance.php:478
-msgid "Run cleanup now"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:317
-msgid "Run day"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:204 admin/pages/ip-block-maintenance.php:325
-msgid "Run day of week"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:369
-msgid "Run day of week:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:374
-msgid "Run day:"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:215 admin/pages/ip-block-maintenance.php:333
-msgid "Run hour"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:226 admin/pages/ip-block-maintenance.php:341
-msgid "Run minute"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:379
-msgid "Run time:"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:704
-msgid "Russia"
-msgstr ""
-
-#: includes/core/schedule-functions.php:96
-msgid "Saturday"
-msgstr ""
-
-#: admin/menu.php:128 admin/pages/ip-block-settings.php:145 admin/pages/ip-block-settings.php:678
-msgid "Save changes"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:152
-msgid "Save license key"
-msgstr ""
-
-#: admin/pages/ip-block-maintenance.php:351 admin/pages/ip-block-maintenance.php:449 admin/pages/ip-block-maintenance.php:693
-msgid "Save settings"
-msgstr ""
-
 #: admin/menu.php:126
 msgid "Saving..."
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:296
-msgid "Schedule settings"
+#: admin/menu.php:127
+msgid "Failed to save."
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:191
-msgid "Schedule settings (twice per week)"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:381
-msgid "Send"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:379
-msgid "Send by email:"
-msgstr ""
-
-#: admin/menu.php:1761 admin/menu.php:1768
-msgid "Settings"
-msgstr ""
-
-#: admin/menu.php:1193
-msgid "Settings imported."
-msgstr ""
-
-#: admin/menu.php:728
-msgid "Settings saved."
-msgstr ""
-
-#. translators: %s: date
-#: admin/pages/ip-block-settings.php:363
-msgid "Show URL"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:512
-msgid "Show detailed data"
-msgstr ""
-
+#: admin/menu.php:128
+#: admin/pages/ip-block-settings.php:147
 #: admin/pages/ip-block-settings.php:707
-msgid "Singapore"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:170 admin/pages/ip-block-maintenance.php:585
-msgid "Site"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:701
-msgid "South Korea"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:295
-msgid "Specify IP / CIDR / ASN (AS12345 format) to allow access to the backend."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:462
-msgid "Specify IP / CIDR / ASN (AS12345 format) to deny access to the frontend."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:200
-msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally allow, such as the administrator's own IP or external integration servers."
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:211
-msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally deny (block), such as persistent attackers or unauthorized access sources"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:512
-msgid "Specify restriction targets per page"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:640
-msgid "Standard environment"
-msgstr ""
-
-#: admin/pages/ip-block-analysis.php:429
-msgid "Summary"
-msgstr ""
-
-#: includes/core/schedule-functions.php:97
-msgid "Sunday"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:175
-msgid "Target"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:231
-msgid "Targets: /wp-admin/, wp-login.php, wp-signup.php"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:553
-msgid "Taxonomy"
-msgstr ""
-
-#. translators: 1: opening link tag, 2: closing link tag
-#: admin/pages/ip-block-settings.php:94
-msgid "The GeoLite2 database must be downloaded to use the country-based IP restriction feature. %1$sConfigure on the Maintenance page%2$s"
-msgstr ""
-
-#. translators: 1: opening link tag, 2: closing link tag
-#: admin/pages/ip-block-settings.php:99
-msgid "The GeoLite2 database must be downloaded to use the country-based IP restriction feature. Please contact the network administrator."
-msgstr ""
-
-#. translators: 1: opening link tag, 2: closing link tag
-#: admin/pages/ip-block-settings.php:112
-msgid "The GeoLite2 database required for the country-based IP restriction feature is not fully downloaded. %1$sCheck on the Maintenance page%2$s"
-msgstr ""
-
-#. translators: 1: opening link tag, 2: closing link tag
-#: admin/pages/ip-block-settings.php:117
-msgid "The GeoLite2 database required for the country-based IP restriction feature is not fully downloaded. Please contact the network administrator."
-msgstr ""
-
-#: admin/menu.php:120
-msgid "The following IPs are in both the allow and deny lists (the allow list takes precedence):"
-msgstr ""
-
-#. translators: %s: list of skipped items
-#: admin/menu.php:1199
-msgid "The following protection targets do not exist and were skipped: %s"
-msgstr ""
-
-#: admin/menu.php:163
-msgid "There are unregistered schedules"
+msgid "Save changes"
 msgstr ""
 
 #: admin/menu.php:129
@@ -1349,161 +161,1589 @@ msgstr ""
 msgid "There are unsaved changes. Leave this page?"
 msgstr ""
 
-#: admin/menu.php:111
-msgid "There are unsaved changes. Please save the settings first."
+#: admin/menu.php:131
+msgid "Error"
 msgstr ""
 
-#: admin/menu.php:675
+#: admin/menu.php:132
+msgid "Cancel the emergency bypass? After cancellation, IP restrictions will be applied."
+msgstr ""
+
+#: admin/menu.php:133
+msgid "Disabling..."
+msgstr ""
+
+#: admin/menu.php:134
+#: admin/pages/ip-block-settings.php:169
+msgid "Disable"
+msgstr ""
+
+#: admin/menu.php:135
+msgid "Bypass cancelled. Access will be blocked as IP restrictions are now applied."
+msgstr ""
+
+#: admin/menu.php:163
+msgid "There are unregistered schedules"
+msgstr ""
+
+#: admin/menu.php:164
+msgid "Continue to navigate?"
+msgstr ""
+
+#: admin/menu.php:165
+#: admin/pages/ip-block-maintenance.php:169
+msgid "Last updated:"
+msgstr ""
+
+#: admin/menu.php:166
+#: admin/pages/ip-block-maintenance.php:65
+#: admin/pages/ip-block-maintenance.php:83
+#: admin/pages/ip-block-maintenance.php:183
+msgid "GeoLite2 auto-update"
+msgstr ""
+
+#: admin/menu.php:167
+#: admin/pages/ip-block-maintenance.php:68
+#: admin/pages/ip-block-maintenance.php:84
+#: admin/pages/ip-block-maintenance.php:288
+msgid "Log cleanup"
+msgstr ""
+
+#: admin/menu.php:168
+#: admin/pages/ip-block-maintenance.php:71
+#: admin/pages/ip-block-maintenance.php:85
+#: admin/pages/ip-block-maintenance.php:407
+msgid "Cache cleanup"
+msgstr ""
+
+#: admin/menu.php:170
+#: admin/pages/ip-block-maintenance.php:636
+msgid "No judgment cache."
+msgstr ""
+
+#: admin/menu.php:377
+#: admin/menu.php:499
+#: admin/menu.php:754
+#: admin/menu.php:788
+#: admin/menu.php:817
+#: admin/menu.php:845
+#: admin/menu.php:881
+#: admin/menu.php:952
+#: admin/menu.php:1233
+msgid "Invalid request."
+msgstr ""
+
+#: admin/menu.php:381
+#: admin/menu.php:504
+#: admin/menu.php:759
+#: admin/menu.php:793
+#: admin/menu.php:822
+#: admin/menu.php:850
+#: admin/menu.php:886
+#: admin/menu.php:957
+#: admin/menu.php:1239
+msgid "Permission denied."
+msgstr ""
+
+#: admin/menu.php:387
+msgid "Initial settings applied."
+msgstr ""
+
+#: admin/menu.php:680
 msgid "There is a problem with your input. Please correct it."
 msgstr ""
 
-#: admin/menu.php:108
-msgid "This IP address is already registered."
+#: admin/menu.php:736
+msgid "Settings saved."
 msgstr ""
 
-#: admin/menu.php:970
+#: admin/menu.php:773
+msgid "Emergency access URL has been issued."
+msgstr ""
+
+#: admin/menu.php:803
+msgid "Emergency access URL has been disabled."
+msgstr ""
+
+#: admin/menu.php:829
+msgid "Emergency bypass has been cancelled."
+msgstr ""
+
+#: admin/menu.php:892
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: admin/menu.php:897
+msgid "No emergency access URL has been issued."
+msgstr ""
+
+#. translators: %s: site name
+#: admin/menu.php:905
+#, php-format
+msgid "[%s] Emergency access URL"
+msgstr ""
+
+#. translators: 1: site name, 2: emergency URL
+#: admin/menu.php:911
+#, php-format
+msgid ""
+"Emergency access URL for %1$s.\r\n"
+"\r\n"
+"Using the URL below, you can access the login screen while bypassing IP and country code restrictions.\r\n"
+"\r\n"
+"Emergency access URL:\r\n"
+"%2$s\r\n"
+"\r\n"
+"[Important notes]\r\n"
+"- Anyone who knows this URL can access the login screen.\r\n"
+"- Please be careful not to leak the URL.\r\n"
+"- Login itself still requires the usual ID and password.\r\n"
+"\r\n"
+"This email was sent by the IP Access Control plugin."
+msgstr ""
+
+#: admin/menu.php:966
+msgid "File size is too large (limit: 1MB)."
+msgstr ""
+
+#: admin/menu.php:973
+msgid "Invalid file format."
+msgstr ""
+
+#: admin/menu.php:978
 msgid "This is not an export file for this plugin."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:670
-msgid "This message is displayed to the user when access is blocked."
+#: admin/menu.php:1206
+msgid "Settings imported."
 msgstr ""
 
-#: admin/menu.php:113
-msgid "This will disable the emergency access URL. Continue?"
+#. translators: %s: list of skipped items
+#: admin/menu.php:1212
+#, php-format
+msgid "The following protection targets do not exist and were skipped: %s"
 msgstr ""
 
-#: includes/core/schedule-functions.php:94
-msgid "Thursday"
+#: admin/menu.php:1250
+msgid "Please enter a license key."
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:140 admin/pages/ip-block-logs.php:225 admin/pages/ip-block-maintenance.php:572 admin/pages/ip-block-settings.php:582 includes/ip-block/ip-block-access-logger.php:423
-msgid "Trackback"
+#: admin/menu.php:1253
+msgid "Invalid setting value."
 msgstr ""
 
-#: includes/core/schedule-functions.php:92
-msgid "Tuesday"
+#: admin/menu.php:1263
+msgid "License key saved."
 msgstr ""
 
-#: admin/pages/ip-block-analysis.php:689 admin/pages/ip-block-logs.php:178
-msgid "URI"
+#. translators: %s: next scheduled date
+#: admin/menu.php:1291
+#, php-format
+msgid "GeoLite2 auto-update schedule registered. Next scheduled run: %s"
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:662
-msgid "Under the MaxMind EULA, the database must be deleted when the license ends. Uncheck if you use the same database on another site."
+#: admin/menu.php:1292
+#: admin/menu.php:1302
+#: admin/menu.php:1312
+#: admin/menu.php:1348
+#: admin/menu.php:1352
+#: admin/menu.php:1434
+#: admin/menu.php:1441
+#: admin/menu.php:1474
+#: admin/menu.php:1478
+#: admin/pages/ip-block-maintenance.php:264
+#: admin/pages/ip-block-maintenance.php:384
+#: admin/pages/ip-block-maintenance.php:466
+msgid "Not configured"
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:86 admin/pages/ip-block-maintenance.php:645
-msgid "Uninstall"
+#. translators: %s: next scheduled date
+#: admin/menu.php:1301
+#, php-format
+msgid "Log cleanup schedule registered. Next scheduled run: %s"
 msgstr ""
 
-#: admin/menu.php:1506
+#. translators: %s: next scheduled date
+#: admin/menu.php:1311
+#, php-format
+msgid "Cache cleanup schedule registered. Next scheduled run: %s"
+msgstr ""
+
+#. translators: %s: next scheduled date
+#: admin/menu.php:1347
+#, php-format
+msgid "GeoLite2 auto-update schedule settings saved. Next scheduled run: %s"
+msgstr ""
+
+#: admin/menu.php:1355
+msgid "Invalid setting value. Please check that days of week are not duplicated and each value is within the allowed range."
+msgstr ""
+
+#: admin/menu.php:1362
+msgid "Please set a license key."
+msgstr ""
+
+#: admin/menu.php:1415
+#: admin/menu.php:1481
+msgid "Invalid setting value. Please verify each value is within the allowed range."
+msgstr ""
+
+#. translators: %s: next scheduled date
+#: admin/menu.php:1433
+#, php-format
+msgid "Log cleanup settings saved. Next scheduled run: %s"
+msgstr ""
+
+#. translators: %d: number of deleted log entries
+#: admin/menu.php:1454
+#, php-format
+msgid "Deleted %d IP block log entries."
+msgstr ""
+
+#: admin/menu.php:1458
+msgid "Log cleanup failed."
+msgstr ""
+
+#. translators: %s: next scheduled date
+#: admin/menu.php:1473
+#, php-format
+msgid "Cache cleanup settings saved. Next scheduled run: %s"
+msgstr ""
+
+#. translators: 1: GeoIP cache count, 2: judgment cache count, 3: protection cache count
+#: admin/menu.php:1495
+#, php-format
+msgid "Expired caches deleted. (GeoIP: %1$d, judgment: %2$d, protection target: %3$d)"
+msgstr ""
+
+#: admin/menu.php:1519
 msgid "Uninstall settings saved."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:697
-msgid "United Kingdom"
-msgstr ""
-
-#: admin/pages/ip-block-settings.php:696
-msgid "United States"
-msgstr ""
-
-#: admin/pages/ip-block-logs.php:190
-msgid "Unknown"
-msgstr ""
-
-#: admin/menu.php:1510
+#: admin/menu.php:1523
 msgid "Unknown operation."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:517 admin/pages/ip-block-settings.php:595
-msgid "Unless either \"Allowed country codes\" or \"Denied IPs\" is enabled, this protection target will not be effective."
+#: admin/menu.php:1643
+#: admin/menu.php:1644
+#: admin/menu.php:1714
+#: admin/menu.php:1715
+msgid "IP Access Control"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:330
-msgid "Unless either \"Allowed country codes\" or \"IP restriction\" is enabled, the additional protection (XML-RPC / REST API) will not be effective."
+#: admin/menu.php:1655
+#: admin/menu.php:1656
+#: admin/pages/ip-block-maintenance.php:667
+msgid "Access Control Settings"
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:278
-msgid "Update database now"
+#: admin/menu.php:1665
+#: admin/menu.php:1666
+#: admin/menu.php:1726
+#: admin/menu.php:1727
+msgid "Block log"
 msgstr ""
 
-#. translators: 1: success count, 2: total count, 3: error messages
-#: includes/ip-block/ip-block-geoip.php:678
-msgid "Updated %1$d/%2$d databases. Errors: %3$s"
+#: admin/menu.php:1675
+#: admin/menu.php:1676
+#: admin/menu.php:1736
+#: admin/menu.php:1737
+msgid "Block statistics"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:611
-msgid "Useful for attack trend analysis and blacklist registration decisions."
+#: admin/menu.php:1686
+#: admin/menu.php:1687
+#: admin/menu.php:1746
+#: admin/menu.php:1747
+msgid "Maintenance"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:641
-msgid "Via Cloudflare"
+#: admin/menu.php:1774
+#: admin/menu.php:1781
+msgid "Settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:642
-msgid "Via proxy / load balancer"
+#: admin/pages/ip-block-analysis.php:230
+#: includes/core/schedule-functions.php:76
+msgid "Daily"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:329 admin/pages/ip-block-settings.php:516 admin/pages/ip-block-settings.php:594
-msgid "Warning:"
+#: admin/pages/ip-block-analysis.php:232
+msgid "Hourly"
 msgstr ""
 
-#: includes/core/schedule-functions.php:93
-msgid "Wednesday"
+#: admin/pages/ip-block-analysis.php:429
+msgid "Summary"
 msgstr ""
 
-#: includes/core/schedule-functions.php:77
-msgid "Weekly"
+#: admin/pages/ip-block-analysis.php:430
+msgid "Block trend"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:267
-msgid "When \"IP restriction\" is configured, it takes precedence over the country code specification"
+#: admin/pages/ip-block-analysis.php:431
+#: admin/pages/ip-block-analysis.php:539
+msgid "Access distribution"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:310
-msgid "When enabled, XML-RPC communications by Jetpack or external tools may cause connection errors."
+#: admin/pages/ip-block-analysis.php:432
+msgid "By hour / weekday"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:433
+msgid "IP ranking"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:434
+msgid "Access details"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:440
+#: admin/pages/ip-block-logs.php:100
+msgid "All sites"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:449
+msgid "Last 24 hours"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:450
+msgid "Last 7 days"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:451
+msgid "Last 30 days"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:452
+msgid "Last 90 days"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:453
+msgid "All"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:470
 msgid "Without cache"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:339
-msgid "You can issue an emergency access URL in case you cannot log in to the backend due to access restrictions."
+#: admin/pages/ip-block-analysis.php:471
+#: admin/pages/ip-block-analysis.php:481
+msgid "Average processing time"
 msgstr ""
 
-#: includes/core/functions.php:23
-msgid "You do not have permission to access this page."
+#: admin/pages/ip-block-analysis.php:480
+#: admin/pages/ip-block-logs.php:116
+msgid "Cache hit"
 msgstr ""
 
-#. translators: %s: site name
-#: admin/menu.php:897
-msgid "[%s] Emergency access URL"
+#: admin/pages/ip-block-analysis.php:490
+msgid "Cache hit rate"
+msgstr ""
+
+#. translators: %s: interval label (e.g. daily, weekly)
+#: admin/pages/ip-block-analysis.php:506
+#, php-format
+msgid "Block trend (%s)"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:512
+msgid "Show detailed data"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:517
+#: admin/pages/ip-block-logs.php:170
+msgid "Date/time"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:533
+#: admin/pages/ip-block-analysis.php:547
+#: admin/pages/ip-block-analysis.php:557
+#: admin/pages/ip-block-analysis.php:573
+#: admin/pages/ip-block-analysis.php:583
+#: admin/pages/ip-block-analysis.php:648
+#: admin/pages/ip-block-analysis.php:678
+#: admin/pages/ip-block-analysis.php:703
+msgid "No data available."
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:543
+msgid "By country"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:553
+msgid "By access target"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:565
+msgid "Distribution by hour and weekday"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:569
+msgid "By hour"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:579
+msgid "By weekday"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:591
+msgid "Access ranking by IP address (TOP 20)"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:596
+msgid "#"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:597
+#: admin/pages/ip-block-logs.php:155
+#: admin/pages/ip-block-logs.php:174
+#: admin/pages/ip-block-maintenance.php:587
+msgid "IP address"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:598
+#: admin/pages/ip-block-logs.php:175
+msgid "Country"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:599
+#: admin/pages/ip-block-logs.php:132
+#: admin/pages/ip-block-logs.php:176
+msgid "AS number"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:600
+msgid "Country name"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:601
+msgid "Region"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:602
+msgid "City"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:654
+msgid "Access detail statistics (TOP 30)"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:659
+msgid "Backend PHP"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:664
+msgid "PHP file"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:684
+msgid "Frontend URI"
+msgstr ""
+
+#: admin/pages/ip-block-analysis.php:689
+#: admin/pages/ip-block-logs.php:180
+msgid "URI"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:110
+msgid "All block reasons"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:111
+msgid "Blocks only"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:112
+#: admin/pages/ip-block-logs.php:239
+#: admin/pages/ip-block-logs.php:250
+#: admin/pages/ip-block-logs.php:251
+#: admin/pages/ip-block-maintenance.php:610
+msgid "Denied IP"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:113
+#: admin/pages/ip-block-logs.php:240
+msgid "Outside allowed IPs"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:114
+#: admin/pages/ip-block-logs.php:241
+#: admin/pages/ip-block-logs.php:252
+msgid "Country restriction"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:115
+#: admin/pages/ip-block-logs.php:243
+#: admin/pages/ip-block-settings.php:136
+#: admin/pages/ip-block-settings.php:637
+msgid "User information protection"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:117
+#: admin/pages/ip-block-logs.php:242
+msgid "POST log"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:118
+#: admin/pages/ip-block-logs.php:245
+msgid "404 attack detected"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:119
+#: admin/pages/ip-block-logs.php:246
+msgid "POST attack detected"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:120
+#: admin/pages/ip-block-logs.php:247
+msgid "WAF attack detected"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:124
+msgid "All countries"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:135
+msgid "All targets"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:138
+#: admin/pages/ip-block-logs.php:223
+#: admin/pages/ip-block-maintenance.php:568
+#: includes/ip-block/ip-block-access-logger.php:419
+msgid "Backend"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:141
+#: admin/pages/ip-block-logs.php:226
+#: admin/pages/ip-block-maintenance.php:571
+#: includes/ip-block/ip-block-access-logger.php:422
+msgid "Comment"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:142
+#: admin/pages/ip-block-logs.php:227
+#: admin/pages/ip-block-maintenance.php:572
+#: admin/pages/ip-block-settings.php:587
+#: includes/ip-block/ip-block-access-logger.php:423
+msgid "Trackback"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:143
+#: admin/pages/ip-block-logs.php:228
+#: admin/pages/ip-block-maintenance.php:573
+#: admin/pages/ip-block-settings.php:474
+#: includes/ip-block/ip-block-access-logger.php:424
+msgid "Restriction target"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:144
+#: admin/pages/ip-block-logs.php:229
+#: admin/pages/ip-block-maintenance.php:574
+#: includes/ip-block/ip-block-access-logger.php:425
+msgid "Frontend"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:157
+msgid "Filter"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:160
+msgid "Clear"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:172
+#: admin/pages/ip-block-maintenance.php:585
+msgid "Site"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:177
+msgid "Target"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:178
+msgid "Block reason"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:179
+msgid "Method"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:181
+msgid "Processing time"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:192
+msgid "Unknown"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:249
+msgid "Cache"
+msgstr ""
+
+#. translators: %s: block reason label
+#: admin/pages/ip-block-logs.php:257
+#, php-format
+msgid "%s (cached)"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:263
+#: admin/pages/ip-block-maintenance.php:603
+msgid "Allowed"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:280
+msgid "No logs found."
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:296
+msgid "&laquo;"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:297
+msgid "&raquo;"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:82
+#: admin/pages/ip-block-maintenance.php:93
+msgid "GeoLite2 license"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:86
+#: admin/pages/ip-block-maintenance.php:645
+msgid "Uninstall"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:96
+msgid "A MaxMind license key is required to auto-update the GeoLite2 database."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:101
+msgid "License key"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:108
+msgid "Key"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/pages/ip-block-maintenance.php:116
+#, php-format
+msgid "Create an account at %1$sMaxMind official site%2$s and obtain a license key."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:126
+msgid "Initial schedule registration"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:131
+msgid "Enable GeoLite2 auto-update (Wed and Sat at 3:00)"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:137
+msgid "Enable log cleanup (daily at 0:00)"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:143
+msgid "Enable cache cleanup (hourly)"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:152
+msgid "Save license key"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:158
+msgid "Database information"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:171
+msgid "Not installed"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:186
+msgid "MaxMind updates the database on Tuesdays and Fridays. We recommend auto-fetching on the following Wednesday and Saturday."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:191
+msgid "Schedule settings (twice per week)"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:199
+msgid "1st run"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:200
+msgid "2nd run"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:204
+#: admin/pages/ip-block-maintenance.php:325
+msgid "Run day of week"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:215
+#: admin/pages/ip-block-maintenance.php:333
+msgid "Run hour"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:226
+#: admin/pages/ip-block-maintenance.php:341
+msgid "Run minute"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:239
+msgid "Register schedule"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:245
+#: admin/pages/ip-block-maintenance.php:357
+#: admin/pages/ip-block-maintenance.php:455
+msgid "Current settings"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:247
+msgid "1st run:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:251
+msgid "2nd run:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:258
+#: admin/pages/ip-block-maintenance.php:383
+#: admin/pages/ip-block-maintenance.php:465
+msgid "Next scheduled run:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:270
+#: admin/pages/ip-block-maintenance.php:389
+#: admin/pages/ip-block-maintenance.php:470
+msgid "Last run:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:272
+#: admin/pages/ip-block-maintenance.php:391
+#: admin/pages/ip-block-maintenance.php:472
+msgid "Not yet run"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:278
+msgid "Update database now"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:291
+msgid "Automatically delete IP block logs older than the specified number of days."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:296
+msgid "Schedule settings"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:302
+msgid "Log retention period"
 msgstr ""
 
 #: admin/pages/ip-block-maintenance.php:305
 msgid "days"
 msgstr ""
 
-#: admin/pages/ip-block-maintenance.php:579
-msgid "items"
+#: admin/pages/ip-block-maintenance.php:309
+msgid "Execution frequency"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:317
+msgid "Run day"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:351
+#: admin/pages/ip-block-maintenance.php:449
+#: admin/pages/ip-block-maintenance.php:693
+msgid "Save settings"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:360
+msgid "Retention period:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:364
+msgid "Execution frequency:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:369
+msgid "Run day of week:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:374
+msgid "Run day:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:379
+msgid "Run time:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:397
+#: admin/pages/ip-block-maintenance.php:478
+msgid "Run cleanup now"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:410
+msgid "Periodically delete expired caches to prevent database bloat."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:415
+msgid "Cleanup settings"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:421
+msgid "Cache lifetime"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:430
+msgid "GeoIP and judgment cache lifetime"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:434
+msgid "Cleanup interval"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:443
+msgid "Expired cache deletion interval"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:457
+msgid "Cache lifetime:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:461
+msgid "Cleanup interval:"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:569
+msgid "REST API"
 msgstr ""
 
 #: admin/pages/ip-block-maintenance.php:570
 msgid "oEmbed"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:586
-msgid "oEmbed (embed information)"
+#: admin/pages/ip-block-maintenance.php:578
+msgid "Judgment cache"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:372
-msgid "⚠️ Please keep this URL in a safe place"
+#: admin/pages/ip-block-maintenance.php:579
+msgid "items"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:351
+#: admin/pages/ip-block-maintenance.php:588
+msgid "Access type"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:589
+msgid "Result"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:590
+msgid "Remaining time"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:608
+#: admin/pages/ip-block-settings.php:279
+msgid "IP restriction"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:609
+msgid "Country code restriction"
+msgstr ""
+
+#. translators: %s: block reason label
+#: admin/pages/ip-block-maintenance.php:615
+#, php-format
+msgid "Block (%s)"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:617
+msgid "Block"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:625
+msgid "Expired"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:648
+msgid "Configure behavior when uninstalling the plugin."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:655
+msgid "GeoLite2 database"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:659
+msgid "Delete the GeoLite2 database on uninstall"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:662
+msgid "Under the MaxMind EULA, the database must be deleted when the license ends. Uncheck if you use the same database on another site."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:671
+msgid "Delete access control settings on uninstall"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:674
+msgid "Delete the IP allow/deny lists, country code restriction settings, schedule settings, etc. Uncheck if you want to retain settings for reinstallation."
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:679
+msgid "Log data"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:683
+msgid "Delete log data on uninstall"
+msgstr ""
+
+#: admin/pages/ip-block-maintenance.php:686
+msgid "Delete the database table for access block logs. Uncheck if you want to retain log data."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/pages/ip-block-settings.php:95
+#, php-format
+msgid "The GeoLite2 database must be downloaded to use the country-based IP restriction feature. %1$sConfigure on the Maintenance page%2$s"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:100
+msgid "The GeoLite2 database must be downloaded to use the country-based IP restriction feature. Please contact the network administrator."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/pages/ip-block-settings.php:113
+#, php-format
+msgid "The GeoLite2 database required for the country-based IP restriction feature is not fully downloaded. %1$sCheck on the Maintenance page%2$s"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:118
+msgid "The GeoLite2 database required for the country-based IP restriction feature is not fully downloaded. Please contact the network administrator."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:133
+#: admin/pages/ip-block-settings.php:186
+msgid "IP allow/deny list"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:134
+#: admin/pages/ip-block-settings.php:228
+msgid "Backend Access Control"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:135
+#: admin/pages/ip-block-settings.php:414
+msgid "Frontend Access Control"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:137
+#: admin/pages/ip-block-settings.php:661
+msgid "Other settings"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:140
+msgid "IP:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:141
+msgid "Country:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:146
+#: admin/pages/ip-block-settings.php:775
+msgid "Apply initial settings"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:156
+msgid "Emergency bypass mode active"
+msgstr ""
+
+#. translators: %1$d: hours, %2$d: minutes
+#: admin/pages/ip-block-settings.php:161
+#, php-format
+msgid "%1$d hours %2$d minutes remaining"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:190
+msgid "Allow/deny by IP address,"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:190
+msgid "Applied with priority over backend and frontend access controls."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:194
+msgid "Allowed IPs (whitelist)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:198
+#: admin/pages/ip-block-settings.php:293
+msgid "Add current IP"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:202
+msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally allow, such as the administrator's own IP or external integration servers."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:203
+msgid "Enter one per line. Anything after # is ignored as a comment (e.g., 192.168.1.1 # HQ)."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:204
+msgid "* Incorrect settings may lock out the administrator. We strongly recommend registering the administrator's IP address."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:209
+msgid "Denied IPs (blacklist)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:213
+msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally deny (block), such as persistent attackers or unauthorized access sources"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:214
+msgid "Enter one per line. Anything after # is ignored as a comment (e.g., AS12345 # malicious hosting)."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:232
+msgid "Apply access restriction to backend requests."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:233
+msgid "Targets: /wp-admin/, wp-login.php, wp-signup.php"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:237
+#: admin/pages/ip-block-settings.php:422
+#: admin/pages/ip-block-settings.php:646
+msgid "Enable protection"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:242
+msgid "Apply access restriction to the backend"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:248
+#: admin/pages/ip-block-settings.php:433
+msgid "Allowed country codes"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:256
+#: admin/pages/ip-block-settings.php:440
+msgid "Allow access only from the specified country codes"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:269
+msgid "When \"IP restriction\" is configured, it takes precedence over the country code specification"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:273
+msgid "It is safer to allow access to the backend only from expected countries such as Japan (JP)."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:288
+msgid "Allow only the specified IP addresses (CIDR ranges) (recommended)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:297
+msgid "Specify IP / CIDR / ASN (AS12345 format) to allow access to the backend."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:298
+#: admin/pages/ip-block-settings.php:468
+msgid "Enter one per line. Anything after # is treated as a comment."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:304
+msgid "Additional protection"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:309
+msgid "Apply the same access restriction as the backend to XML-RPC (xmlrpc.php)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:312
+msgid "When enabled, XML-RPC communications by Jetpack or external tools may cause connection errors."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:316
+msgid "Apply the same access restriction as the backend to the REST API user info and settings endpoints"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:319
+msgid "To cover all access from visitors who are not logged in, enable \"User information protection\"."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:334
+#: admin/pages/ip-block-settings.php:521
+#: admin/pages/ip-block-settings.php:599
+msgid "Warning:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:335
+msgid "Unless either \"Allowed country codes\" or \"IP restriction\" is enabled, the additional protection (XML-RPC / REST API) will not be effective."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:341
+msgid "Emergency access URL"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:344
+msgid "You can issue an emergency access URL in case you cannot log in to the backend due to access restrictions."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:356
 msgid "✓ An emergency access URL has been issued"
 msgstr ""
 
+#. translators: %s: date
+#: admin/pages/ip-block-settings.php:362
+#, php-format
+msgid "Issued at: %s"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:368
+msgid "Show URL"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:369
+msgid "Resend by email"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:370
+msgid "Disable URL and reissue"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:371
+msgid "Disable URL"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:377
+msgid "⚠️ Please keep this URL in a safe place"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:381
+msgid "Copy"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:384
+msgid "Send by email:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:386
+msgid "Send"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:389
+msgid "* This URL will be hidden when you leave the page"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:394
+msgid "Issue emergency access URL"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:399
+msgid "* Anyone who knows this URL can access the login screen. Login itself still requires the usual ID/password."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:402
+msgid "* Accessing via the emergency URL bypasses IP restrictions for 6 hours."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:418
+msgid "Apply access restriction to frontend requests."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:427
+msgid "Apply access restriction to the frontend"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:445
+msgid "Example: JP, US (allow Japan and US only)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:446
+msgid "For sites targeting Japan, we recommend allowing access from Japan (JP) and the United States (US)."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:447
+msgid "* If you do not allow the United States (US) and only whitelist search engine IPs, search engines may judge it as cloaking."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:453
+msgid "Denied IPs"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:462
+msgid "Deny the specified IP addresses (CIDR ranges)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:467
+msgid "Specify IP / CIDR / ASN (AS12345 format) to deny access to the frontend."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:517
+msgid "Specify restriction targets per page"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:522
+#: admin/pages/ip-block-settings.php:600
+msgid "Unless either \"Allowed country codes\" or \"Denied IPs\" is enabled, this protection target will not be effective."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:531
+msgid "Pages"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:540
+msgid "No pages found."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:546
+msgid "Post types"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:558
+msgid "Taxonomy"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:572
+msgid "Apply access restriction to the selected page targets."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:583
+msgid "Comment posting"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:591
+msgid "oEmbed (embed information)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:595
+msgid "REST API (plugin form submission, AJAX processing, etc.)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:607
+msgid "Post operation logging"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:612
+msgid "Record post operation logs"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:615
+msgid "Record request information (date/time, IP, target URL) for form submissions, comment posts, trackbacks, etc."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:616
+msgid "Useful for attack trend analysis and blacklist registration decisions."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:622
+msgid "Exclude users logged in as administrators from logging"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:625
+msgid "Prevents normal administrator operations such as editor auto-save and block editing from being logged."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:641
+msgid "Hide user names and user IDs from visitors who are not logged in."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:642
+msgid "Targets: REST API user info, ?author=, oEmbed, sitemap, comments, login errors"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:650
+msgid "Protect user information"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:666
+msgid "Client IP address detection method"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:669
+msgid "Standard environment"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:670
+msgid "Via Cloudflare"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:671
+msgid "Via proxy / load balancer"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:672
+msgid "Nginx, etc."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:675
+msgid "In a standard server environment, leaving \"REMOTE_ADDR\" is fine."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:676
+msgid "If traffic is routed through Cloudflare, a load balancer, or a reverse proxy, change to an option that retrieves the actual client IP."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:679
+msgid "Currently detected IP:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:682
+msgid "Loading..."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:687
+msgid "HTTP status code when blocking access"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:690
+msgid "Recommended: explicitly indicate access denial"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:691
+msgid "Hide the existence of the target"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:696
+msgid "Message to display when blocking"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:699
+msgid "This message is displayed to the user when access is blocked."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:719
+msgid "Country code examples"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:724
+msgid "Japan"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:725
+msgid "United States"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:726
+msgid "United Kingdom"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:727
+msgid "Canada"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:728
+msgid "Australia"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:729
+msgid "China"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:730
+msgid "South Korea"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:731
+msgid "France"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:732
+msgid "Germany"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:733
+msgid "Russia"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:734
+msgid "Brazil"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:735
+msgid "India"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:736
+msgid "Singapore"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:737
+msgid "North Korea"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:745
+msgid "Export / Import"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:751
+msgid "Export settings"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:758
+msgid "Import settings"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:760
+msgid "* Current settings will be overwritten"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:771
+msgid "Initial settings"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:777
+msgid "* Initial settings will be applied to all settings"
+msgstr ""
+
+#: includes/core/functions.php:23
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/core/schedule-functions.php:26
+msgid "Every 2 weeks"
+msgstr ""
+
+#: includes/core/schedule-functions.php:30
+#: includes/core/schedule-functions.php:79
+msgid "Monthly"
+msgstr ""
+
+#: includes/core/schedule-functions.php:34
+#: includes/core/schedule-functions.php:548
+msgid "Every 15 minutes"
+msgstr ""
+
+#: includes/core/schedule-functions.php:38
+#: includes/core/schedule-functions.php:549
+msgid "Every 30 minutes"
+msgstr ""
+
+#: includes/core/schedule-functions.php:42
+#: includes/core/schedule-functions.php:551
+msgid "Every 6 hours"
+msgstr ""
+
+#: includes/core/schedule-functions.php:77
+msgid "Weekly"
+msgstr ""
+
+#: includes/core/schedule-functions.php:78
+msgid "Bi-weekly"
+msgstr ""
+
+#: includes/core/schedule-functions.php:91
+msgid "Monday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:92
+msgid "Tuesday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:93
+msgid "Wednesday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:94
+msgid "Thursday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:95
+msgid "Friday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:96
+msgid "Saturday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:97
+msgid "Sunday"
+msgstr ""
+
+#: includes/core/schedule-functions.php:533
+msgid "30 minutes"
+msgstr ""
+
+#: includes/core/schedule-functions.php:534
+msgid "1 hour"
+msgstr ""
+
+#: includes/core/schedule-functions.php:535
+msgid "3 hours"
+msgstr ""
+
+#: includes/core/schedule-functions.php:536
+msgid "6 hours"
+msgstr ""
+
+#: includes/core/schedule-functions.php:550
+msgid "Every hour"
+msgstr ""
+
+#: includes/ip-block/ip-block-functions.php:1143
+#: includes/ip-block/ip-block-user-info.php:143
+msgid "Sorry, you are not allowed to view user information."
+msgstr ""
+
+#: includes/ip-block/ip-block-geoip.php:520
+msgid "Failed to create the GeoIP database directory."
+msgstr ""
+
+#. translators: 1: database name, 2: error message
+#: includes/ip-block/ip-block-geoip.php:555
+#, php-format
+msgid "Failed to download %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: database name, 2: response code
+#: includes/ip-block/ip-block-geoip.php:566
+#, php-format
+msgid "Failed to download %1$s (HTTP %2$d)"
+msgstr ""
+
+#. translators: %s: database name
+#: includes/ip-block/ip-block-geoip.php:618
+#, php-format
+msgid "Failed to copy file for %s."
+msgstr ""
+
+#. translators: %s: database name
+#: includes/ip-block/ip-block-geoip.php:625
+#, php-format
+msgid "File for %s not found."
+msgstr ""
+
+#. translators: 1: database name, 2: error message
+#: includes/ip-block/ip-block-geoip.php:636
+#, php-format
+msgid "Failed to extract %1$s: %2$s"
+msgstr ""
+
+#: includes/ip-block/ip-block-geoip.php:671
+msgid "All databases have been successfully updated."
+msgstr ""
+
+#. translators: 1: success count, 2: total count, 3: error messages
+#: includes/ip-block/ip-block-geoip.php:678
+#, php-format
+msgid "Updated %1$d/%2$d databases. Errors: %3$s"
+msgstr ""
+
+#. translators: %s: error messages
+#: includes/ip-block/ip-block-geoip.php:689
+#, php-format
+msgid "Failed to update the database: %s"
+msgstr ""
+
+#. translators: %s: URL of the lost password page
+#: includes/ip-block/ip-block-user-info.php:248
+#, php-format
+msgid "<strong>Error:</strong> The username, email address or password you entered is incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""

@@ -436,6 +436,7 @@ jQuery(document).ready(function($) {
 					$('#backend_enabled').prop('checked', d.backend_enabled == 1);
 					$('#backend_protect_xmlrpc').prop('checked', d.backend_protect_xmlrpc == 1);
 					$('#backend_protect_rest_api').prop('checked', d.backend_protect_rest_api == 1);
+					$('#hide_user_info').prop('checked', d.hide_user_info == 1).trigger('change');
 					$('#backend_country_restriction_enabled').prop('checked', d.backend_country_restriction_enabled == 1);
 					$('#backend_countries').val(d.backend_countries);
 					$('#backend_ip_whitelist_enabled').prop('checked', d.backend_ip_whitelist_enabled == 1);
@@ -567,6 +568,13 @@ jQuery(document).ready(function($) {
 	}
 	$('#backend_enabled, #backend_country_restriction_enabled, #backend_ip_whitelist_enabled').on('change', updateBackendCountryPriorityInfo);
 	updateBackendCountryPriorityInfo();
+
+	// 「ユーザー情報の保護」が無効な時だけ、REST API 保護の下に案内を表示
+	function updateRestApiUserInfoNote() {
+		$('#backend-rest-api-user-info-note').toggle(!$('#hide_user_info').is(':checked'));
+	}
+	$('#hide_user_info').on('change', updateRestApiUserInfoNote);
+	updateRestApiUserInfoNote();
 
 	// 公開ページアクセス制限の警告表示制御 (制限対象をページ毎に指定する / 操作系3項目)
 	function updateFrontendProtectionWarnings() {
