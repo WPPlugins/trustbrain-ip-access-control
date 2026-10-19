@@ -112,6 +112,7 @@ if ( $tbipac_is_multisite ) {
 				<option value="blacklisted_ip" <?php selected( $tbipac_block_reason_filter, 'blacklisted_ip' ); ?>><?php esc_html_e( 'Denied IP', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="ip_not_allowed" <?php selected( $tbipac_block_reason_filter, 'ip_not_allowed' ); ?>><?php esc_html_e( 'Outside allowed IPs', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="country_not_allowed" <?php selected( $tbipac_block_reason_filter, 'country_not_allowed' ); ?>><?php esc_html_e( 'Country restriction', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="admin_ip_not_allowed" <?php selected( $tbipac_block_reason_filter, 'admin_ip_not_allowed' ); ?>><?php esc_html_e( 'Administrator IP restriction', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="user_info_protected" <?php selected( $tbipac_block_reason_filter, 'user_info_protected' ); ?>><?php esc_html_e( 'User information protection', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="is_cached"<?php selected( $tbipac_block_reason_filter, 'is_cached' ); ?>><?php esc_html_e( 'Cache hit', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="post_request" <?php selected( $tbipac_block_reason_filter, 'post_request' ); ?>><?php esc_html_e( 'POST log', 'trustbrain-ip-access-control' ); ?></option>
@@ -241,6 +242,7 @@ if ( $tbipac_is_multisite ) {
 										'country_not_allowed' => __( 'Country restriction', 'trustbrain-ip-access-control' ),
 										'post_request'        => __( 'POST log', 'trustbrain-ip-access-control' ),
 										'user_info_protected' => __( 'User information protection', 'trustbrain-ip-access-control' ),
+										'admin_ip_not_allowed' => __( 'Administrator IP restriction', 'trustbrain-ip-access-control' ),
 										// Pro版レートリミット
 										'404_rate_limit_ban'  => __( '404 attack detected', 'trustbrain-ip-access-control' ),
 										'post_rate_limit_ban' => __( 'POST attack detected', 'trustbrain-ip-access-control' ),

@@ -4,7 +4,7 @@ Tags: security, country-block, geolocation, firewall, access-control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ TrustBrain IP Access Control is a security plugin for WordPress that provides co
 * Separate settings for backend (admin area) and frontend
 * XML-RPC and REST API protection
 * User information protection: hide user names and user IDs from visitors who are not logged in
+* Administrator access control: users with the selected roles can log in and use the site only from allowed IP addresses or countries
 * Comment and trackback spam protection
 * Access logging and statistics
 * Emergency access URL for lockout recovery
@@ -61,6 +62,10 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 
 == Changelog ==
 
+= 1.2.0 =
+* Security: Fixed a security issue in client IP address detection when "X-Forwarded-For" is selected. If your site is behind more than one proxy (for example a CDN in front of a load balancer), select the CDN's own header, such as CF-Connecting-IP.
+* New: Administrator access control. Users with the selected roles (Administrator by default; super admins on multisite are always included) can log in and use the site only from allowed IP addresses, CIDR ranges, ASNs or countries. Other users are not affected. Sessions used from other locations are logged out. Saving or importing settings is refused if it would lock out the current user.
+
 = 1.1.0 =
 * Security: Fixed a case where the REST API protection could be bypassed.
 * New: User information protection. Hides user names and user IDs from visitors who are not logged in (REST API user endpoints, ?author= redirects, oEmbed author, users sitemap, comment author class, login error messages).
@@ -79,6 +84,9 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 * Emergency access URL feature
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Security fix for client IP address detection, and a new Administrator access control option.
 
 = 1.1.0 =
 Security fix for the REST API protection, and a new User information protection option.

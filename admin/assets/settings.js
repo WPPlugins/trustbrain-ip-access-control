@@ -270,6 +270,10 @@ jQuery(document).ready(function($) {
 		addCurrentIpToTextarea($('#backend_ip_whitelist'), $(this));
 	});
 
+	$('#add-current-ip-admin').on('click', function() {
+		addCurrentIpToTextarea($('#admin_ip_list'), $(this));
+	});
+
 	// 緊急アクセスURL関連
 	$('#copy-emergency-url').on('click', function() {
 		var urlText = $('#emergency-url-text');
@@ -437,6 +441,15 @@ jQuery(document).ready(function($) {
 					$('#backend_protect_xmlrpc').prop('checked', d.backend_protect_xmlrpc == 1);
 					$('#backend_protect_rest_api').prop('checked', d.backend_protect_rest_api == 1);
 					$('#hide_user_info').prop('checked', d.hide_user_info == 1).trigger('change');
+					$('#admin_ip_enabled').prop('checked', d.admin_ip_enabled == 1);
+					$('input.admin-ip-role').each(function() {
+						$(this).prop('checked', (d.admin_ip_roles || []).indexOf($(this).val()) !== -1);
+					});
+					$('#admin_ip_country_restriction_enabled').prop('checked', d.admin_ip_country_restriction_enabled == 1);
+					$('#admin_ip_countries').val(d.admin_ip_countries);
+					$('#admin_ip_list_enabled').prop('checked', d.admin_ip_list_enabled == 1);
+					$('#admin_ip_list').val(d.admin_ip_list);
+					$('#admin_ip_enabled').trigger('change');
 					$('#backend_country_restriction_enabled').prop('checked', d.backend_country_restriction_enabled == 1);
 					$('#backend_countries').val(d.backend_countries);
 					$('#backend_ip_whitelist_enabled').prop('checked', d.backend_ip_whitelist_enabled == 1);
@@ -576,6 +589,36 @@ jQuery(document).ready(function($) {
 	$('#hide_user_info').on('change', updateRestApiUserInfoNote);
 	updateRestApiUserInfoNote();
 
+	// 管理者のアクセス制限: 有効化・国コード・IP 制限の連動
+	function toggleAdminIpOptions() {
+		var enabled = $('#admin_ip_enabled').is(':checked');
+		var countryEnabled = $('#admin_ip_country_restriction_enabled').is(':checked');
+		var listEnabled = $('#admin_ip_list_enabled').is(':checked');
+		$('#admin_ip_roles_wrapper input, #admin_ip_country_restriction_enabled, #admin_ip_list_enabled').prop('disabled', !enabled);
+		$('#admin_ip_roles_wrapper, #admin_ip_country_restriction_enabled, #admin_ip_list_enabled').closest('tr').css('opacity', enabled ? '1' : '0.5');
+		$('#admin_ip_countries').prop('disabled', !enabled || !countryEnabled);
+		$('#admin_ip_countries_wrapper').css('opacity', enabled && countryEnabled ? '1' : '0.5');
+		$('#admin_ip_list, #add-current-ip-admin').prop('disabled', !enabled || !listEnabled);
+		$('#admin_ip_list_wrapper').css('opacity', enabled && listEnabled ? '1' : '0.5');
+		$('#admin-ip-country-priority-info').toggle(enabled && countryEnabled && listEnabled);
+	}
+	$('#admin_ip_enabled, #admin_ip_country_restriction_enabled, #admin_ip_list_enabled').on('change', toggleAdminIpOptions);
+	toggleAdminIpOptions();
+
+	// 管理者のアクセス制限: サイト設定等を操作できるのに選ばれていないロールを警告
+	function updateAdminIpRoleWarning() {
+		var labels = [];
+		$('input.admin-ip-role').each(function() {
+			if ($(this).data('strong') == 1 && !$(this).is(':checked')) {
+				labels.push($(this).data('label'));
+			}
+		});
+		$('#admin-ip-role-warning-list').text(labels.join(', '));
+		$('#admin-ip-role-warning').toggle($('#admin_ip_enabled').is(':checked') && labels.length > 0);
+	}
+	$(document).on('change', 'input.admin-ip-role, #admin_ip_enabled', updateAdminIpRoleWarning);
+	updateAdminIpRoleWarning();
+
 	// 公開ページアクセス制限の警告表示制御 (制限対象をページ毎に指定する / 操作系3項目)
 	function updateFrontendProtectionWarnings() {
 		var frontendEnabled = $('#frontend_enabled').is(':checked');
@@ -709,6 +752,9 @@ jQuery(document).ready(function($) {
 					}
 					if (response.data.backend_ip_whitelist !== undefined) {
 						$('#backend_ip_whitelist').val(response.data.backend_ip_whitelist);
+					}
+					if (response.data.admin_ip_list !== undefined) {
+						$('#admin_ip_list').val(response.data.admin_ip_list);
 					}
 					checkDuplicateIps();
 					formChanged = false;

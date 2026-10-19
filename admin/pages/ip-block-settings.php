@@ -132,6 +132,7 @@ $tbipac_bypass_remaining = tbipac_ip_block_get_bypass_remaining_time();
 			<div>
 				<a href="#section-ip-list" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'IP allow/deny list', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-backend" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'Backend Access Control', 'trustbrain-ip-access-control' ); ?></a>
+				<a href="#section-admin-ip" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'Administrator access control', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-frontend" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'Frontend Access Control', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-user-info" class="button button-small" style="margin-right: 5px;"><?php esc_html_e( 'User information protection', 'trustbrain-ip-access-control' ); ?></a>
 				<a href="#section-other" class="button button-small"><?php esc_html_e( 'Other settings', 'trustbrain-ip-access-control' ); ?></a>
@@ -402,6 +403,115 @@ $tbipac_bypass_remaining = tbipac_ip_block_get_bypass_remaining_time();
 								<span style="color: #666;"><?php esc_html_e( '* Accessing via the emergency URL bypasses IP restrictions for 6 hours.', 'trustbrain-ip-access-control' ); ?></span>
 							</p>
 							<?php wp_nonce_field( 'tbipac_emergency_url', 'tbipac_emergency_url_nonce' ); ?>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+		<!-- 管理者のアクセス制限 -->
+		<?php
+		$tbipac_admin_ip_enabled  = (bool) get_option( 'tbipac_admin_ip_enabled', false );
+		$tbipac_admin_ip_roles    = get_option( 'tbipac_admin_ip_roles', array( 'administrator' ) );
+		$tbipac_admin_ip_roles    = is_array( $tbipac_admin_ip_roles ) ? $tbipac_admin_ip_roles : array();
+		$tbipac_admin_ip_country_enabled = (bool) get_option( 'tbipac_admin_ip_country_restriction_enabled', true );
+		$tbipac_admin_ip_countries = get_option( 'tbipac_admin_ip_countries', array() );
+		$tbipac_admin_ip_countries = is_array( $tbipac_admin_ip_countries ) ? $tbipac_admin_ip_countries : array();
+		$tbipac_admin_ip_list_enabled = (bool) get_option( 'tbipac_admin_ip_list_enabled', false );
+		$tbipac_admin_ip_list     = get_option( 'tbipac_admin_ip_list', array() );
+		$tbipac_admin_ip_list     = is_array( $tbipac_admin_ip_list ) ? $tbipac_admin_ip_list : array();
+		// サイト設定・プラグイン・ユーザーを操作できる権限（選んでいないロールにあれば警告する）
+		$tbipac_admin_ip_strong_caps = array( 'manage_options', 'install_plugins', 'edit_users' );
+		?>
+		<div id="section-admin-ip" class="card" style="max-width: 100%; margin-top: 20px; padding: 0;">
+			<h2 style="padding: 15px 20px; margin: 0; border-bottom: 1px solid #ddd; background: #f9f9f9;">
+				<?php esc_html_e( 'Administrator access control', 'trustbrain-ip-access-control' ); ?>
+			</h2>
+			<div style="padding: 0 20px 20px;">
+				<p class="description">
+					<?php esc_html_e( 'Apply access restriction to users with the selected roles.', 'trustbrain-ip-access-control' ); ?>
+					<?php esc_html_e( 'Targets: login and every request while logged in', 'trustbrain-ip-access-control' ); ?>
+				</p>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Enable protection', 'trustbrain-ip-access-control' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="admin_ip_enabled" value="1" <?php checked( $tbipac_admin_ip_enabled ); ?> id="admin_ip_enabled">
+								<?php esc_html_e( 'Apply access restriction to the selected roles', 'trustbrain-ip-access-control' ); ?>
+							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Target roles', 'trustbrain-ip-access-control' ); ?></th>
+						<td>
+							<fieldset id="admin_ip_roles_wrapper">
+								<?php foreach ( wp_roles()->roles as $tbipac_role_key => $tbipac_role ) : ?>
+									<?php
+									$tbipac_role_strong = false;
+									foreach ( $tbipac_admin_ip_strong_caps as $tbipac_cap ) {
+										if ( ! empty( $tbipac_role['capabilities'][ $tbipac_cap ] ) ) {
+											$tbipac_role_strong = true;
+											break;
+										}
+									}
+									$tbipac_role_label = translate_user_role( $tbipac_role['name'] );
+									?>
+									<label style="display: inline-block; margin-right: 16px;">
+										<input type="checkbox" name="admin_ip_roles[]" value="<?php echo esc_attr( $tbipac_role_key ); ?>" class="admin-ip-role" data-strong="<?php echo $tbipac_role_strong ? '1' : '0'; ?>" data-label="<?php echo esc_attr( $tbipac_role_label ); ?>" <?php checked( in_array( $tbipac_role_key, $tbipac_admin_ip_roles, true ) ); ?>>
+										<?php echo esc_html( $tbipac_role_label ); ?>
+									</label>
+								<?php endforeach; ?>
+							</fieldset>
+							<?php if ( is_multisite() ) : ?>
+								<p class="description" style="margin-top: 8px;">
+									<?php esc_html_e( 'Super admins are always included.', 'trustbrain-ip-access-control' ); ?>
+								</p>
+							<?php endif; ?>
+							<div id="admin-ip-role-warning" style="display:none; margin-top: 8px; padding: 8px 12px; background: #fcf9e8; border-left: 4px solid #dba617;">
+								<p style="margin: 0;">
+									<strong><?php esc_html_e( 'Warning:', 'trustbrain-ip-access-control' ); ?></strong>
+									<?php esc_html_e( 'These roles can also change site settings, plugins or users, but are not selected:', 'trustbrain-ip-access-control' ); ?>
+									<span id="admin-ip-role-warning-list"></span>
+								</p>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Allowed country codes', 'trustbrain-ip-access-control' ); ?></th>
+						<td>
+							<label style="display: block; margin-bottom: 12px;">
+								<input type="checkbox" name="admin_ip_country_restriction_enabled" value="1" <?php checked( $tbipac_admin_ip_country_enabled ); ?> id="admin_ip_country_restriction_enabled">
+								<?php esc_html_e( 'Allow access only from the specified country codes', 'trustbrain-ip-access-control' ); ?>
+							</label>
+							<div id="admin_ip_countries_wrapper" style="margin-left: 24px; padding-left: 12px; border-left: 3px solid #ddd;">
+								<input type="text" name="admin_ip_countries" id="admin_ip_countries" value="<?php echo esc_attr( implode( ', ', $tbipac_admin_ip_countries ) ); ?>" class="regular-text code" placeholder="JP">
+								<div id="admin-ip-country-priority-info" style="display:none; margin-top: 8px; padding: 8px 12px; background: #fcf9e8; border-left: 4px solid #dba617;">
+									<p style="margin: 0;">
+										<?php esc_html_e( 'When "IP restriction" is configured, it takes precedence over the country code specification', 'trustbrain-ip-access-control' ); ?>
+									</p>
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'IP restriction', 'trustbrain-ip-access-control' ); ?></th>
+						<td>
+							<label style="display: block; margin-bottom: 12px;">
+								<input type="checkbox" name="admin_ip_list_enabled" value="1" <?php checked( $tbipac_admin_ip_list_enabled ); ?> id="admin_ip_list_enabled">
+								<?php esc_html_e( 'Allow only the specified IP addresses (CIDR ranges) (recommended)', 'trustbrain-ip-access-control' ); ?>
+							</label>
+							<div id="admin_ip_list_wrapper" style="margin-left: 24px; padding-left: 12px; border-left: 3px solid #ddd;">
+								<textarea name="admin_ip_list" id="admin_ip_list" rows="3" class="large-text code" placeholder="1.2.3.4&#13;&#10;10.0.0.0/8"><?php echo esc_textarea( implode( "\n", $tbipac_admin_ip_list ) ); ?></textarea>
+								<div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
+									<button type="button" class="button button-small" id="add-current-ip-admin"><?php esc_html_e( 'Add current IP', 'trustbrain-ip-access-control' ); ?></button>
+									<code style="font-size: 12px;"><?php echo esc_html( $tbipac_current_ip ); ?></code>
+								</div>
+								<p class="description" style="margin-top: 8px;">
+									<?php esc_html_e( 'Specify IP / CIDR / ASN (AS12345 format) to allow.', 'trustbrain-ip-access-control' ); ?><br>
+									<?php esc_html_e( 'Enter one per line. Anything after # is treated as a comment.', 'trustbrain-ip-access-control' ); ?>
+								</p>
+							</div>
 						</td>
 					</tr>
 				</table>

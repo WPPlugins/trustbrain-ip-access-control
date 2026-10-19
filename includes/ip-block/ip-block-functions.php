@@ -470,6 +470,14 @@ function tbipac_ip_block_get_settings( $force_reload = false ) {
 		// User info protection
 		'hide_user_info'                        => (bool) get_option( 'tbipac_hide_user_info', false ),
 
+		// Administrator access control
+		'admin_ip_enabled'                      => (bool) get_option( 'tbipac_admin_ip_enabled', false ),
+		'admin_ip_roles'                        => $ensure_array( get_option( 'tbipac_admin_ip_roles', array( 'administrator' ) ) ),
+		'admin_ip_country_restriction_enabled'  => (bool) get_option( 'tbipac_admin_ip_country_restriction_enabled', true ),
+		'admin_ip_countries'                    => $ensure_array( get_option( 'tbipac_admin_ip_countries', array() ) ),
+		'admin_ip_list_enabled'                 => (bool) get_option( 'tbipac_admin_ip_list_enabled', false ),
+		'admin_ip_list'                         => $ensure_array( get_option( 'tbipac_admin_ip_list', array() ) ),
+
 		// Frontend protection
 		'frontend_enabled'                      => (bool) get_option( 'tbipac_frontend_enabled', false ),
 		'frontend_protect_targets'              => $ensure_array( get_option( 'tbipac_frontend_protect_targets', array() ) ),
@@ -906,8 +914,9 @@ function tbipac_ip_block_get_client_ip_by_method( $method ) {
 	switch ( $method ) {
 		case 'x_forwarded_for':
 			if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+				// 末尾を使う。末尾はサーバー直前の中継が書き足す値で、先頭はアクセス元が自由に書けるため
 				$ip_list = explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) );
-				$ip = trim( $ip_list[0] );
+				$ip = trim( end( $ip_list ) );
 				if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
 					$ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
 				}

@@ -213,6 +213,13 @@ function tbipac_ip_block_settings_export() {
 		'backend_protect_rest_api'             => get_option( 'tbipac_backend_protect_rest_api', 0 ),
 		// ユーザー情報の保護
 		'hide_user_info'                       => get_option( 'tbipac_hide_user_info', 0 ),
+		// 管理者のアクセス制限
+		'admin_ip_enabled'                     => get_option( 'tbipac_admin_ip_enabled', 0 ),
+		'admin_ip_roles'                       => get_option( 'tbipac_admin_ip_roles', array( 'administrator' ) ),
+		'admin_ip_country_restriction_enabled' => get_option( 'tbipac_admin_ip_country_restriction_enabled', 1 ),
+		'admin_ip_countries'                   => get_option( 'tbipac_admin_ip_countries', array() ),
+		'admin_ip_list_enabled'                => get_option( 'tbipac_admin_ip_list_enabled', 0 ),
+		'admin_ip_list'                        => get_option( 'tbipac_admin_ip_list', array() ),
 		// 公開ページアクセス制限
 		'frontend_enabled'                     => get_option( 'tbipac_frontend_enabled', 0 ),
 		'frontend_country_restriction_enabled' => get_option( 'tbipac_frontend_country_restriction_enabled', 1 ),
@@ -321,6 +328,12 @@ function tbipac_ip_block_do_reset() {
 		'backend_ip_whitelist'                  => array(),
 		'backend_protect_rest_api'              => 1,
 		'hide_user_info'                        => 0,
+		'admin_ip_enabled'                      => 0,
+		'admin_ip_roles'                        => array( 'administrator' ),
+		'admin_ip_country_restriction_enabled'  => 1,
+		'admin_ip_countries'                    => $backend_countries,
+		'admin_ip_list_enabled'                 => 0,
+		'admin_ip_list'                         => array(),
 		'frontend_enabled'                      => 1,
 		'frontend_protect_targets'              => array( 'comment', 'trackback', 'oembed', 'rest_api' ),
 		'frontend_country_restriction_enabled'  => 1,
@@ -345,6 +358,12 @@ function tbipac_ip_block_do_reset() {
 	update_option( 'tbipac_backend_ip_whitelist', $defaults['backend_ip_whitelist'] );
 	update_option( 'tbipac_backend_protect_rest_api', $defaults['backend_protect_rest_api'] );
 	update_option( 'tbipac_hide_user_info', $defaults['hide_user_info'] );
+	update_option( 'tbipac_admin_ip_enabled', $defaults['admin_ip_enabled'] );
+	update_option( 'tbipac_admin_ip_roles', $defaults['admin_ip_roles'] );
+	update_option( 'tbipac_admin_ip_country_restriction_enabled', $defaults['admin_ip_country_restriction_enabled'] );
+	update_option( 'tbipac_admin_ip_countries', $defaults['admin_ip_countries'] );
+	update_option( 'tbipac_admin_ip_list_enabled', $defaults['admin_ip_list_enabled'] );
+	update_option( 'tbipac_admin_ip_list', $defaults['admin_ip_list'] );
 	update_option( 'tbipac_frontend_enabled', $defaults['frontend_enabled'] );
 	update_option( 'tbipac_frontend_protect_targets', $defaults['frontend_protect_targets'] );
 	update_option( 'tbipac_frontend_country_restriction_enabled', $defaults['frontend_country_restriction_enabled'] );
@@ -392,6 +411,12 @@ function tbipac_ip_block_settings_reset_ajax() {
 			'backend_protect_xmlrpc'               => $defaults['backend_protect_xmlrpc'],
 			'backend_protect_rest_api'             => $defaults['backend_protect_rest_api'],
 			'hide_user_info'                       => $defaults['hide_user_info'],
+			'admin_ip_enabled'                     => $defaults['admin_ip_enabled'],
+			'admin_ip_roles'                       => $defaults['admin_ip_roles'],
+			'admin_ip_country_restriction_enabled' => $defaults['admin_ip_country_restriction_enabled'],
+			'admin_ip_countries'                   => implode( ', ', $defaults['admin_ip_countries'] ),
+			'admin_ip_list_enabled'                => $defaults['admin_ip_list_enabled'],
+			'admin_ip_list'                        => implode( "\n", $defaults['admin_ip_list'] ),
 			'backend_country_restriction_enabled'  => ! empty( $defaults['backend_countries'] ) ? 1 : 0,
 			'backend_country_mode'                 => $defaults['backend_country_mode'],
 			'backend_countries'                    => implode( ', ', $defaults['backend_countries'] ),
@@ -674,12 +699,80 @@ function tbipac_ip_block_settings_save_ajax() {
 		);
 	}
 
+	// 管理者のアクセス制限: 許可する国コード バリデーション
+	$admin_ip_countries        = array();
+	$admin_ip_countries_errors = array();
+	if ( ! empty( $_POST['admin_ip_countries'] ) ) {
+		$countries = explode( ',', sanitize_text_field( wp_unslash( $_POST['admin_ip_countries'] ) ) );
+		foreach ( $countries as $country ) {
+			$country = trim( strtoupper( $country ) );
+			if ( empty( $country ) ) {
+				continue;
+			}
+			if ( preg_match( '/^[A-Z]{2}$/', $country ) ) {
+				$admin_ip_countries[] = $country;
+			} else {
+				$admin_ip_countries_errors[] = $country;
+			}
+		}
+	}
+	if ( ! empty( $admin_ip_countries_errors ) ) {
+		$validation_errors['admin_ip_countries'] = array(
+			'type'   => 'invalid_country_code',
+			'values' => $admin_ip_countries_errors,
+		);
+	}
+
+	// 管理者のアクセス制限: 許可する IP バリデーション（ASN・コメント対応）
+	$admin_ip_list_result = tbipac_validate_ip_list( sanitize_textarea_field( wp_unslash( $_POST['admin_ip_list'] ?? '' ) ) );
+	$admin_ip_list        = $admin_ip_list_result['entries'];
+	if ( ! empty( $admin_ip_list_result['errors'] ) ) {
+		$validation_errors['admin_ip_list'] = array(
+			'type'   => 'invalid_ip',
+			'values' => $admin_ip_list_result['errors'],
+		);
+	}
+
+	// 管理者のアクセス制限: 対象のロール（存在するロールのみ）
+	$admin_ip_roles = array();
+	if ( isset( $_POST['admin_ip_roles'] ) && is_array( $_POST['admin_ip_roles'] ) ) {
+		$existing_roles = array_keys( wp_roles()->roles );
+		foreach ( array_map( 'sanitize_key', wp_unslash( $_POST['admin_ip_roles'] ) ) as $role ) {
+			if ( in_array( $role, $existing_roles, true ) ) {
+				$admin_ip_roles[] = $role;
+			}
+		}
+	}
+
 	// バリデーションエラーがあれば保存せずにエラーを返す
 	if ( ! empty( $validation_errors ) ) {
 		wp_send_json_error( array(
 			'message'           => __( 'There is a problem with your input. Please correct it.', 'trustbrain-ip-access-control' ),
 			'validation_errors' => $validation_errors,
 		) );
+	}
+
+	// 管理者のアクセス制限を有効にして保存する場合、操作している本人が締め出されないか確かめる
+	$admin_ip_enabled = isset( $_POST['admin_ip_enabled'] ) ? 1 : 0;
+	if ( $admin_ip_enabled ) {
+		$admin_ip_check_settings = array(
+			'admin_ip_roles'                     => $admin_ip_roles,
+			'admin_ip_country_restriction_enabled' => isset( $_POST['admin_ip_country_restriction_enabled'] ),
+			'admin_ip_countries'                   => $admin_ip_countries,
+			'admin_ip_list_enabled'                => isset( $_POST['admin_ip_list_enabled'] ),
+			'admin_ip_list'                        => $admin_ip_list,
+		);
+		$admin_ip_current_ip = tbipac_ip_block_get_client_ip();
+		if ( tbipac_admin_ip_is_target_user( wp_get_current_user(), $admin_ip_check_settings )
+			&& ! tbipac_admin_ip_is_allowed( $admin_ip_current_ip, $admin_ip_check_settings ) ) {
+			wp_send_json_error( array(
+				'message' => sprintf(
+					/* translators: %s: current IP address */
+					__( 'Your current IP address (%s) is not allowed by "Administrator access control". If you save as is, you will not be able to log in. Allow it before saving.', 'trustbrain-ip-access-control' ),
+					$admin_ip_current_ip
+				),
+			) );
+		}
 	}
 
 	// バリデーション通過: 保存処理
@@ -702,6 +795,14 @@ function tbipac_ip_block_settings_save_ajax() {
 
 	// ユーザー情報の保護の保存
 	update_option( 'tbipac_hide_user_info', isset( $_POST['hide_user_info'] ) ? 1 : 0 );
+
+	// 管理者のアクセス制限の保存
+	update_option( 'tbipac_admin_ip_enabled', $admin_ip_enabled );
+	update_option( 'tbipac_admin_ip_roles', $admin_ip_roles );
+	update_option( 'tbipac_admin_ip_country_restriction_enabled', isset( $_POST['admin_ip_country_restriction_enabled'] ) ? 1 : 0 );
+	update_option( 'tbipac_admin_ip_countries', $admin_ip_countries );
+	update_option( 'tbipac_admin_ip_list_enabled', isset( $_POST['admin_ip_list_enabled'] ) ? 1 : 0 );
+	update_option( 'tbipac_admin_ip_list', $admin_ip_list );
 
 	update_option( 'tbipac_frontend_enabled', isset( $_POST['frontend_enabled'] ) ? 1 : 0 );
 
@@ -738,6 +839,7 @@ function tbipac_ip_block_settings_save_ajax() {
 		'ip_blacklist'         => implode( "\n", $ip_blacklist ),
 		'frontend_ip_blacklist' => implode( "\n", $frontend_ip_blacklist ),
 		'backend_ip_whitelist'  => implode( "\n", $backend_ip_whitelist ),
+		'admin_ip_list'         => implode( "\n", $admin_ip_list ),
 	) );
 }
 add_action( 'wp_ajax_tbipac_ip_block_save', 'tbipac_ip_block_settings_save_ajax' );
@@ -978,6 +1080,39 @@ function tbipac_ip_block_settings_import_ajax() {
 		wp_send_json_error( array( 'message' => __( 'This is not an export file for this plugin.', 'trustbrain-ip-access-control' ) ) );
 	}
 
+	// 管理者のアクセス制限: 読み込んだ後の設定で、操作している本人が締め出されないか確かめる（何も書き込む前に判定）
+	$admin_ip_check_settings = tbipac_ip_block_get_settings();
+	foreach ( array( 'admin_ip_enabled', 'admin_ip_country_restriction_enabled', 'admin_ip_list_enabled' ) as $admin_ip_key ) {
+		if ( isset( $import_data[ $admin_ip_key ] ) ) {
+			$admin_ip_check_settings[ $admin_ip_key ] = (bool) (int) $import_data[ $admin_ip_key ];
+		}
+	}
+	if ( isset( $import_data['admin_ip_roles'] ) && is_array( $import_data['admin_ip_roles'] ) ) {
+		$admin_ip_check_settings['admin_ip_roles'] = array_values( array_intersect( array_map( 'sanitize_key', $import_data['admin_ip_roles'] ), array_keys( wp_roles()->roles ) ) );
+	}
+	if ( isset( $import_data['admin_ip_countries'] ) && is_array( $import_data['admin_ip_countries'] ) ) {
+		$admin_ip_check_settings['admin_ip_countries'] = array_values( array_filter(
+			array_map( function( $c ) { return trim( strtoupper( sanitize_text_field( $c ) ) ); }, $import_data['admin_ip_countries'] ),
+			function( $c ) { return (bool) preg_match( '/^[A-Z]{2}$/', $c ); }
+		) );
+	}
+	if ( isset( $import_data['admin_ip_list'] ) && is_array( $import_data['admin_ip_list'] ) ) {
+		$admin_ip_check_settings['admin_ip_list'] = tbipac_validate_ip_list( implode( "\n", array_map( 'sanitize_text_field', $import_data['admin_ip_list'] ) ) )['entries'];
+	}
+	if ( $admin_ip_check_settings['admin_ip_enabled'] ) {
+		$admin_ip_current_ip = tbipac_ip_block_get_client_ip();
+		if ( tbipac_admin_ip_is_target_user( wp_get_current_user(), $admin_ip_check_settings )
+			&& ! tbipac_admin_ip_is_allowed( $admin_ip_current_ip, $admin_ip_check_settings ) ) {
+			wp_send_json_error( array(
+				'message' => sprintf(
+					/* translators: %s: current IP address */
+					__( 'Your current IP address (%s) is not allowed by "Administrator access control" in this file. If you import it, you will not be able to log in. The file was not imported.', 'trustbrain-ip-access-control' ),
+					$admin_ip_current_ip
+				),
+			) );
+		}
+	}
+
 	// IPリストのインポート（コメント対応）
 	if ( isset( $import_data['ip_whitelist'] ) && is_array( $import_data['ip_whitelist'] ) ) {
 		$validated_ips = array();
@@ -1065,6 +1200,42 @@ function tbipac_ip_block_settings_import_ajax() {
 	// ユーザー情報の保護のインポート
 	if ( isset( $import_data['hide_user_info'] ) ) {
 		update_option( 'tbipac_hide_user_info', (int) $import_data['hide_user_info'] ? 1 : 0 );
+	}
+
+	// 管理者のアクセス制限のインポート
+	if ( isset( $import_data['admin_ip_enabled'] ) ) {
+		update_option( 'tbipac_admin_ip_enabled', (int) $import_data['admin_ip_enabled'] ? 1 : 0 );
+	}
+	if ( isset( $import_data['admin_ip_roles'] ) && is_array( $import_data['admin_ip_roles'] ) ) {
+		$existing_roles = array_keys( wp_roles()->roles );
+		$validated_roles = array();
+		foreach ( $import_data['admin_ip_roles'] as $role ) {
+			$role = sanitize_key( $role );
+			if ( in_array( $role, $existing_roles, true ) ) {
+				$validated_roles[] = $role;
+			}
+		}
+		update_option( 'tbipac_admin_ip_roles', $validated_roles );
+	}
+	if ( isset( $import_data['admin_ip_country_restriction_enabled'] ) ) {
+		update_option( 'tbipac_admin_ip_country_restriction_enabled', (int) $import_data['admin_ip_country_restriction_enabled'] ? 1 : 0 );
+	}
+	if ( isset( $import_data['admin_ip_countries'] ) && is_array( $import_data['admin_ip_countries'] ) ) {
+		$validated_countries = array();
+		foreach ( $import_data['admin_ip_countries'] as $country ) {
+			$country = trim( strtoupper( sanitize_text_field( $country ) ) );
+			if ( preg_match( '/^[A-Z]{2}$/', $country ) ) {
+				$validated_countries[] = $country;
+			}
+		}
+		update_option( 'tbipac_admin_ip_countries', $validated_countries );
+	}
+	if ( isset( $import_data['admin_ip_list_enabled'] ) ) {
+		update_option( 'tbipac_admin_ip_list_enabled', (int) $import_data['admin_ip_list_enabled'] ? 1 : 0 );
+	}
+	if ( isset( $import_data['admin_ip_list'] ) && is_array( $import_data['admin_ip_list'] ) ) {
+		$admin_ip_list_import = tbipac_validate_ip_list( implode( "\n", array_map( 'sanitize_text_field', $import_data['admin_ip_list'] ) ) );
+		update_option( 'tbipac_admin_ip_list', $admin_ip_list_import['entries'] );
 	}
 
 	// フロントエンド設定のインポート

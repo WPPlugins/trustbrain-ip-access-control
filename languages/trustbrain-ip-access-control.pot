@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TrustBrain IP Access Control 1.1.0\n"
+"Project-Id-Version: TrustBrain IP Access Control 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trustbrain-ip-access-control\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-09T15:53:33+00:00\n"
+"POT-Creation-Date: 2026-10-18T05:29:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trustbrain-ip-access-control\n"
@@ -53,12 +53,12 @@ msgid "An error occurred."
 msgstr ""
 
 #: admin/menu.php:105
-#: admin/menu.php:935
+#: admin/menu.php:1038
 msgid "Email sent."
 msgstr ""
 
 #: admin/menu.php:106
-#: admin/menu.php:961
+#: admin/menu.php:1064
 msgid "Please select a file."
 msgstr ""
 
@@ -95,7 +95,7 @@ msgid "Please enter an email address."
 msgstr ""
 
 #: admin/menu.php:115
-#: admin/menu.php:938
+#: admin/menu.php:1041
 msgid "Failed to send email."
 msgstr ""
 
@@ -148,8 +148,8 @@ msgid "Failed to save."
 msgstr ""
 
 #: admin/menu.php:128
-#: admin/pages/ip-block-settings.php:147
-#: admin/pages/ip-block-settings.php:707
+#: admin/pages/ip-block-settings.php:148
+#: admin/pages/ip-block-settings.php:817
 msgid "Save changes"
 msgstr ""
 
@@ -174,7 +174,7 @@ msgid "Disabling..."
 msgstr ""
 
 #: admin/menu.php:134
-#: admin/pages/ip-block-settings.php:169
+#: admin/pages/ip-block-settings.php:170
 msgid "Disable"
 msgstr ""
 
@@ -221,70 +221,76 @@ msgstr ""
 msgid "No judgment cache."
 msgstr ""
 
-#: admin/menu.php:377
-#: admin/menu.php:499
-#: admin/menu.php:754
-#: admin/menu.php:788
-#: admin/menu.php:817
-#: admin/menu.php:845
-#: admin/menu.php:881
-#: admin/menu.php:952
-#: admin/menu.php:1233
+#: admin/menu.php:396
+#: admin/menu.php:524
+#: admin/menu.php:857
+#: admin/menu.php:891
+#: admin/menu.php:920
+#: admin/menu.php:948
+#: admin/menu.php:984
+#: admin/menu.php:1055
+#: admin/menu.php:1408
 msgid "Invalid request."
 msgstr ""
 
-#: admin/menu.php:381
-#: admin/menu.php:504
-#: admin/menu.php:759
-#: admin/menu.php:793
-#: admin/menu.php:822
-#: admin/menu.php:850
-#: admin/menu.php:886
-#: admin/menu.php:957
-#: admin/menu.php:1239
+#: admin/menu.php:400
+#: admin/menu.php:529
+#: admin/menu.php:862
+#: admin/menu.php:896
+#: admin/menu.php:925
+#: admin/menu.php:953
+#: admin/menu.php:989
+#: admin/menu.php:1060
+#: admin/menu.php:1414
 msgid "Permission denied."
 msgstr ""
 
-#: admin/menu.php:387
+#: admin/menu.php:406
 msgid "Initial settings applied."
 msgstr ""
 
-#: admin/menu.php:680
+#: admin/menu.php:750
 msgid "There is a problem with your input. Please correct it."
 msgstr ""
 
-#: admin/menu.php:736
+#. translators: %s: current IP address
+#: admin/menu.php:772
+#, php-format
+msgid "Your current IP address (%s) is not allowed by \"Administrator access control\". If you save as is, you will not be able to log in. Allow it before saving."
+msgstr ""
+
+#: admin/menu.php:838
 msgid "Settings saved."
 msgstr ""
 
-#: admin/menu.php:773
+#: admin/menu.php:876
 msgid "Emergency access URL has been issued."
 msgstr ""
 
-#: admin/menu.php:803
+#: admin/menu.php:906
 msgid "Emergency access URL has been disabled."
 msgstr ""
 
-#: admin/menu.php:829
+#: admin/menu.php:932
 msgid "Emergency bypass has been cancelled."
 msgstr ""
 
-#: admin/menu.php:892
+#: admin/menu.php:995
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: admin/menu.php:897
+#: admin/menu.php:1000
 msgid "No emergency access URL has been issued."
 msgstr ""
 
 #. translators: %s: site name
-#: admin/menu.php:905
+#: admin/menu.php:1008
 #, php-format
 msgid "[%s] Emergency access URL"
 msgstr ""
 
 #. translators: 1: site name, 2: emergency URL
-#: admin/menu.php:911
+#: admin/menu.php:1014
 #, php-format
 msgid ""
 "Emergency access URL for %1$s.\r\n"
@@ -302,55 +308,61 @@ msgid ""
 "This email was sent by the IP Access Control plugin."
 msgstr ""
 
-#: admin/menu.php:966
+#: admin/menu.php:1069
 msgid "File size is too large (limit: 1MB)."
 msgstr ""
 
-#: admin/menu.php:973
+#: admin/menu.php:1076
 msgid "Invalid file format."
 msgstr ""
 
-#: admin/menu.php:978
+#: admin/menu.php:1081
 msgid "This is not an export file for this plugin."
 msgstr ""
 
-#: admin/menu.php:1206
+#. translators: %s: current IP address
+#: admin/menu.php:1113
+#, php-format
+msgid "Your current IP address (%s) is not allowed by \"Administrator access control\" in this file. If you import it, you will not be able to log in. The file was not imported."
+msgstr ""
+
+#: admin/menu.php:1381
 msgid "Settings imported."
 msgstr ""
 
 #. translators: %s: list of skipped items
-#: admin/menu.php:1212
+#: admin/menu.php:1387
 #, php-format
 msgid "The following protection targets do not exist and were skipped: %s"
 msgstr ""
 
-#: admin/menu.php:1250
+#: admin/menu.php:1425
 msgid "Please enter a license key."
 msgstr ""
 
-#: admin/menu.php:1253
+#: admin/menu.php:1428
 msgid "Invalid setting value."
 msgstr ""
 
-#: admin/menu.php:1263
+#: admin/menu.php:1438
 msgid "License key saved."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1291
+#: admin/menu.php:1466
 #, php-format
 msgid "GeoLite2 auto-update schedule registered. Next scheduled run: %s"
 msgstr ""
 
-#: admin/menu.php:1292
-#: admin/menu.php:1302
-#: admin/menu.php:1312
-#: admin/menu.php:1348
-#: admin/menu.php:1352
-#: admin/menu.php:1434
-#: admin/menu.php:1441
-#: admin/menu.php:1474
-#: admin/menu.php:1478
+#: admin/menu.php:1467
+#: admin/menu.php:1477
+#: admin/menu.php:1487
+#: admin/menu.php:1523
+#: admin/menu.php:1527
+#: admin/menu.php:1609
+#: admin/menu.php:1616
+#: admin/menu.php:1649
+#: admin/menu.php:1653
 #: admin/pages/ip-block-maintenance.php:264
 #: admin/pages/ip-block-maintenance.php:384
 #: admin/pages/ip-block-maintenance.php:466
@@ -358,108 +370,108 @@ msgid "Not configured"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1301
+#: admin/menu.php:1476
 #, php-format
 msgid "Log cleanup schedule registered. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1311
+#: admin/menu.php:1486
 #, php-format
 msgid "Cache cleanup schedule registered. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1347
+#: admin/menu.php:1522
 #, php-format
 msgid "GeoLite2 auto-update schedule settings saved. Next scheduled run: %s"
 msgstr ""
 
-#: admin/menu.php:1355
+#: admin/menu.php:1530
 msgid "Invalid setting value. Please check that days of week are not duplicated and each value is within the allowed range."
 msgstr ""
 
-#: admin/menu.php:1362
+#: admin/menu.php:1537
 msgid "Please set a license key."
 msgstr ""
 
-#: admin/menu.php:1415
-#: admin/menu.php:1481
+#: admin/menu.php:1590
+#: admin/menu.php:1656
 msgid "Invalid setting value. Please verify each value is within the allowed range."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1433
+#: admin/menu.php:1608
 #, php-format
 msgid "Log cleanup settings saved. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %d: number of deleted log entries
-#: admin/menu.php:1454
+#: admin/menu.php:1629
 #, php-format
 msgid "Deleted %d IP block log entries."
 msgstr ""
 
-#: admin/menu.php:1458
+#: admin/menu.php:1633
 msgid "Log cleanup failed."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1473
+#: admin/menu.php:1648
 #, php-format
 msgid "Cache cleanup settings saved. Next scheduled run: %s"
 msgstr ""
 
 #. translators: 1: GeoIP cache count, 2: judgment cache count, 3: protection cache count
-#: admin/menu.php:1495
+#: admin/menu.php:1670
 #, php-format
 msgid "Expired caches deleted. (GeoIP: %1$d, judgment: %2$d, protection target: %3$d)"
 msgstr ""
 
-#: admin/menu.php:1519
+#: admin/menu.php:1694
 msgid "Uninstall settings saved."
 msgstr ""
 
-#: admin/menu.php:1523
+#: admin/menu.php:1698
 msgid "Unknown operation."
 msgstr ""
 
-#: admin/menu.php:1643
-#: admin/menu.php:1644
-#: admin/menu.php:1714
-#: admin/menu.php:1715
+#: admin/menu.php:1818
+#: admin/menu.php:1819
+#: admin/menu.php:1889
+#: admin/menu.php:1890
 msgid "IP Access Control"
 msgstr ""
 
-#: admin/menu.php:1655
-#: admin/menu.php:1656
+#: admin/menu.php:1830
+#: admin/menu.php:1831
 #: admin/pages/ip-block-maintenance.php:667
 msgid "Access Control Settings"
 msgstr ""
 
-#: admin/menu.php:1665
-#: admin/menu.php:1666
-#: admin/menu.php:1726
-#: admin/menu.php:1727
+#: admin/menu.php:1840
+#: admin/menu.php:1841
+#: admin/menu.php:1901
+#: admin/menu.php:1902
 msgid "Block log"
 msgstr ""
 
-#: admin/menu.php:1675
-#: admin/menu.php:1676
-#: admin/menu.php:1736
-#: admin/menu.php:1737
+#: admin/menu.php:1850
+#: admin/menu.php:1851
+#: admin/menu.php:1911
+#: admin/menu.php:1912
 msgid "Block statistics"
 msgstr ""
 
-#: admin/menu.php:1686
-#: admin/menu.php:1687
-#: admin/menu.php:1746
-#: admin/menu.php:1747
+#: admin/menu.php:1861
+#: admin/menu.php:1862
+#: admin/menu.php:1921
+#: admin/menu.php:1922
 msgid "Maintenance"
 msgstr ""
 
-#: admin/menu.php:1774
-#: admin/menu.php:1781
+#: admin/menu.php:1949
+#: admin/menu.php:1956
 msgid "Settings"
 msgstr ""
 
@@ -532,7 +544,7 @@ msgid "Average processing time"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:480
-#: admin/pages/ip-block-logs.php:116
+#: admin/pages/ip-block-logs.php:117
 msgid "Cache hit"
 msgstr ""
 
@@ -551,7 +563,7 @@ msgid "Show detailed data"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:517
-#: admin/pages/ip-block-logs.php:170
+#: admin/pages/ip-block-logs.php:171
 msgid "Date/time"
 msgstr ""
 
@@ -595,20 +607,20 @@ msgid "#"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:597
-#: admin/pages/ip-block-logs.php:155
-#: admin/pages/ip-block-logs.php:174
+#: admin/pages/ip-block-logs.php:156
+#: admin/pages/ip-block-logs.php:175
 #: admin/pages/ip-block-maintenance.php:587
 msgid "IP address"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:598
-#: admin/pages/ip-block-logs.php:175
+#: admin/pages/ip-block-logs.php:176
 msgid "Country"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:599
-#: admin/pages/ip-block-logs.php:132
-#: admin/pages/ip-block-logs.php:176
+#: admin/pages/ip-block-logs.php:133
+#: admin/pages/ip-block-logs.php:177
 msgid "AS number"
 msgstr ""
 
@@ -641,7 +653,7 @@ msgid "Frontend URI"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:689
-#: admin/pages/ip-block-logs.php:180
+#: admin/pages/ip-block-logs.php:181
 msgid "URI"
 msgstr ""
 
@@ -654,153 +666,158 @@ msgid "Blocks only"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:112
-#: admin/pages/ip-block-logs.php:239
-#: admin/pages/ip-block-logs.php:250
-#: admin/pages/ip-block-logs.php:251
+#: admin/pages/ip-block-logs.php:240
+#: admin/pages/ip-block-logs.php:252
+#: admin/pages/ip-block-logs.php:253
 #: admin/pages/ip-block-maintenance.php:610
 msgid "Denied IP"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:113
-#: admin/pages/ip-block-logs.php:240
+#: admin/pages/ip-block-logs.php:241
 msgid "Outside allowed IPs"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:114
-#: admin/pages/ip-block-logs.php:241
-#: admin/pages/ip-block-logs.php:252
+#: admin/pages/ip-block-logs.php:242
+#: admin/pages/ip-block-logs.php:254
 msgid "Country restriction"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:115
-#: admin/pages/ip-block-logs.php:243
-#: admin/pages/ip-block-settings.php:136
-#: admin/pages/ip-block-settings.php:637
+#: admin/pages/ip-block-logs.php:245
+msgid "Administrator IP restriction"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:116
+#: admin/pages/ip-block-logs.php:244
+#: admin/pages/ip-block-settings.php:137
+#: admin/pages/ip-block-settings.php:747
 msgid "User information protection"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:117
-#: admin/pages/ip-block-logs.php:242
+#: admin/pages/ip-block-logs.php:118
+#: admin/pages/ip-block-logs.php:243
 msgid "POST log"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:118
-#: admin/pages/ip-block-logs.php:245
+#: admin/pages/ip-block-logs.php:119
+#: admin/pages/ip-block-logs.php:247
 msgid "404 attack detected"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:119
-#: admin/pages/ip-block-logs.php:246
+#: admin/pages/ip-block-logs.php:120
+#: admin/pages/ip-block-logs.php:248
 msgid "POST attack detected"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:120
-#: admin/pages/ip-block-logs.php:247
+#: admin/pages/ip-block-logs.php:121
+#: admin/pages/ip-block-logs.php:249
 msgid "WAF attack detected"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:124
+#: admin/pages/ip-block-logs.php:125
 msgid "All countries"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:135
+#: admin/pages/ip-block-logs.php:136
 msgid "All targets"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:138
-#: admin/pages/ip-block-logs.php:223
+#: admin/pages/ip-block-logs.php:139
+#: admin/pages/ip-block-logs.php:224
 #: admin/pages/ip-block-maintenance.php:568
 #: includes/ip-block/ip-block-access-logger.php:419
 msgid "Backend"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:141
-#: admin/pages/ip-block-logs.php:226
+#: admin/pages/ip-block-logs.php:142
+#: admin/pages/ip-block-logs.php:227
 #: admin/pages/ip-block-maintenance.php:571
 #: includes/ip-block/ip-block-access-logger.php:422
 msgid "Comment"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:142
-#: admin/pages/ip-block-logs.php:227
+#: admin/pages/ip-block-logs.php:143
+#: admin/pages/ip-block-logs.php:228
 #: admin/pages/ip-block-maintenance.php:572
-#: admin/pages/ip-block-settings.php:587
+#: admin/pages/ip-block-settings.php:697
 #: includes/ip-block/ip-block-access-logger.php:423
 msgid "Trackback"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:143
-#: admin/pages/ip-block-logs.php:228
+#: admin/pages/ip-block-logs.php:144
+#: admin/pages/ip-block-logs.php:229
 #: admin/pages/ip-block-maintenance.php:573
-#: admin/pages/ip-block-settings.php:474
+#: admin/pages/ip-block-settings.php:584
 #: includes/ip-block/ip-block-access-logger.php:424
 msgid "Restriction target"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:144
-#: admin/pages/ip-block-logs.php:229
+#: admin/pages/ip-block-logs.php:145
+#: admin/pages/ip-block-logs.php:230
 #: admin/pages/ip-block-maintenance.php:574
 #: includes/ip-block/ip-block-access-logger.php:425
 msgid "Frontend"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:157
+#: admin/pages/ip-block-logs.php:158
 msgid "Filter"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:160
+#: admin/pages/ip-block-logs.php:161
 msgid "Clear"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:172
+#: admin/pages/ip-block-logs.php:173
 #: admin/pages/ip-block-maintenance.php:585
 msgid "Site"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:177
+#: admin/pages/ip-block-logs.php:178
 msgid "Target"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:178
+#: admin/pages/ip-block-logs.php:179
 msgid "Block reason"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:179
+#: admin/pages/ip-block-logs.php:180
 msgid "Method"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:181
+#: admin/pages/ip-block-logs.php:182
 msgid "Processing time"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:192
+#: admin/pages/ip-block-logs.php:193
 msgid "Unknown"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:249
+#: admin/pages/ip-block-logs.php:251
 msgid "Cache"
 msgstr ""
 
 #. translators: %s: block reason label
-#: admin/pages/ip-block-logs.php:257
+#: admin/pages/ip-block-logs.php:259
 #, php-format
 msgid "%s (cached)"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:263
+#: admin/pages/ip-block-logs.php:265
 #: admin/pages/ip-block-maintenance.php:603
 msgid "Allowed"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:280
+#: admin/pages/ip-block-logs.php:282
 msgid "No logs found."
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:296
+#: admin/pages/ip-block-logs.php:298
 msgid "&laquo;"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:297
+#: admin/pages/ip-block-logs.php:299
 msgid "&raquo;"
 msgstr ""
 
@@ -1047,7 +1064,8 @@ msgid "Remaining time"
 msgstr ""
 
 #: admin/pages/ip-block-maintenance.php:608
-#: admin/pages/ip-block-settings.php:279
+#: admin/pages/ip-block-settings.php:280
+#: admin/pages/ip-block-settings.php:498
 msgid "IP restriction"
 msgstr ""
 
@@ -1126,480 +1144,521 @@ msgid "The GeoLite2 database required for the country-based IP restriction featu
 msgstr ""
 
 #: admin/pages/ip-block-settings.php:133
-#: admin/pages/ip-block-settings.php:186
+#: admin/pages/ip-block-settings.php:187
 msgid "IP allow/deny list"
 msgstr ""
 
 #: admin/pages/ip-block-settings.php:134
-#: admin/pages/ip-block-settings.php:228
+#: admin/pages/ip-block-settings.php:229
 msgid "Backend Access Control"
 msgstr ""
 
 #: admin/pages/ip-block-settings.php:135
-#: admin/pages/ip-block-settings.php:414
+#: admin/pages/ip-block-settings.php:428
+msgid "Administrator access control"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:136
+#: admin/pages/ip-block-settings.php:524
 msgid "Frontend Access Control"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:137
-#: admin/pages/ip-block-settings.php:661
+#: admin/pages/ip-block-settings.php:138
+#: admin/pages/ip-block-settings.php:771
 msgid "Other settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:140
+#: admin/pages/ip-block-settings.php:141
 msgid "IP:"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:141
+#: admin/pages/ip-block-settings.php:142
 msgid "Country:"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:146
-#: admin/pages/ip-block-settings.php:775
+#: admin/pages/ip-block-settings.php:147
+#: admin/pages/ip-block-settings.php:885
 msgid "Apply initial settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:156
+#: admin/pages/ip-block-settings.php:157
 msgid "Emergency bypass mode active"
 msgstr ""
 
 #. translators: %1$d: hours, %2$d: minutes
-#: admin/pages/ip-block-settings.php:161
+#: admin/pages/ip-block-settings.php:162
 #, php-format
 msgid "%1$d hours %2$d minutes remaining"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:190
+#: admin/pages/ip-block-settings.php:191
 msgid "Allow/deny by IP address,"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:190
+#: admin/pages/ip-block-settings.php:191
 msgid "Applied with priority over backend and frontend access controls."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:194
+#: admin/pages/ip-block-settings.php:195
 msgid "Allowed IPs (whitelist)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:198
-#: admin/pages/ip-block-settings.php:293
+#: admin/pages/ip-block-settings.php:199
+#: admin/pages/ip-block-settings.php:294
+#: admin/pages/ip-block-settings.php:507
 msgid "Add current IP"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:202
+#: admin/pages/ip-block-settings.php:203
 msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally allow, such as the administrator's own IP or external integration servers."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:203
+#: admin/pages/ip-block-settings.php:204
 msgid "Enter one per line. Anything after # is ignored as a comment (e.g., 192.168.1.1 # HQ)."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:204
+#: admin/pages/ip-block-settings.php:205
 msgid "* Incorrect settings may lock out the administrator. We strongly recommend registering the administrator's IP address."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:209
+#: admin/pages/ip-block-settings.php:210
 msgid "Denied IPs (blacklist)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:213
+#: admin/pages/ip-block-settings.php:214
 msgid "Specify IP / CIDR / ASN (AS12345 format) to unconditionally deny (block), such as persistent attackers or unauthorized access sources"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:214
+#: admin/pages/ip-block-settings.php:215
 msgid "Enter one per line. Anything after # is ignored as a comment (e.g., AS12345 # malicious hosting)."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:232
+#: admin/pages/ip-block-settings.php:233
 msgid "Apply access restriction to backend requests."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:233
+#: admin/pages/ip-block-settings.php:234
 msgid "Targets: /wp-admin/, wp-login.php, wp-signup.php"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:237
-#: admin/pages/ip-block-settings.php:422
-#: admin/pages/ip-block-settings.php:646
+#: admin/pages/ip-block-settings.php:238
+#: admin/pages/ip-block-settings.php:437
+#: admin/pages/ip-block-settings.php:532
+#: admin/pages/ip-block-settings.php:756
 msgid "Enable protection"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:242
+#: admin/pages/ip-block-settings.php:243
 msgid "Apply access restriction to the backend"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:248
-#: admin/pages/ip-block-settings.php:433
+#: admin/pages/ip-block-settings.php:249
+#: admin/pages/ip-block-settings.php:481
+#: admin/pages/ip-block-settings.php:543
 msgid "Allowed country codes"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:256
-#: admin/pages/ip-block-settings.php:440
+#: admin/pages/ip-block-settings.php:257
+#: admin/pages/ip-block-settings.php:485
+#: admin/pages/ip-block-settings.php:550
 msgid "Allow access only from the specified country codes"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:269
+#: admin/pages/ip-block-settings.php:270
+#: admin/pages/ip-block-settings.php:491
 msgid "When \"IP restriction\" is configured, it takes precedence over the country code specification"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:273
+#: admin/pages/ip-block-settings.php:274
 msgid "It is safer to allow access to the backend only from expected countries such as Japan (JP)."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:288
+#: admin/pages/ip-block-settings.php:289
+#: admin/pages/ip-block-settings.php:502
 msgid "Allow only the specified IP addresses (CIDR ranges) (recommended)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:297
+#: admin/pages/ip-block-settings.php:298
 msgid "Specify IP / CIDR / ASN (AS12345 format) to allow access to the backend."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:298
-#: admin/pages/ip-block-settings.php:468
+#: admin/pages/ip-block-settings.php:299
+#: admin/pages/ip-block-settings.php:512
+#: admin/pages/ip-block-settings.php:578
 msgid "Enter one per line. Anything after # is treated as a comment."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:304
+#: admin/pages/ip-block-settings.php:305
 msgid "Additional protection"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:309
+#: admin/pages/ip-block-settings.php:310
 msgid "Apply the same access restriction as the backend to XML-RPC (xmlrpc.php)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:312
+#: admin/pages/ip-block-settings.php:313
 msgid "When enabled, XML-RPC communications by Jetpack or external tools may cause connection errors."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:316
+#: admin/pages/ip-block-settings.php:317
 msgid "Apply the same access restriction as the backend to the REST API user info and settings endpoints"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:319
+#: admin/pages/ip-block-settings.php:320
 msgid "To cover all access from visitors who are not logged in, enable \"User information protection\"."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:334
-#: admin/pages/ip-block-settings.php:521
-#: admin/pages/ip-block-settings.php:599
+#: admin/pages/ip-block-settings.php:335
+#: admin/pages/ip-block-settings.php:473
+#: admin/pages/ip-block-settings.php:631
+#: admin/pages/ip-block-settings.php:709
 msgid "Warning:"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:335
+#: admin/pages/ip-block-settings.php:336
 msgid "Unless either \"Allowed country codes\" or \"IP restriction\" is enabled, the additional protection (XML-RPC / REST API) will not be effective."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:341
+#: admin/pages/ip-block-settings.php:342
 msgid "Emergency access URL"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:344
+#: admin/pages/ip-block-settings.php:345
 msgid "You can issue an emergency access URL in case you cannot log in to the backend due to access restrictions."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:356
+#: admin/pages/ip-block-settings.php:357
 msgid "✓ An emergency access URL has been issued"
 msgstr ""
 
 #. translators: %s: date
-#: admin/pages/ip-block-settings.php:362
+#: admin/pages/ip-block-settings.php:363
 #, php-format
 msgid "Issued at: %s"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:368
+#: admin/pages/ip-block-settings.php:369
 msgid "Show URL"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:369
+#: admin/pages/ip-block-settings.php:370
 msgid "Resend by email"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:370
+#: admin/pages/ip-block-settings.php:371
 msgid "Disable URL and reissue"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:371
+#: admin/pages/ip-block-settings.php:372
 msgid "Disable URL"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:377
+#: admin/pages/ip-block-settings.php:378
 msgid "⚠️ Please keep this URL in a safe place"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:381
+#: admin/pages/ip-block-settings.php:382
 msgid "Copy"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:384
+#: admin/pages/ip-block-settings.php:385
 msgid "Send by email:"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:386
+#: admin/pages/ip-block-settings.php:387
 msgid "Send"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:389
+#: admin/pages/ip-block-settings.php:390
 msgid "* This URL will be hidden when you leave the page"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:394
+#: admin/pages/ip-block-settings.php:395
 msgid "Issue emergency access URL"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:399
+#: admin/pages/ip-block-settings.php:400
 msgid "* Anyone who knows this URL can access the login screen. Login itself still requires the usual ID/password."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:402
+#: admin/pages/ip-block-settings.php:403
 msgid "* Accessing via the emergency URL bypasses IP restrictions for 6 hours."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:418
-msgid "Apply access restriction to frontend requests."
+#: admin/pages/ip-block-settings.php:432
+msgid "Apply access restriction to users with the selected roles."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:427
-msgid "Apply access restriction to the frontend"
+#: admin/pages/ip-block-settings.php:433
+msgid "Targets: login and every request while logged in"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:445
-msgid "Example: JP, US (allow Japan and US only)"
+#: admin/pages/ip-block-settings.php:441
+msgid "Apply access restriction to the selected roles"
 msgstr ""
 
 #: admin/pages/ip-block-settings.php:446
+msgid "Target roles"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:468
+msgid "Super admins are always included."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:474
+msgid "These roles can also change site settings, plugins or users, but are not selected:"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:511
+msgid "Specify IP / CIDR / ASN (AS12345 format) to allow."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:528
+msgid "Apply access restriction to frontend requests."
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:537
+msgid "Apply access restriction to the frontend"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:555
+msgid "Example: JP, US (allow Japan and US only)"
+msgstr ""
+
+#: admin/pages/ip-block-settings.php:556
 msgid "For sites targeting Japan, we recommend allowing access from Japan (JP) and the United States (US)."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:447
+#: admin/pages/ip-block-settings.php:557
 msgid "* If you do not allow the United States (US) and only whitelist search engine IPs, search engines may judge it as cloaking."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:453
+#: admin/pages/ip-block-settings.php:563
 msgid "Denied IPs"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:462
+#: admin/pages/ip-block-settings.php:572
 msgid "Deny the specified IP addresses (CIDR ranges)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:467
+#: admin/pages/ip-block-settings.php:577
 msgid "Specify IP / CIDR / ASN (AS12345 format) to deny access to the frontend."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:517
+#: admin/pages/ip-block-settings.php:627
 msgid "Specify restriction targets per page"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:522
-#: admin/pages/ip-block-settings.php:600
+#: admin/pages/ip-block-settings.php:632
+#: admin/pages/ip-block-settings.php:710
 msgid "Unless either \"Allowed country codes\" or \"Denied IPs\" is enabled, this protection target will not be effective."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:531
+#: admin/pages/ip-block-settings.php:641
 msgid "Pages"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:540
+#: admin/pages/ip-block-settings.php:650
 msgid "No pages found."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:546
+#: admin/pages/ip-block-settings.php:656
 msgid "Post types"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:558
+#: admin/pages/ip-block-settings.php:668
 msgid "Taxonomy"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:572
+#: admin/pages/ip-block-settings.php:682
 msgid "Apply access restriction to the selected page targets."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:583
+#: admin/pages/ip-block-settings.php:693
 msgid "Comment posting"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:591
+#: admin/pages/ip-block-settings.php:701
 msgid "oEmbed (embed information)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:595
+#: admin/pages/ip-block-settings.php:705
 msgid "REST API (plugin form submission, AJAX processing, etc.)"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:607
+#: admin/pages/ip-block-settings.php:717
 msgid "Post operation logging"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:612
+#: admin/pages/ip-block-settings.php:722
 msgid "Record post operation logs"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:615
+#: admin/pages/ip-block-settings.php:725
 msgid "Record request information (date/time, IP, target URL) for form submissions, comment posts, trackbacks, etc."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:616
+#: admin/pages/ip-block-settings.php:726
 msgid "Useful for attack trend analysis and blacklist registration decisions."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:622
+#: admin/pages/ip-block-settings.php:732
 msgid "Exclude users logged in as administrators from logging"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:625
+#: admin/pages/ip-block-settings.php:735
 msgid "Prevents normal administrator operations such as editor auto-save and block editing from being logged."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:641
+#: admin/pages/ip-block-settings.php:751
 msgid "Hide user names and user IDs from visitors who are not logged in."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:642
+#: admin/pages/ip-block-settings.php:752
 msgid "Targets: REST API user info, ?author=, oEmbed, sitemap, comments, login errors"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:650
+#: admin/pages/ip-block-settings.php:760
 msgid "Protect user information"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:666
+#: admin/pages/ip-block-settings.php:776
 msgid "Client IP address detection method"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:669
+#: admin/pages/ip-block-settings.php:779
 msgid "Standard environment"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:670
+#: admin/pages/ip-block-settings.php:780
 msgid "Via Cloudflare"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:671
+#: admin/pages/ip-block-settings.php:781
 msgid "Via proxy / load balancer"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:672
+#: admin/pages/ip-block-settings.php:782
 msgid "Nginx, etc."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:675
+#: admin/pages/ip-block-settings.php:785
 msgid "In a standard server environment, leaving \"REMOTE_ADDR\" is fine."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:676
+#: admin/pages/ip-block-settings.php:786
 msgid "If traffic is routed through Cloudflare, a load balancer, or a reverse proxy, change to an option that retrieves the actual client IP."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:679
+#: admin/pages/ip-block-settings.php:789
 msgid "Currently detected IP:"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:682
+#: admin/pages/ip-block-settings.php:792
 msgid "Loading..."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:687
+#: admin/pages/ip-block-settings.php:797
 msgid "HTTP status code when blocking access"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:690
+#: admin/pages/ip-block-settings.php:800
 msgid "Recommended: explicitly indicate access denial"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:691
+#: admin/pages/ip-block-settings.php:801
 msgid "Hide the existence of the target"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:696
+#: admin/pages/ip-block-settings.php:806
 msgid "Message to display when blocking"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:699
+#: admin/pages/ip-block-settings.php:809
 msgid "This message is displayed to the user when access is blocked."
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:719
+#: admin/pages/ip-block-settings.php:829
 msgid "Country code examples"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:724
+#: admin/pages/ip-block-settings.php:834
 msgid "Japan"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:725
+#: admin/pages/ip-block-settings.php:835
 msgid "United States"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:726
+#: admin/pages/ip-block-settings.php:836
 msgid "United Kingdom"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:727
+#: admin/pages/ip-block-settings.php:837
 msgid "Canada"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:728
+#: admin/pages/ip-block-settings.php:838
 msgid "Australia"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:729
+#: admin/pages/ip-block-settings.php:839
 msgid "China"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:730
+#: admin/pages/ip-block-settings.php:840
 msgid "South Korea"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:731
+#: admin/pages/ip-block-settings.php:841
 msgid "France"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:732
+#: admin/pages/ip-block-settings.php:842
 msgid "Germany"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:733
+#: admin/pages/ip-block-settings.php:843
 msgid "Russia"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:734
+#: admin/pages/ip-block-settings.php:844
 msgid "Brazil"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:735
+#: admin/pages/ip-block-settings.php:845
 msgid "India"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:736
+#: admin/pages/ip-block-settings.php:846
 msgid "Singapore"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:737
+#: admin/pages/ip-block-settings.php:847
 msgid "North Korea"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:745
+#: admin/pages/ip-block-settings.php:855
 msgid "Export / Import"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:751
+#: admin/pages/ip-block-settings.php:861
 msgid "Export settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:758
+#: admin/pages/ip-block-settings.php:868
 msgid "Import settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:760
+#: admin/pages/ip-block-settings.php:870
 msgid "* Current settings will be overwritten"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:771
+#: admin/pages/ip-block-settings.php:881
 msgid "Initial settings"
 msgstr ""
 
-#: admin/pages/ip-block-settings.php:777
+#: admin/pages/ip-block-settings.php:887
 msgid "* Initial settings will be applied to all settings"
 msgstr ""
 
@@ -1687,8 +1746,15 @@ msgstr ""
 msgid "Every hour"
 msgstr ""
 
-#: includes/ip-block/ip-block-functions.php:1143
-#: includes/ip-block/ip-block-user-info.php:143
+#. translators: %s: URL of the lost password page
+#: includes/ip-block/ip-block-admin-ip.php:164
+#: includes/ip-block/ip-block-user-info.php:247
+#, php-format
+msgid "<strong>Error:</strong> The username, email address or password you entered is incorrect. <a href=\"%s\">Lost your password?</a>"
+msgstr ""
+
+#: includes/ip-block/ip-block-functions.php:1150
+#: includes/ip-block/ip-block-user-info.php:142
 msgid "Sorry, you are not allowed to view user information."
 msgstr ""
 
@@ -1740,10 +1806,4 @@ msgstr ""
 #: includes/ip-block/ip-block-geoip.php:689
 #, php-format
 msgid "Failed to update the database: %s"
-msgstr ""
-
-#. translators: %s: URL of the lost password page
-#: includes/ip-block/ip-block-user-info.php:248
-#, php-format
-msgid "<strong>Error:</strong> The username, email address or password you entered is incorrect. <a href=\"%s\">Lost your password?</a>"
 msgstr ""
