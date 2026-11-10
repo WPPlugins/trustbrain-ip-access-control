@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TrustBrain IP Access Control 1.2.0\n"
+"Project-Id-Version: TrustBrain IP Access Control 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trustbrain-ip-access-control\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T05:29:48+00:00\n"
+"POT-Creation-Date: 2026-11-09T15:58:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: trustbrain-ip-access-control\n"
@@ -53,12 +53,12 @@ msgid "An error occurred."
 msgstr ""
 
 #: admin/menu.php:105
-#: admin/menu.php:1038
+#: admin/menu.php:1037
 msgid "Email sent."
 msgstr ""
 
 #: admin/menu.php:106
-#: admin/menu.php:1064
+#: admin/menu.php:1063
 msgid "Please select a file."
 msgstr ""
 
@@ -95,7 +95,7 @@ msgid "Please enter an email address."
 msgstr ""
 
 #: admin/menu.php:115
-#: admin/menu.php:1041
+#: admin/menu.php:1040
 msgid "Failed to send email."
 msgstr ""
 
@@ -223,25 +223,25 @@ msgstr ""
 
 #: admin/menu.php:396
 #: admin/menu.php:524
-#: admin/menu.php:857
-#: admin/menu.php:891
-#: admin/menu.php:920
-#: admin/menu.php:948
-#: admin/menu.php:984
-#: admin/menu.php:1055
-#: admin/menu.php:1408
+#: admin/menu.php:856
+#: admin/menu.php:890
+#: admin/menu.php:919
+#: admin/menu.php:947
+#: admin/menu.php:983
+#: admin/menu.php:1054
+#: admin/menu.php:1404
 msgid "Invalid request."
 msgstr ""
 
 #: admin/menu.php:400
 #: admin/menu.php:529
-#: admin/menu.php:862
-#: admin/menu.php:896
-#: admin/menu.php:925
-#: admin/menu.php:953
-#: admin/menu.php:989
-#: admin/menu.php:1060
-#: admin/menu.php:1414
+#: admin/menu.php:861
+#: admin/menu.php:895
+#: admin/menu.php:924
+#: admin/menu.php:952
+#: admin/menu.php:988
+#: admin/menu.php:1059
+#: admin/menu.php:1410
 msgid "Permission denied."
 msgstr ""
 
@@ -254,43 +254,43 @@ msgid "There is a problem with your input. Please correct it."
 msgstr ""
 
 #. translators: %s: current IP address
-#: admin/menu.php:772
+#: admin/menu.php:771
 #, php-format
 msgid "Your current IP address (%s) is not allowed by \"Administrator access control\". If you save as is, you will not be able to log in. Allow it before saving."
 msgstr ""
 
-#: admin/menu.php:838
+#: admin/menu.php:837
 msgid "Settings saved."
 msgstr ""
 
-#: admin/menu.php:876
+#: admin/menu.php:875
 msgid "Emergency access URL has been issued."
 msgstr ""
 
-#: admin/menu.php:906
+#: admin/menu.php:905
 msgid "Emergency access URL has been disabled."
 msgstr ""
 
-#: admin/menu.php:932
+#: admin/menu.php:931
 msgid "Emergency bypass has been cancelled."
 msgstr ""
 
-#: admin/menu.php:995
+#: admin/menu.php:994
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: admin/menu.php:1000
+#: admin/menu.php:999
 msgid "No emergency access URL has been issued."
 msgstr ""
 
 #. translators: %s: site name
-#: admin/menu.php:1008
+#: admin/menu.php:1007
 #, php-format
 msgid "[%s] Emergency access URL"
 msgstr ""
 
 #. translators: 1: site name, 2: emergency URL
-#: admin/menu.php:1014
+#: admin/menu.php:1013
 #, php-format
 msgid ""
 "Emergency access URL for %1$s.\r\n"
@@ -308,61 +308,61 @@ msgid ""
 "This email was sent by the IP Access Control plugin."
 msgstr ""
 
-#: admin/menu.php:1069
+#: admin/menu.php:1068
 msgid "File size is too large (limit: 1MB)."
 msgstr ""
 
-#: admin/menu.php:1076
+#: admin/menu.php:1075
 msgid "Invalid file format."
 msgstr ""
 
-#: admin/menu.php:1081
+#: admin/menu.php:1080
 msgid "This is not an export file for this plugin."
 msgstr ""
 
 #. translators: %s: current IP address
-#: admin/menu.php:1113
+#: admin/menu.php:1109
 #, php-format
 msgid "Your current IP address (%s) is not allowed by \"Administrator access control\" in this file. If you import it, you will not be able to log in. The file was not imported."
 msgstr ""
 
-#: admin/menu.php:1381
+#: admin/menu.php:1377
 msgid "Settings imported."
 msgstr ""
 
 #. translators: %s: list of skipped items
-#: admin/menu.php:1387
+#: admin/menu.php:1383
 #, php-format
 msgid "The following protection targets do not exist and were skipped: %s"
 msgstr ""
 
-#: admin/menu.php:1425
+#: admin/menu.php:1421
 msgid "Please enter a license key."
 msgstr ""
 
-#: admin/menu.php:1428
+#: admin/menu.php:1424
 msgid "Invalid setting value."
 msgstr ""
 
-#: admin/menu.php:1438
+#: admin/menu.php:1434
 msgid "License key saved."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1466
+#: admin/menu.php:1462
 #, php-format
 msgid "GeoLite2 auto-update schedule registered. Next scheduled run: %s"
 msgstr ""
 
-#: admin/menu.php:1467
-#: admin/menu.php:1477
-#: admin/menu.php:1487
+#: admin/menu.php:1463
+#: admin/menu.php:1473
+#: admin/menu.php:1483
+#: admin/menu.php:1519
 #: admin/menu.php:1523
-#: admin/menu.php:1527
-#: admin/menu.php:1609
-#: admin/menu.php:1616
+#: admin/menu.php:1605
+#: admin/menu.php:1612
+#: admin/menu.php:1645
 #: admin/menu.php:1649
-#: admin/menu.php:1653
 #: admin/pages/ip-block-maintenance.php:264
 #: admin/pages/ip-block-maintenance.php:384
 #: admin/pages/ip-block-maintenance.php:466
@@ -370,108 +370,108 @@ msgid "Not configured"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1476
+#: admin/menu.php:1472
 #, php-format
 msgid "Log cleanup schedule registered. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1486
+#: admin/menu.php:1482
 #, php-format
 msgid "Cache cleanup schedule registered. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1522
+#: admin/menu.php:1518
 #, php-format
 msgid "GeoLite2 auto-update schedule settings saved. Next scheduled run: %s"
 msgstr ""
 
-#: admin/menu.php:1530
+#: admin/menu.php:1526
 msgid "Invalid setting value. Please check that days of week are not duplicated and each value is within the allowed range."
 msgstr ""
 
-#: admin/menu.php:1537
+#: admin/menu.php:1533
 msgid "Please set a license key."
 msgstr ""
 
-#: admin/menu.php:1590
-#: admin/menu.php:1656
+#: admin/menu.php:1586
+#: admin/menu.php:1652
 msgid "Invalid setting value. Please verify each value is within the allowed range."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1608
+#: admin/menu.php:1604
 #, php-format
 msgid "Log cleanup settings saved. Next scheduled run: %s"
 msgstr ""
 
 #. translators: %d: number of deleted log entries
-#: admin/menu.php:1629
+#: admin/menu.php:1625
 #, php-format
 msgid "Deleted %d IP block log entries."
 msgstr ""
 
-#: admin/menu.php:1633
+#: admin/menu.php:1629
 msgid "Log cleanup failed."
 msgstr ""
 
 #. translators: %s: next scheduled date
-#: admin/menu.php:1648
+#: admin/menu.php:1644
 #, php-format
 msgid "Cache cleanup settings saved. Next scheduled run: %s"
 msgstr ""
 
 #. translators: 1: GeoIP cache count, 2: judgment cache count, 3: protection cache count
-#: admin/menu.php:1670
+#: admin/menu.php:1666
 #, php-format
 msgid "Expired caches deleted. (GeoIP: %1$d, judgment: %2$d, protection target: %3$d)"
 msgstr ""
 
-#: admin/menu.php:1694
+#: admin/menu.php:1690
 msgid "Uninstall settings saved."
 msgstr ""
 
-#: admin/menu.php:1698
+#: admin/menu.php:1694
 msgid "Unknown operation."
 msgstr ""
 
-#: admin/menu.php:1818
-#: admin/menu.php:1819
-#: admin/menu.php:1889
-#: admin/menu.php:1890
+#: admin/menu.php:1814
+#: admin/menu.php:1815
+#: admin/menu.php:1885
+#: admin/menu.php:1886
 msgid "IP Access Control"
 msgstr ""
 
-#: admin/menu.php:1830
-#: admin/menu.php:1831
+#: admin/menu.php:1826
+#: admin/menu.php:1827
 #: admin/pages/ip-block-maintenance.php:667
 msgid "Access Control Settings"
 msgstr ""
 
-#: admin/menu.php:1840
-#: admin/menu.php:1841
-#: admin/menu.php:1901
-#: admin/menu.php:1902
+#: admin/menu.php:1836
+#: admin/menu.php:1837
+#: admin/menu.php:1897
+#: admin/menu.php:1898
 msgid "Block log"
 msgstr ""
 
-#: admin/menu.php:1850
-#: admin/menu.php:1851
-#: admin/menu.php:1911
-#: admin/menu.php:1912
+#: admin/menu.php:1846
+#: admin/menu.php:1847
+#: admin/menu.php:1907
+#: admin/menu.php:1908
 msgid "Block statistics"
 msgstr ""
 
-#: admin/menu.php:1861
-#: admin/menu.php:1862
-#: admin/menu.php:1921
-#: admin/menu.php:1922
+#: admin/menu.php:1857
+#: admin/menu.php:1858
+#: admin/menu.php:1917
+#: admin/menu.php:1918
 msgid "Maintenance"
 msgstr ""
 
-#: admin/menu.php:1949
-#: admin/menu.php:1956
+#: admin/menu.php:1945
+#: admin/menu.php:1952
 msgid "Settings"
 msgstr ""
 
@@ -563,7 +563,7 @@ msgid "Show detailed data"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:517
-#: admin/pages/ip-block-logs.php:171
+#: admin/pages/ip-block-logs.php:173
 msgid "Date/time"
 msgstr ""
 
@@ -607,20 +607,20 @@ msgid "#"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:597
-#: admin/pages/ip-block-logs.php:156
-#: admin/pages/ip-block-logs.php:175
+#: admin/pages/ip-block-logs.php:158
+#: admin/pages/ip-block-logs.php:177
 #: admin/pages/ip-block-maintenance.php:587
 msgid "IP address"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:598
-#: admin/pages/ip-block-logs.php:176
+#: admin/pages/ip-block-logs.php:178
 msgid "Country"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:599
-#: admin/pages/ip-block-logs.php:133
-#: admin/pages/ip-block-logs.php:177
+#: admin/pages/ip-block-logs.php:135
+#: admin/pages/ip-block-logs.php:179
 msgid "AS number"
 msgstr ""
 
@@ -653,7 +653,7 @@ msgid "Frontend URI"
 msgstr ""
 
 #: admin/pages/ip-block-analysis.php:689
-#: admin/pages/ip-block-logs.php:181
+#: admin/pages/ip-block-logs.php:183
 msgid "URI"
 msgstr ""
 
@@ -666,158 +666,168 @@ msgid "Blocks only"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:112
-#: admin/pages/ip-block-logs.php:240
-#: admin/pages/ip-block-logs.php:252
-#: admin/pages/ip-block-logs.php:253
+#: admin/pages/ip-block-logs.php:242
+#: admin/pages/ip-block-logs.php:257
+#: admin/pages/ip-block-logs.php:258
 #: admin/pages/ip-block-maintenance.php:610
 msgid "Denied IP"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:113
-#: admin/pages/ip-block-logs.php:241
+#: admin/pages/ip-block-logs.php:243
 msgid "Outside allowed IPs"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:114
-#: admin/pages/ip-block-logs.php:242
-#: admin/pages/ip-block-logs.php:254
+#: admin/pages/ip-block-logs.php:244
+#: admin/pages/ip-block-logs.php:259
 msgid "Country restriction"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:115
-#: admin/pages/ip-block-logs.php:245
+#: admin/pages/ip-block-logs.php:247
 msgid "Administrator IP restriction"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:116
-#: admin/pages/ip-block-logs.php:244
+#: admin/pages/ip-block-logs.php:246
 #: admin/pages/ip-block-settings.php:137
 #: admin/pages/ip-block-settings.php:747
 msgid "User information protection"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:118
-#: admin/pages/ip-block-logs.php:243
+#: admin/pages/ip-block-logs.php:245
 msgid "POST log"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:119
-#: admin/pages/ip-block-logs.php:247
+#: admin/pages/ip-block-logs.php:249
 msgid "404 attack detected"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:120
-#: admin/pages/ip-block-logs.php:248
+#: admin/pages/ip-block-logs.php:250
 msgid "POST attack detected"
 msgstr ""
 
 #: admin/pages/ip-block-logs.php:121
-#: admin/pages/ip-block-logs.php:249
+#: admin/pages/ip-block-logs.php:251
 msgid "WAF attack detected"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:125
+#: admin/pages/ip-block-logs.php:122
+#: admin/pages/ip-block-logs.php:253
+msgid "Spamhaus DROP"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:123
+#: admin/pages/ip-block-logs.php:254
+msgid "Spamhaus ASN-DROP"
+msgstr ""
+
+#: admin/pages/ip-block-logs.php:127
 msgid "All countries"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:136
+#: admin/pages/ip-block-logs.php:138
 msgid "All targets"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:139
-#: admin/pages/ip-block-logs.php:224
+#: admin/pages/ip-block-logs.php:141
+#: admin/pages/ip-block-logs.php:226
 #: admin/pages/ip-block-maintenance.php:568
 #: includes/ip-block/ip-block-access-logger.php:419
 msgid "Backend"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:142
-#: admin/pages/ip-block-logs.php:227
+#: admin/pages/ip-block-logs.php:144
+#: admin/pages/ip-block-logs.php:229
 #: admin/pages/ip-block-maintenance.php:571
 #: includes/ip-block/ip-block-access-logger.php:422
 msgid "Comment"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:143
-#: admin/pages/ip-block-logs.php:228
+#: admin/pages/ip-block-logs.php:145
+#: admin/pages/ip-block-logs.php:230
 #: admin/pages/ip-block-maintenance.php:572
 #: admin/pages/ip-block-settings.php:697
 #: includes/ip-block/ip-block-access-logger.php:423
 msgid "Trackback"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:144
-#: admin/pages/ip-block-logs.php:229
+#: admin/pages/ip-block-logs.php:146
+#: admin/pages/ip-block-logs.php:231
 #: admin/pages/ip-block-maintenance.php:573
 #: admin/pages/ip-block-settings.php:584
 #: includes/ip-block/ip-block-access-logger.php:424
 msgid "Restriction target"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:145
-#: admin/pages/ip-block-logs.php:230
+#: admin/pages/ip-block-logs.php:147
+#: admin/pages/ip-block-logs.php:232
 #: admin/pages/ip-block-maintenance.php:574
 #: includes/ip-block/ip-block-access-logger.php:425
 msgid "Frontend"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:158
+#: admin/pages/ip-block-logs.php:160
 msgid "Filter"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:161
+#: admin/pages/ip-block-logs.php:163
 msgid "Clear"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:173
+#: admin/pages/ip-block-logs.php:175
 #: admin/pages/ip-block-maintenance.php:585
 msgid "Site"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:178
+#: admin/pages/ip-block-logs.php:180
 msgid "Target"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:179
+#: admin/pages/ip-block-logs.php:181
 msgid "Block reason"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:180
+#: admin/pages/ip-block-logs.php:182
 msgid "Method"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:182
+#: admin/pages/ip-block-logs.php:184
 msgid "Processing time"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:193
+#: admin/pages/ip-block-logs.php:195
 msgid "Unknown"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:251
+#: admin/pages/ip-block-logs.php:256
 msgid "Cache"
 msgstr ""
 
 #. translators: %s: block reason label
-#: admin/pages/ip-block-logs.php:259
+#: admin/pages/ip-block-logs.php:264
 #, php-format
 msgid "%s (cached)"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:265
+#: admin/pages/ip-block-logs.php:270
 #: admin/pages/ip-block-maintenance.php:603
 msgid "Allowed"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:282
+#: admin/pages/ip-block-logs.php:287
 msgid "No logs found."
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:298
+#: admin/pages/ip-block-logs.php:303
 msgid "&laquo;"
 msgstr ""
 
-#: admin/pages/ip-block-logs.php:299
+#: admin/pages/ip-block-logs.php:304
 msgid "&raquo;"
 msgstr ""
 
@@ -1747,13 +1757,13 @@ msgid "Every hour"
 msgstr ""
 
 #. translators: %s: URL of the lost password page
-#: includes/ip-block/ip-block-admin-ip.php:164
+#: includes/ip-block/ip-block-admin-ip.php:161
 #: includes/ip-block/ip-block-user-info.php:247
 #, php-format
 msgid "<strong>Error:</strong> The username, email address or password you entered is incorrect. <a href=\"%s\">Lost your password?</a>"
 msgstr ""
 
-#: includes/ip-block/ip-block-functions.php:1150
+#: includes/ip-block/ip-block-functions.php:1171
 #: includes/ip-block/ip-block-user-info.php:142
 msgid "Sorry, you are not allowed to view user information."
 msgstr ""

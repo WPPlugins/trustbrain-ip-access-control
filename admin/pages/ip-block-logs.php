@@ -119,6 +119,8 @@ if ( $tbipac_is_multisite ) {
 				<option value="404_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, '404_rate_limit_ban' ); ?>><?php esc_html_e( '404 attack detected', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="post_rate_limit_ban" <?php selected( $tbipac_block_reason_filter, 'post_rate_limit_ban' ); ?>><?php esc_html_e( 'POST attack detected', 'trustbrain-ip-access-control' ); ?></option>
 				<option value="waf_detect_ban" <?php selected( $tbipac_block_reason_filter, 'waf_detect_ban' ); ?>><?php esc_html_e( 'WAF attack detected', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="spamhaus_drop" <?php selected( $tbipac_block_reason_filter, 'spamhaus_drop' ); ?>><?php esc_html_e( 'Spamhaus DROP', 'trustbrain-ip-access-control' ); ?></option>
+				<option value="spamhaus_asndrop" <?php selected( $tbipac_block_reason_filter, 'spamhaus_asndrop' ); ?>><?php esc_html_e( 'Spamhaus ASN-DROP', 'trustbrain-ip-access-control' ); ?></option>
 			</select>
 
 			<select name="country_code">
@@ -247,6 +249,9 @@ if ( $tbipac_is_multisite ) {
 										'404_rate_limit_ban'  => __( '404 attack detected', 'trustbrain-ip-access-control' ),
 										'post_rate_limit_ban' => __( 'POST attack detected', 'trustbrain-ip-access-control' ),
 										'waf_detect_ban'      => __( 'WAF attack detected', 'trustbrain-ip-access-control' ),
+										// Pro版 Spamhaus DROP
+										'spamhaus_drop'       => __( 'Spamhaus DROP', 'trustbrain-ip-access-control' ),
+										'spamhaus_asndrop'    => __( 'Spamhaus ASN-DROP', 'trustbrain-ip-access-control' ),
 										// 旧形式（データ移行前の後方互換）
 										'cached_block'        => __( 'Cache', 'trustbrain-ip-access-control' ),
 										'ip_blacklisted'      => __( 'Denied IP', 'trustbrain-ip-access-control' ),

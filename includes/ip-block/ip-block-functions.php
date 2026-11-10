@@ -639,6 +639,26 @@ function tbipac_ip_block_access_control() {
 		return true; // ホワイトリスト許可 - 後続処理不要
 	}
 
+	/**
+	 * 拒否するIPかを判定するフィルター（アドオンの拒否リスト用）
+	 *
+	 * 緊急トークン・ローカルIP・ホワイトリストの判定の後、ブラックリストの判定の直前に、
+	 * 公開ページ・管理画面のどちらへのアクセスでも呼ばれる。
+	 * 拒否する場合はログに記録するブロック理由を返す。拒否しない場合は空文字を返す。
+	 *
+	 * @since 1.3.0
+	 * @param string $block_reason ブロック理由（初期値: 空文字）
+	 * @param string $client_ip    クライアントIPアドレス
+	 * @param string $context      リクエストコンテキスト（frontend|backend）
+	 */
+	$tbipac_addon_block_reason = apply_filters( 'tbipac_ip_block_reason', '', $client_ip, $context );
+	if ( is_string( $tbipac_addon_block_reason ) && '' !== $tbipac_addon_block_reason ) {
+		$access_type_for_log = ( $context === 'backend' ) ? 'admin' : 'frontend';
+		tbipac_ip_block_log_access( $client_ip, sanitize_key( $tbipac_addon_block_reason ), $access_type_for_log );
+		tbipac_ip_block_block_access();
+		return true; // アドオンによるブロック - 後続処理不要（実際にはここに到達しない）
+	}
+
 	// ブラックリストIPは無条件でブロック
 	if ( tbipac_ip_block_is_blacklisted_ip( $client_ip ) ) {
 		$access_type_for_log = ( $context === 'backend' ) ? 'admin' : 'frontend';
