@@ -38,8 +38,21 @@ function tbipac_admin_ip_init() {
 		return;
 	}
 
+	// 緊急アクセス URL は通常 tbipac_ip_block_init が受け付けるが、ほかの保護が全てオフだと
+	// 受け付けずに終わる。この制限だけを使うサイトでも入れるよう、まだならここで受け付ける。
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Emergency-login token; verified in constant time via hash_equals. Nonce is not applicable without a user session. / 緊急ログイン用トークンを定数時間比較 (hash_equals) で検証。ユーザーセッションが無いため nonce は適用できない。
+	if ( isset( $_GET['emergency_token'] ) && ! tbipac_ip_block_check_bypass_cookie() ) {
+		tbipac_ip_block_validate_emergency_token();
+	}
+
 	add_filter( 'authenticate', 'tbipac_admin_ip_filter_authenticate', 99, 1 );
 	add_action( 'set_current_user', 'tbipac_admin_ip_check_current_user' );
+
+	// 他のプラグインがこれより先に現在のユーザーを調べていると、上のアクションはもう呼ばれない。
+	// その場合はここで判定する。
+	if ( did_action( 'set_current_user' ) ) {
+		tbipac_admin_ip_check_current_user();
+	}
 }
 
 /**

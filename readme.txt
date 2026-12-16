@@ -2,9 +2,9 @@
 Contributors: iwamura
 Tags: security, country-block, geolocation, firewall, access-control
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,10 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 
 == Changelog ==
 
+= 1.3.1 =
+* Fixed: Administrator access control did not work in some cases.
+* Fixed: The emergency access URL did not work with some settings.
+
 = 1.3.0 =
 * Fixed: The email that sends the emergency access URL was always in English, even when a translation of the plugin was installed.
 
@@ -87,6 +91,9 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 * Emergency access URL feature
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Fixes Administrator access control not working in some cases.
 
 = 1.3.0 =
 Fixes the emergency access URL email always being sent in English.
