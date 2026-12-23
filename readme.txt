@@ -4,7 +4,7 @@ Tags: security, country-block, geolocation, firewall, access-control
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ The plugin provides an Emergency Access URL feature that allows you to bypass IP
 3. Frontend (public pages) access control: country whitelist, denied IP list, and protection targets (comment, trackback, oEmbed, REST API).
 
 == Changelog ==
+
+= 1.3.2 =
+* Fixed: Logging out after updates.
 
 = 1.3.1 =
 * Fixed: Administrator access control did not work in some cases.

@@ -126,7 +126,35 @@ function tbipac_admin_ip_should_check() {
 	if ( tbipac_ip_block_check_bypass_cookie() ) {
 		return false;
 	}
+	if ( tbipac_admin_ip_is_wp_self_check() ) {
+		return false;
+	}
 	return true;
+}
+
+/**
+ * WordPress 自身の確認の通信か
+ *
+ * プラグインの自動更新後やファイル編集後に、WordPress はログイン中の人の Cookie を付けて
+ * サイト自身へ問い合わせる。送り元はサーバーなので、これを判定するとその人のログインが消える。
+ * 一時保存された合言葉と一致するときだけ WordPress 自身の通信とみなす。
+ *
+ * @since 1.3.2
+ * @return bool
+ */
+function tbipac_admin_ip_is_wp_self_check() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- WordPress のコアと同じ確かめ方（一時保存の値との一致）
+	if ( empty( $_GET['wp_scrape_key'] ) || empty( $_GET['wp_scrape_nonce'] ) ) {
+		return false;
+	}
+	$key   = substr( sanitize_key( wp_unslash( $_GET['wp_scrape_key'] ) ), 0, 32 );
+	$nonce = sanitize_text_field( wp_unslash( $_GET['wp_scrape_nonce'] ) );
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+	if ( '' === $key ) {
+		return false;
+	}
+	$saved = get_transient( 'scrape_key_' . $key );
+	return false !== $saved && (string) $saved === $nonce;
 }
 
 /**
